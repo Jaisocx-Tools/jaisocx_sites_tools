@@ -4,8 +4,14 @@
   "description": "Jaisocx Sites Tools with preview html pages, and other base packages",
   "license": "ISC",
   "author": "ILLIA POLIANSKYI",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
   "dependencies": {
     "@jaisocx/css_clean_start_lite": "~1.0.3",
+    "@jaisocx/clean_start_zero": "~1.0.2",
     "@jaisocx/css-clean-start-2": "~1.2.9",
     "@jaisocx/css-code-snippet": "~1.4.3",
     "@jaisocx/css-table": "~3.5.93",
