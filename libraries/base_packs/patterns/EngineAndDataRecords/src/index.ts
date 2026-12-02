@@ -1,11 +1,11 @@
 export {
-  DataRecordLabel,
-  SimpleDataRecord,
-  TypedDataRecord,
-  SignedDataRecord,
-  DataRecordType,
-  DataRecordSignature
-} from "./types/DataRecordTypes.js";
+    DataRecordLabel,
+    DataRecordType,
+    DataRecordSignature,
+    LiteDataRecord,
+    TypedDataRecord,
+    SignedDataRecord
+} from "./types/DataRecordTypes.ts";
 
-export { EngineDataRecordsBaseInterface } from "./EngineDataRecordsBaseInterface.js";
-export { EngineDataRecordsBase } from "./EngineDataRecordsBase.js";
+export { EngineDataRecordsBaseInterface } from "./EngineDataRecordsBaseInterface.ts";
+export { EngineDataRecordsBase } from "./EngineDataRecordsBase.ts";

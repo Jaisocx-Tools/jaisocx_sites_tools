@@ -1,0 +1,64 @@
+{
+  "name": "@jaisocx/css-importer",
+  "version": "1.4.2",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "@jaisocx/css-importer",
+      "version": "1.4.2",
+      "dependencies": {
+        "@jaisocx/event-emitter": "file:../EventEmitter",
+        "@jaisocx/file-writer": "file:../FileWriter",
+        "@jaisocx/text": "file:../text/Text",
+        "@jaisocx/tokens-parser": "file:../text/parsers/TokensParser"
+      }
+    },
+    "../EventEmitter": {
+      "name": "@jaisocx/event-emitter",
+      "version": "1.4.3"
+    },
+    "../FileWriter": {
+      "name": "@jaisocx/file-writer",
+      "version": "1.2.8",
+      "optionalDependencies": {
+        "@jaisocx/event-emitter": "file:../EventEmitter"
+      }
+    },
+    "../FileWriter/node_modules/@jaisocx/event-emitter": {
+      "resolved": "../EventEmitter",
+      "link": true
+    },
+    "../text/parsers/TokensParser": {
+      "name": "@jaisocx/tokens-parser",
+      "version": "2.1.0",
+      "dependencies": {
+        "@jaisocx/file-writer": "file:../../../FileWriter"
+      }
+    },
+    "../text/parsers/TokensParser/node_modules/@jaisocx/file-writer": {
+      "resolved": "../FileWriter",
+      "link": true
+    },
+    "../text/Text": {
+      "name": "@jaisocx/text",
+      "version": "2.2.2"
+    },
+    "node_modules/@jaisocx/event-emitter": {
+      "resolved": "../EventEmitter",
+      "link": true
+    },
+    "node_modules/@jaisocx/file-writer": {
+      "resolved": "../FileWriter",
+      "link": true
+    },
+    "node_modules/@jaisocx/text": {
+      "resolved": "../text/Text",
+      "link": true
+    },
+    "node_modules/@jaisocx/tokens-parser": {
+      "resolved": "../text/parsers/TokensParser",
+      "link": true
+    }
+  }
+}

@@ -1,14 +1,16 @@
-import * as path from "node:path";
-import { fileURLToPath } from "url";
+// import * as path from "node:path";
 // import * as fs from "node:fs";
+// import { fileURLToPath } from "url";
 import { TextEncoder } from "node:util";
-import { FileWriter } from "@jaisocx/file-writer";
+import { FileWriterConstants, FileDataRecord, FileWriter } from "@jaisocx/file-writer";
 export class TokensParser {
     textEncoder;
     fileWriter;
+    poc_fileDataRecordLog;
     constructor() {
         this.textEncoder = new TextEncoder();
         this.fileWriter = new FileWriter();
+        this.poc_fileDataRecordLog = (new FileDataRecord());
     }
     trimQuotes(str) {
         return str.replace(/^['"]|['"]$/g, "");
@@ -39,11 +41,8 @@ export class TokensParser {
      * @param inOutRanges_TokensSetsMatched : number[][][]
      * @param maxIterationsNumber : number
      */
-    parseAroundSeveralTokensSets(inBitsbuf, inBitsbufRanges, 
     // datatype explained: [ [startRef: number, endRef: number], [startRef: number, endRef: number], ... ];
-    inSeveralTokensSets, 
-    // where one tokensSet is array of datatype string[]
-    inOutRanges_WithoutTokenizedAreas, inOutRanges_TokensSetsMatched, maxIterationsNumber) {
+    parseAroundSeveralTokensSets(inBitsbuf, inBitsbufRanges, inSeveralTokensSets, inOutRanges_WithoutTokenizedAreas, inOutRanges_TokensSetsMatched, maxIterationsNumber) {
         let numberOfTokensSetsMatched = 0;
         let start = 0;
         let end = 1;
@@ -457,16 +456,24 @@ export class TokensParser {
     }
     async log(in_logPath, in_codeLine, in_logRecordName, in_logRecordInfo, in_rangeOffsets, in_buf, to_close) {
         let loc_close = to_close;
-        let loc_logPath = in_logPath;
+        const logsFolder = "/opt/jaisocx/sites_docker_environment/workspace/ts/cloned_repos/jaisocx_sitestools/libraries";
+        let loc_logPath = [logsFolder, in_logPath].join("/");
         let loc_codeLine = in_codeLine;
         let loc_logRecordName = in_logRecordName;
         let loc_logRecordInfo = in_logRecordInfo;
         let loc_rangeOffsets = in_rangeOffsets;
         let loc_buf = in_buf;
         let loc_rangeAsUintArray = loc_rangeOffsets && loc_buf.slice(loc_rangeOffsets[0], loc_rangeOffsets[1]);
-        const __filename = fileURLToPath(".");
-        const __dirname = path.resolve(__filename, "..");
-        const loc_resolvedPath = path.resolve(__dirname, loc_logPath);
+        let loc_fileDataRecordLog = this.poc_fileDataRecordLog;
+        if ((!loc_fileDataRecordLog) || (loc_fileDataRecordLog instanceof (FileDataRecord) === false)) {
+            let loc_fileWriterConstants = (new FileWriterConstants());
+            let loc_noCleanup = false;
+            this.poc_fileDataRecordLog = await this.fileWriter.initFileHandleOrCreate(loc_logPath, loc_fileWriterConstants.getFHandleModeAdd(), loc_noCleanup);
+            loc_fileDataRecordLog = this.poc_fileDataRecordLog;
+        }
+        let fwriterOffsetInFile = 1;
+        fwriterOffsetInFile = await this.fileWriter.appendTextToFile(loc_fileDataRecordLog, "");
+        let fwriterRetval = fwriterOffsetInFile;
         let loc_log = {
             "code_line": loc_codeLine,
             "log_record_name": loc_logRecordName,
@@ -476,20 +483,12 @@ export class TokensParser {
             "range_as_text": loc_rangeAsUintArray && loc_rangeAsUintArray.toLocaleString()
         };
         let json = JSON.stringify(loc_log, null, 2);
-        if (this.fileWriter.filePath !== loc_resolvedPath) {
-            await this.fileWriter.filehandleClose();
-            this.fileWriter.fileHandle = null;
-            this.fileWriter.filePath = loc_resolvedPath;
-        }
-        if (!this.fileWriter.fileHandle) {
-            await this.fileWriter.toAddToFileInLoop_CleanupFileAndGetNewFileHandle(loc_resolvedPath);
-        }
-        await this.fileWriter.appendTextToFile(",\n");
-        await this.fileWriter.appendTextToFile(json);
+        fwriterRetval = await this.fileWriter.appendTextToFile(loc_fileDataRecordLog, ",\n");
+        fwriterRetval = await this.fileWriter.appendTextToFile(loc_fileDataRecordLog, json);
         if (loc_close === true) {
-            await this.fileWriter.filehandleClose();
-            this.fileWriter.fileHandle = null;
+            fwriterRetval = await this.fileWriter.filehandleClose(loc_fileDataRecordLog, false);
         }
+        return fwriterRetval;
     }
 }
 //# sourceMappingURL=TokensParser.js.map

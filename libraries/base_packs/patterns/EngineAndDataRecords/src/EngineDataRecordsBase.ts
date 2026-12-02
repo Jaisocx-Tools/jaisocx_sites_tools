@@ -1,5 +1,5 @@
-import { DataRecordLabel, SimpleDataRecord } from "./types/DataRecordTypes.js";
-import { EngineDataRecordsBaseInterface } from "./EngineDataRecordsBaseInterface.js";
+import { DataRecordLabel, LiteDataRecord } from "./types/DataRecordTypes.ts";
+import { EngineDataRecordsBaseInterface } from "./EngineDataRecordsBaseInterface.ts";
 
 
 
@@ -14,7 +14,7 @@ export class EngineDataRecordsBase implements EngineDataRecordsBaseInterface {
   protected _dataRecordsCapacity: number;
   protected _dataRecordsAmount: number;
 
-  protected _dataRecords: SimpleDataRecord[];
+  protected _dataRecords: LiteDataRecord[];
 
 
 
@@ -29,9 +29,9 @@ export class EngineDataRecordsBase implements EngineDataRecordsBaseInterface {
 
     if ( inDataRecordsNumber === false ) {
       this._dataRecordsCapacity = (-1);
-      this._dataRecords = new Array() as SimpleDataRecord[];
+      this._dataRecords = ( ( new Array() ) as LiteDataRecord[] );
     } else {
-      this._dataRecords = new Array( this._dataRecordsCapacity ) as SimpleDataRecord[];
+      this._dataRecords = ( ( new Array( this._dataRecordsCapacity ) ) as LiteDataRecord[] );
     }
 
   }
@@ -40,16 +40,18 @@ export class EngineDataRecordsBase implements EngineDataRecordsBaseInterface {
 
   setDebug( inDebug: boolean ): EngineDataRecordsBaseInterface {
     this._debug = inDebug;
+    const cls: EngineDataRecordsBase = this;
 
 
-    return this;
+    return cls;
   }
 
 
 
-  addNewDataRecord(): SimpleDataRecord {
-    let dataRecord: SimpleDataRecord = new Object() as SimpleDataRecord;
-    dataRecord.recordLabel = new Object as DataRecordLabel;
+  addNewDataRecord(): LiteDataRecord {
+
+    let dataRecord: LiteDataRecord = ( ( new Object() ) as LiteDataRecord );
+    dataRecord.recordLabel = ( ( new Object() ) as DataRecordLabel );
 
     this._dataRecordsAmount += 1;
     let numIx = ( this._dataRecordsAmount - 1 );
@@ -64,8 +66,9 @@ export class EngineDataRecordsBase implements EngineDataRecordsBaseInterface {
     this.setActiveRecordIx( numIx );
 
 
-    return this._dataRecords[numIx];
+    let ret_val: LiteDataRecord = this._dataRecords[numIx];
 
+    return ret_val;
   }
 
 
@@ -82,13 +85,15 @@ export class EngineDataRecordsBase implements EngineDataRecordsBaseInterface {
 
 
 
-  getActiveDataRecord(): SimpleDataRecord {
+  getActiveDataRecord(): LiteDataRecord {
+
     let numIx: number = this._activeDataRecord_numIx;
-    let dataRecord: SimpleDataRecord = new Object() as SimpleDataRecord;
+    let dataRecord: LiteDataRecord = (( new Object() ) as LiteDataRecord );
 
     if ( this._dataRecordsAmount === 0 ) {
       dataRecord = this.addNewDataRecord();
     } else {
+      // @ts-ignore
       dataRecord = this._dataRecords[numIx];
     }
 
@@ -98,81 +103,104 @@ export class EngineDataRecordsBase implements EngineDataRecordsBaseInterface {
 
 
 
-  getDataRecordById( id: string ): SimpleDataRecord {
-    let foundDataRecord: SimpleDataRecord|undefined = this._dataRecords.find( ( item ) => {
-      return ( item.recordLabel.id === id );
-    });
+  getDataRecordById( id: string ): LiteDataRecord|undefined {
 
-    if ( foundDataRecord === undefined ) {
-      throw new Error( "Data Record Not Found" );
-    }
+      let loc_Id: string = id;
+
+      let foundDataRecord: LiteDataRecord|undefined = this._dataRecords
+        .find (
+            ( ci_item ) => {
+              return ( ci_item.recordLabel.id === loc_Id );
+            }
+        );
+
+        if ( foundDataRecord === undefined ) {
+          console.log( "Error: Data Record Not Found" );
+        }
 
 
-    return foundDataRecord;
-
+        return foundDataRecord;
   }
 
 
 
-  getDataRecordByIx ( ix: number ): SimpleDataRecord {
-    let dataRecord: SimpleDataRecord = this._dataRecords[ix];
+  getDataRecordByIx ( ix: number ): LiteDataRecord|undefined {
 
+    let dataRecord: LiteDataRecord|undefined = this._dataRecords[ix];
+
+    if ( dataRecord === undefined ) {
+      console.log( "Error: Data Record Not Found" );
+    }
 
     return dataRecord;
-
   }
 
 
 
-  setActiveRecordId ( id: string ): SimpleDataRecord {
-    let foundDataRecord: SimpleDataRecord|undefined = this.getDataRecordById ( id );
+  setActiveRecordId ( id: string ): LiteDataRecord|undefined {
 
-    foundDataRecord = this.setActiveRecordIx( foundDataRecord.recordLabel.ix );
+      let foundDataRecord: LiteDataRecord|undefined = this.getDataRecordById ( id );
+      if ( foundDataRecord === undefined ) {
+          console.log( "Error: Data Record Not Found" );
+          return foundDataRecord;
+      }
 
+      // @ts-ignore
+      foundDataRecord = this.setActiveRecordIx( foundDataRecord.recordLabel.ix );
 
-    return foundDataRecord;
-
+      return foundDataRecord;
   }
 
 
 
-  setActiveRecordIx ( ix: number ): SimpleDataRecord {
+  setActiveRecordIx ( ix: number ): LiteDataRecord|undefined {
 
     if ( ix >= this._dataRecordsAmount ) {
-      throw new Error( "Data Record Not Found" );
+        console.log( "Error: Data Record Ix Not Found" );
+        return undefined;
     }
 
-    this._dataRecords.forEach( ( item ) => {
-      item.recordLabel.isActive = false;
-    });
+    this._dataRecords
+        .forEach(
+            ( item ) => {
+                if ( item.recordLabel ) {
+                    item.recordLabel.isActive = false;
+                }
+            }
+        );
 
-    let foundDataRecord: SimpleDataRecord = this._dataRecords[ix];
+    let foundDataRecord: LiteDataRecord|undefined = this._dataRecords[ix];
 
-    this._activeDataRecordId = foundDataRecord.recordLabel.id;
-    this._activeDataRecord_numIx = foundDataRecord.recordLabel.ix;
-    foundDataRecord.recordLabel.isActive = true;
+    if ( foundDataRecord !== undefined ) {
+        this._activeDataRecordId = foundDataRecord.recordLabel.id;
+        this._activeDataRecord_numIx = foundDataRecord.recordLabel.ix;
+        foundDataRecord.recordLabel.isActive = true;
+    }
 
 
     return foundDataRecord;
-
   }
 
 
 
-  setActiveDataRecord ( dataRecord: SimpleDataRecord ): boolean {
+  setActiveDataRecord ( dataRecord: LiteDataRecord ): boolean {
+
     let id: string = dataRecord.recordLabel.id;
 
-    this.setActiveRecordId( id );
+    let loc_dataRecord: LiteDataRecord|undefined = this.setActiveRecordId( id );
+    if  ( loc_dataRecord !== undefined ) {
+        console.log( "Error: Data Record Id Not Found" );
+
+    }
 
 
     return true;
-
   }
 
 
 
   setData ( inData: any ): EngineDataRecordsBaseInterface {
-    let dataRecord: SimpleDataRecord = this.getActiveDataRecord();
+    let dataRecord: LiteDataRecord|undefined = this.getActiveDataRecord();
     dataRecord.data = inData;
 
 

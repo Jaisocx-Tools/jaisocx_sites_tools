@@ -23,7 +23,7 @@ and published in `@jaisocx` namespace
 
 
   🗓  Summer  🌼  2026, 04. August AD 2026 12:10 UTC. **clean_start_tiny**
-[libraries/sites_tools/css_tools/CleanStart_Tiny/README.md](./libraries/sites_tools/css_tools/CleanStart_Tiny/README.md)
+[libraries/sites_tools/css_tools/css_clean_start/clean_start_tiny/README.md](./libraries/sites_tools/css_tools/css_clean_start/clean_start_tiny/README.md)
 
 
 

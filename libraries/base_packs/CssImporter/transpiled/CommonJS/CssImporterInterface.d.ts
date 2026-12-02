@@ -1,16 +1,15 @@
-import { CssImporter } from "./CssImporter.js";
 import { ParsedResultDTO } from "./ParsedResultDTO.js";
 export interface CssImporterInterface {
-    setDebug(inDebug: boolean): CssImporter;
-    setPackagePath(packagePath: string): CssImporter;
+    setDebug(inDebug: boolean): CssImporterInterface;
+    setPackagePath(packagePath: string): CssImporterInterface;
     getPackagePath(): string;
-    setCssFilePath(cssFilePath: string): CssImporter;
+    setCssFilePath(cssFilePath: string): CssImporterInterface;
     getCssFilePath(): string;
-    setCssTargetFilePath(cssTargetFilePath: string): CssImporter;
+    setCssTargetFilePath(cssTargetFilePath: string): CssImporterInterface;
     getCssTargetFilePath(): string;
     readJsonFile(filePath: string): any;
     getWebpackAliases(): object | false;
-    setWebpackAliases(aliasesObject: any, packageRoot: string): CssImporter;
+    setWebpackAliases(aliasesObject: any, packageRoot: string): CssImporterInterface;
     resolveUrlBitsbufWithWebpackAlias(inBitsbuf: Uint8Array, filePathTextRefs: number[], webpackAliases: any): string;
     build(): Promise<number>;
     bundle(toExcludeComments: boolean): Promise<number>;

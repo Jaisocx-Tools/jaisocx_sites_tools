@@ -1,6 +1,7 @@
 import { DatasetBase } from "@jaisocx/cdn-datasets-base";
 export class Countries extends DatasetBase {
-    _data;
+    // @ts-overrides
+    // _data: string[];
     static _singletonInstance;
     constructor() {
         super();

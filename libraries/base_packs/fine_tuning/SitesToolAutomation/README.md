@@ -1,12 +1,12 @@
 
 # Sites Tool Automation
-  > 💡 The package does ... | 
+  > 💡 The package does ... |
 
-  | 📖️  **Library**  | `@jaisocx/sites-tool-automation` | 🏷️  **ver.**: `1.2.6` | 
+  | 📖️  **Library**  | `@jaisocx/sites-tool-automation` | 🏷️  **ver.**: `1.2.6` |
 
-  | 🗓  **Updated**  | Winter 2026 | `Tue Jan 20 06:28:29 CET 2026` | 
+  | 🗓  **Updated**  | Winter 2026 | `Tue Jan 20 06:28:29 CET 2026` |
 
-  | 📐  **Size**     | 🗂 Folder: 1000 KB | 📦 Tarball: _ KB | 📋 .js: 5 KB | 
+  | 📐  **Size**     | 🗂 Folder: 1000 KB | 📦 Tarball: _ KB | 📋 .js: 5 KB |
 
   | ⚡  **just JS Base Engine required** | ❌ no |
 
@@ -40,8 +40,8 @@
 
 ```bash
 
-  ./cmd/CssCleanStart_3_MediaAndStyle.sh
-  
+  ./commandCssCleanStart_3_MediaAndStyle.sh
+
 ```
 
 
@@ -50,7 +50,7 @@
 
 ```bash
 
-  ./cmd/CssCleanStart_3_MediaAndStyle.sh --debug
+  ./commandCssCleanStart_3_MediaAndStyle.sh --debug
 
 ```
 
@@ -60,7 +60,7 @@
 
 ```bash
 
-  ./cmd/sitesTool_MediaAndStyles.sh
+  ./commandsitesTool_MediaAndStyles.sh
 
 ```
 
@@ -70,7 +70,7 @@
 
 ```bash
 
-  ./cmd/sitesTool_MediaAndStyles.sh --debug
+  ./commandsitesTool_MediaAndStyles.sh --debug
 
 ```
 
@@ -133,7 +133,7 @@
     template: "",
     withSizesCssConstants: ""
   };
-  
+
 ```
 
   line 55: overrides method mainClassInstance.responsiveCssFile.getTemplateDataOverridden.
@@ -160,7 +160,7 @@
   Example of value for responsiveDatasetPropName: **mobile_xs**
 
 ```json
-  
+
   {
     ...
     ...

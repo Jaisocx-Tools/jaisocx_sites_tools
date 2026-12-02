@@ -15,8 +15,11 @@
     "README.md"
   ],
   "dependencies": {
-    "@jaisocx/file-writer": "~1.2.7",
-    "@jaisocx/tokens-parser": "~1.2.2"
+    "@jaisocx/event-emitter": "file:../EventEmitter",
+    "@jaisocx/file-writer": "file:../FileWriter",
+    "@jaisocx/text": "file:../text/Text",
+    "@jaisocx/tokens-parser": "file:../text/parsers/TokensParser",
+    "@jaisocx/trimmer": "file:../text/trimmers/Trimmer"
   },
   "type": "module",
   "main": "./transpiled/CommonJS/index.js",

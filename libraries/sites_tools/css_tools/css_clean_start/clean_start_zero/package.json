@@ -1,6 +1,6 @@
 {
   "name": "@jaisocx/clean_start_zero",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Jaisocx Sites Tools base aligning styles, multiplatform fonts, example html pages",
   "license": "ISC",
   "author": "Jaisocx Inc. Software Architect ILLIA POLIANSKYI",
@@ -19,7 +19,8 @@
 
     "webpack.aliases.json",
 
-    "README.md"
+    "README.md",
+    "README.html"
   ],
   "private": false,
   "publishConfig": {

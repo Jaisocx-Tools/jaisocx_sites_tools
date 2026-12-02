@@ -1,0 +1,15 @@
+// @jaisocx OptimizedLookup/test/JaisocxTestI.ts
+
+// import { TextEncoder } from "node:util";
+
+// import { JaisocxTestResult } from "./JaisocxTestResult.ts";
+// import { JaisocxOptimizedLookupCls } from "../classes_optimized_lookup/JaisocxOptimizedLookupCls.ts";
+
+
+
+export interface JaisocxTestI {
+  test ( assertions: any ): number;
+  printTestsResults(): number;
+}
+
+

@@ -2,11 +2,11 @@
   > 💡 The package does ...
 
   | 📖️  **Library**  | `@jaisocx/sites_tool` | 🏷️  **ver.**: `1.2.3` |
-  
+
   | 🗓  **Updated**  | 2025 | `Nov 16 22:40 CET 2025` |
-  
+
   | 📐  **Size**     | 🗂 Folder:   53 KB | 📦 Tarball:   12 KB | 📋 .js:        4 KB |
-  
+
   | ⚡  **JS Engine** | 🌐 Browser: ✅ yes | 🧭 Express: ✅ yes | 🖥️ Console: ✅ yes | ❌ no |
 
 ---
@@ -90,7 +90,7 @@
 
 `BuildData.example.json` The template of a json config for building a sites tool. You may use to copy paste to BuildData.json for a new sites tool.
 
-`index.example.html` the sites tool preview, locally and when installed with the new command `./cmd/install_and_view_sites_tool.sh`.
+`index.example.html` the sites tool preview, locally and when installed with the new command `./commandinstall_and_view_sites_tool.sh`.
 
 `package-lock.json` npm system file.
 

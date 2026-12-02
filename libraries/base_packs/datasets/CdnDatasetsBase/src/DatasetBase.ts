@@ -33,9 +33,14 @@ export class DatasetBase extends JsonWriter {
 
 
   getDataIndexedByKeys( jpathExpression: string ): any[] {
-    let jpathName: string = JPath.getJPathName (
-      jpathExpression,
-      this.JPATH_NAME_DELIMITER
+
+    let jpath: ( string|number)[] = JPath.parse( jpathExpression );
+
+    let jpathName: string = JPath.serialize (
+      jpath,
+      this.JPATH_NAME_DELIMITER,
+      "",
+      ""
     );
 
     if ( this._dataAsObject[jpathName] === undefined ) {

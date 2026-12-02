@@ -2,9 +2,8 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { TextDecoder } from "node:util";
 
-import { FileWriter, FileWriterQueue } from "@jaisocx/file-writer";
+import { FileDataRecord, FileWriter, FileWriterQueue } from "@jaisocx/file-writer";
 import { TokensParser, FileReader } from "@jaisocx/tokens-parser";
-import { OptimizedTrimmer } from "@jaisocx/text";
 
 import { CssImporterConstants } from "./CssImporterConstants.js";
 import { CssImporterInterface } from "./CssImporterInterface.js";
@@ -19,7 +18,9 @@ export class CssImporter implements CssImporterInterface {
   cssImporterConstants: CssImporterConstants;
   fileReader: FileReader;
   tokensParser: TokensParser;
-  optimizedTrimmer: OptimizedTrimmer;
+
+
+  // optimizedTrimmer: OptimizedTrimmer;
 
   packagePath: string;
 
@@ -40,8 +41,9 @@ export class CssImporter implements CssImporterInterface {
     this.cssImporterConstants = new CssImporterConstants();
     this.fileReader = new FileReader();
     this.tokensParser = new TokensParser();
-    this.optimizedTrimmer = new OptimizedTrimmer();
 
+
+    // this.optimizedTrimmer = new OptimizedTrimmer();
     this.packagePath = "";
     this.webpackAliases = "";
     this.cssFilePath = "";
@@ -56,8 +58,10 @@ export class CssImporter implements CssImporterInterface {
       200,
       200
     );
+
     this.fileWriterQueue
       .setDebug( false );
+
 
     this.textDecoder = new TextDecoder( "utf8" );
   }
@@ -280,9 +284,11 @@ export class CssImporter implements CssImporterInterface {
     // NOTICE: HARDCODED
     let counterStop = 1200;
 
-    let opened: number = await this.fileWriterQueue.fileWriter.toAddToFileInLoop_CleanupFileAndGetNewFileHandle (
+    let loc_cssTarget_fileDataRecord: FileDataRecord = await this.fileWriterQueue.fileWriter.toAddToFileInLoop_CleanupFileAndGetNewFileHandle (
       this.cssTargetFilePath
     );
+
+    this.fileWriterQueue.setFileDataRecord ( loc_cssTarget_fileDataRecord );
 
 
     // example to be notified on write end and file handle close.
@@ -319,7 +325,7 @@ export class CssImporter implements CssImporterInterface {
     }
 
     if ( hasError === true ) {
-      let closed: number = await this.fileWriter.filehandleClose();
+      let closed: number = await this.fileWriterQueue.filehandleClose();
       err.closed = closed;
 
       throw err;
@@ -355,7 +361,7 @@ export class CssImporter implements CssImporterInterface {
     }
 
 
-    return opened;
+    return 2;
   }
 
 
@@ -528,11 +534,23 @@ export class CssImporter implements CssImporterInterface {
 
     markerA: for ( aImportsIx = 0; aImportsIx < aNumberRanges_Imports; aImportsIx++ ) {
       aRange_Imports = [...bitsBufRefs_ImportURLs_Inner[ aImportsIx ]];
-      let aRangeImportsTrimmed: number[] = this.optimizedTrimmer.trimQuotes (
+
+
+      /*
+      let aRangeImportsTrimmed: number[] = ( new Array( 2 ) );
+      let rangeStart = aRange_Imports[0];
+      let rangeFinish = aRange_Imports[1];
+
+      aRangeImportsTrimmed[0] = ( rangeStart + 1 );
+      aRangeImportsTrimmed[1] = ( rangeFinish - 1 );
+      */
+
+
+      /* let aRangeImportsTrimmed: number[] = this.optimizedTrimmer.trimQuotes (
         fileContentsBuffer,
         aRange_Imports[0],
         aRange_Imports[1]
-      );
+      ); */
 
       aRange_Imports_Start = aRange_Imports[0];
 

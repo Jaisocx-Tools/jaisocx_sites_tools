@@ -39,7 +39,6 @@ const path = __importStar(require("node:path"));
 const node_util_1 = require("node:util");
 const file_writer_1 = require("@jaisocx/file-writer");
 const tokens_parser_1 = require("@jaisocx/tokens-parser");
-const text_1 = require("@jaisocx/text");
 const CssImporterConstants_js_1 = require("./CssImporterConstants.js");
 const ParsedResultDTO_js_1 = require("./ParsedResultDTO.js");
 class CssImporter {
@@ -48,7 +47,7 @@ class CssImporter {
         this.cssImporterConstants = new CssImporterConstants_js_1.CssImporterConstants();
         this.fileReader = new tokens_parser_1.FileReader();
         this.tokensParser = new tokens_parser_1.TokensParser();
-        this.optimizedTrimmer = new text_1.OptimizedTrimmer();
+        // this.optimizedTrimmer = new OptimizedTrimmer();
         this.packagePath = "";
         this.webpackAliases = "";
         this.cssFilePath = "";
@@ -170,7 +169,8 @@ class CssImporter {
         let webpackAliases = this.getWebpackAliases();
         // NOTICE: HARDCODED
         let counterStop = 1200;
-        let opened = await this.fileWriterQueue.fileWriter.toAddToFileInLoop_CleanupFileAndGetNewFileHandle(this.cssTargetFilePath);
+        let loc_cssTarget_fileDataRecord = await this.fileWriterQueue.fileWriter.toAddToFileInLoop_CleanupFileAndGetNewFileHandle(this.cssTargetFilePath);
+        this.fileWriterQueue.setFileDataRecord(loc_cssTarget_fileDataRecord);
         // example to be notified on write end and file handle close.
         if (this.debug === true) {
             this.fileWriterQueue.addThisClassEventListener(this.fileWriterQueue.eventEOF.eventName, (eventName, payload) => {
@@ -189,7 +189,7 @@ class CssImporter {
             hasError = true;
         }
         if (hasError === true) {
-            let closed = await this.fileWriter.filehandleClose();
+            let closed = await this.fileWriterQueue.filehandleClose();
             err.closed = closed;
             throw err;
         }
@@ -202,7 +202,7 @@ class CssImporter {
         if (this.debug === true) {
             console.log("CssImporter.build()", "After this.fileWriterQueue.filehandleClose();", this.cssTargetFilePath);
         }
-        return opened;
+        return 2;
     }
     cssBundleMake(inOutParsedResultDTO, inFilePath, counterStop, toExcludeComments) {
         let fileContentsBuffer = this.fileReader.readFileContentsAsBitsBuf(inFilePath);
@@ -288,7 +288,19 @@ class CssImporter {
         let max_aNumberRanges_Imports = (aNumberRanges_Imports - 1);
         markerA: for (aImportsIx = 0; aImportsIx < aNumberRanges_Imports; aImportsIx++) {
             aRange_Imports = [...bitsBufRefs_ImportURLs_Inner[aImportsIx]];
-            let aRangeImportsTrimmed = this.optimizedTrimmer.trimQuotes(fileContentsBuffer, aRange_Imports[0], aRange_Imports[1]);
+            /*
+            let aRangeImportsTrimmed: number[] = ( new Array( 2 ) );
+            let rangeStart = aRange_Imports[0];
+            let rangeFinish = aRange_Imports[1];
+      
+            aRangeImportsTrimmed[0] = ( rangeStart + 1 );
+            aRangeImportsTrimmed[1] = ( rangeFinish - 1 );
+            */
+            /* let aRangeImportsTrimmed: number[] = this.optimizedTrimmer.trimQuotes (
+              fileContentsBuffer,
+              aRange_Imports[0],
+              aRange_Imports[1]
+            ); */
             aRange_Imports_Start = aRange_Imports[0];
             // aRange_Imports_End = aRange_Imports[1];
             bRange_NoImports = [...bitsBufRefs_NoImports[latest_bNoImportsIx]];

@@ -1,15 +1,15 @@
-import { SimpleDataRecord } from "./types/DataRecordTypes.js";
+import { LiteDataRecord } from "./types/DataRecordTypes.ts";
 export interface EngineDataRecordsBaseInterface {
     setDebug(inDebug: boolean): EngineDataRecordsBaseInterface;
-    addNewDataRecord(): SimpleDataRecord;
+    addNewDataRecord(): LiteDataRecord;
     getActiveRecordId(): string;
     getActiveRecordIx(): number;
-    getActiveDataRecord(): SimpleDataRecord;
-    getDataRecordById(id: string): SimpleDataRecord;
-    getDataRecordByIx(ix: number): SimpleDataRecord;
-    setActiveRecordId(id: string): SimpleDataRecord;
-    setActiveRecordIx(ix: number): SimpleDataRecord;
-    setActiveDataRecord(dataRecord: SimpleDataRecord): boolean;
+    getActiveDataRecord(): LiteDataRecord;
+    getDataRecordById(id: string): LiteDataRecord | undefined;
+    getDataRecordByIx(ix: number): LiteDataRecord | undefined;
+    setActiveRecordId(id: string): LiteDataRecord | undefined;
+    setActiveRecordIx(ix: number): LiteDataRecord | undefined;
+    setActiveDataRecord(dataRecord: LiteDataRecord): boolean;
     setData(inData: any): EngineDataRecordsBaseInterface;
 }
 //# sourceMappingURL=EngineDataRecordsBaseInterface.d.ts.map

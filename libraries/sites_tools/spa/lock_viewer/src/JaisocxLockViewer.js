@@ -88,7 +88,7 @@ class JaisocxLockViewer extends Tree {
       this.#js_packages[ key ].packageName = key;
 
       let jPath = ( new JPath() );
-      this.#js_packages[ key ].packageVersion = JPath.getByJPath (
+      this.#js_packages[ key ].packageVersion = jPath.getByJPath (
         [
           "packages",
           [ this.KEYWORD_NODEMOULES, key ].join( "" ),

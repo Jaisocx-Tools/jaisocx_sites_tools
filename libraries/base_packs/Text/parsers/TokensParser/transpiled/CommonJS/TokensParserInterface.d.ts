@@ -62,5 +62,6 @@ export interface TokensParserInterface {
      *          The return value "false" means, there was no text, exact as the token, in the inBitsBuf.
      */
     firstIndexOf(inBitsBuf: Uint8Array, inToken_Uint8Array: Uint8Array, inStartPos: number, inEndPos: number): Number | false;
+    log(in_logPath: string, in_codeLine: number, in_logRecordName: string, in_logRecordInfo: string, in_rangeOffsets: number[], in_buf: Uint8Array, to_close: boolean): Promise<number>;
 }
 //# sourceMappingURL=TokensParserInterface.d.ts.map

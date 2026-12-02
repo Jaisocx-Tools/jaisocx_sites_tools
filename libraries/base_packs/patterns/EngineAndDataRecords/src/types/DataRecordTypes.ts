@@ -5,27 +5,7 @@ export type DataRecordLabel = {
   isActive: boolean;
 }
 
-export type SimpleDataRecord = {
-  recordLabel: DataRecordLabel;
-  data: any;
-}
-
-export type TypedDataRecord = {
-  recordLabel: DataRecordLabel;
-  recordType: DataRecordType;
-  data: any;
-}
-
-export type SignedDataRecord = {
-  recordLabel: DataRecordLabel;
-  recordType: DataRecordType;
-  data: any;
-  recordSignature: DataRecordSignature;
-}
-
 export type DataRecordType = {
-  recordLabel: DataRecordLabel;
-
   isNumber: boolean;
   isCode: boolean;
   isScience: boolean;
@@ -53,6 +33,27 @@ export type DataRecordSignature = {
   keys: any;
   info: any;
   hints: any;
+}
+
+
+
+export type LiteDataRecord = {
+  recordLabel: DataRecordLabel;
+  recordType: string;
+  data: any;
+}
+
+export type TypedDataRecord = {
+    recordLabel: DataRecordLabel;
+    recordType: DataRecordType;
+    data: any;
+}
+
+export type SignedDataRecord = {
+    recordLabel: DataRecordLabel;
+    recordType: DataRecordType;
+    data: any;
+    recordSignature: DataRecordSignature;
 }
 
 

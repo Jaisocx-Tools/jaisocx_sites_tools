@@ -16,7 +16,8 @@ export class DatasetBase extends JsonWriter {
         return this._data;
     }
     getDataIndexedByKeys(jpathExpression) {
-        let jpathName = JPath.getJPathName(jpathExpression, this.JPATH_NAME_DELIMITER);
+        let jpath = JPath.parse(jpathExpression);
+        let jpathName = JPath.serialize(jpath, this.JPATH_NAME_DELIMITER, "", "");
         if (this._dataAsObject[jpathName] === undefined) {
             this._dataAsObject[jpathName] = this.initDataAsObject(jpathExpression);
         }

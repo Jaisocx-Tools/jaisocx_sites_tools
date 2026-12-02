@@ -33,10 +33,10 @@ class CssImporterConstants {
                 "setBegin": [
                     "@import",
                     "url",
-                    "("
+                    "(\""
                 ],
                 "setEnd": [
-                    ")",
+                    "\")",
                     ";"
                 ]
             }

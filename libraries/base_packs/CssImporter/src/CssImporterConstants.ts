@@ -24,10 +24,10 @@ export class CssImporterConstants {
         "setBegin": [
           "@import",
           "url",
-          "("
+          "(\""
         ],
         "setEnd": [
-          ")",
+          "\")",
           ";"
         ]
       }

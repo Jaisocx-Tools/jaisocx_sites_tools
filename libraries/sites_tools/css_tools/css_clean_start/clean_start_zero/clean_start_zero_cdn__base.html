@@ -5,45 +5,55 @@
 
   <link
       rel="preload"
-      fetchpriority="low"
+      fetchpriority="medium"
       as="image"
       type="image/x-icon"
-      href="https://local.basetasks.site:8447/cdn/favicons/Icon_Jaisocx.ico"
+      href="https://local.basetasks.site:8447/cdn/favicon/Icon_Jaisocx.ico"
+      href-fallback="favicon/Icon_Jaisocx.ico"
+      onerror="javascript: ( () => { this.href = this.getAttribute( 'href-fallback' ); this.onerror = null; } )();"
   />
 
   <link
       rel="preload"
-      fetchpriority="low"
+      fetchpriority="medium"
       as="image"
       type="image/svg"
       href="https://local.basetasks.site:8447/cdn/software_labels/Jaisocx/js_serverside_tm_label_jaisocx.svg"
+      href-fallback="MediaAndStyles/js_serverside_tm_label_jaisocx.svg"
+      onerror="javascript: ( () => { this.href = this.getAttribute( 'href-fallback' ); this.onerror = null; } )();"
   />
 
   <link
       rel="preload"
-      fetchpriority="low"
+      fetchpriority="medium"
       as="style"
       type="text/css"
       charset="utf-8"
-      href="https://local.basetasks.site:8447/cdn/clean_start_zero/MediaAndStyles/clean_start_zero__fonts.css"
+      href="https://local.basetasks.site:8447/cdn/example__sites_tools/clean_start_zero__20261020/MediaAndStyles/clean_start_zero__fonts.css"
+      href-fallback="MediaAndStyles/clean_start_zero__fonts.css"
+      onerror="javascript: ( () => { this.href = this.getAttribute( 'href-fallback' ); this.onerror = null; } )();"
   />
 
   <link
       rel="preload"
-      fetchpriority="low"
+      fetchpriority="medium"
       as="style"
       type="text/css"
       charset="utf-8"
-      href="https://local.basetasks.site:8447/cdn/clean_start_zero/MediaAndStyles/clean_start_zero__site.css"
+      href="https://local.basetasks.site:8447/cdn/example__sites_tools/clean_start_zero__20261020/MediaAndStyles/clean_start_zero__site.css"
+      href-fallback="MediaAndStyles/clean_start_zero__site.css"
+      onerror="javascript: ( () => { this.href = this.getAttribute( 'href-fallback' ); this.onerror = null; } )();"
   />
 
   <!-- <link
       rel="preload"
-      fetchpriority="low"
+      fetchpriority="medium"
       as="style"
       type="text/css"
       charset="utf-8"
-      href="https://local.basetasks.site:8447/cdn/clean_start_zero/MediaAndStyles/clean_start_zero__html_tags.css"
+      href="https://local.basetasks.site:8447/cdn/example__sites_tools/clean_start_zero__20261020/MediaAndStyles/clean_start_zero__html_tags.css"
+      href-fallback="MediaAndStyles/clean_start_zero__html_tags.css"
+      onerror="javascript: ( () => { this.href = this.getAttribute( 'href-fallback' ); this.onerror = null; } )();"
   /> -->
 
 
@@ -53,10 +63,12 @@
   <link
       rel="favicon"
       type="image/x-icon"
-      href="https://local.basetasks.site:8447/cdn/favicons/Icon_Jaisocx.ico"
+      href="https://local.basetasks.site:8447/cdn/favicon/Icon_Jaisocx.ico"
+      href-fallback="favicon/Icon_Jaisocx.ico"
+      onerror="javascript: ( () => { this.href = this.getAttribute( 'href-fallback' ); this.onerror = null; } )();"
   />
 
-  <title> Clean Start Zero </title>
+  <title> clean_start_zero </title>
 
 
 
@@ -69,30 +81,36 @@
 
 
 
-  <!--# Clean start zero Fonts -->
+  <!--# Clean_start_zero Fonts -->
   <link
       rel="stylesheet"
       type="text/css"
       charset="utf-8"
-      href="https://local.basetasks.site:8447/cdn/clean_start_zero/MediaAndStyles/clean_start_zero__fonts.css"
+      href="https://local.basetasks.site:8447/cdn/example__sites_tools/clean_start_zero__20261020/MediaAndStyles/clean_start_zero__fonts.css"
+      href-fallback="MediaAndStyles/clean_start_zero__fonts.css"
+      onerror="javascript: ( () => { this.href = this.getAttribute( 'href-fallback' ); this.onerror = null; } )();"
   />
 
 
-  <!--# Clean start zero Site -->
+  <!--# Clean_start_zero Site -->
   <link
       rel="stylesheet"
       type="text/css"
       charset="utf-8"
-      href="https://local.basetasks.site:8447/cdn/clean_start_zero/MediaAndStyles/clean_start_zero__site.css"
+      href="https://local.basetasks.site:8447/cdn/example__sites_tools/clean_start_zero__20261020/MediaAndStyles/clean_start_zero__site.css"
+      href-fallback="MediaAndStyles/clean_start_zero__site.css"
+      onerror="javascript: ( () => { this.href = this.getAttribute( 'href-fallback' ); this.onerror = null; } )();"
   />
 
 
-  <!--# CleanStart_Tiny Html tags ( h1, h2, label, text, p, pre ) -->
+  <!--# Clean_start_zero html tags ( h1, h2, label, text, p, pre ) -->
   <!-- <link
       rel="stylesheet"
       type="text/css"
       charset="utf-8"
-      href="https://local.basetasks.site:8447/cdn/clean_start_zero/MediaAndStyles/clean_start_zero__html_tags.css"
+      href="https://local.basetasks.site:8447/cdn/example__sites_tools/clean_start_zero__20261020/MediaAndStyles/clean_start_zero__html_tags.css"
+      href-fallback="MediaAndStyles/clean_start_zero__html_tags.css"
+      onerror="javascript: ( () => { this.href = this.getAttribute( 'href-fallback' ); this.onerror = null; } )();"
   /> -->
 
 
@@ -241,13 +259,15 @@
 <body>
 <site>
 
+  <label> <h1> @jaisocx/clean_start_zero  ®  </h1> </label>
+
   <block>
     <img
         src="https://local.basetasks.site:8447/cdn/software_labels/Jaisocx/js_serverside_tm_label_jaisocx.svg"
+        onerror="javascript: ( () => { let tag_parent = this.closest( 'block' ); let tag_img = this.closest( 'img' ); tag_parent.remove( tag_img ); this.onerror = null; } )();"
     />
   </block>
 
-  <label> <h1> @jaisocx/clean_start_zero  ®  </h1> </label>
 
 
   <h2> texts </h2>

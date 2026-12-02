@@ -7,7 +7,7 @@
   > 💡 Aligning styles of a site, the single file `clean_start_zero__site.css` of three hundred code lines of filesize 8k.
 
 
-  | 🗂  **Library**  | `@jaisocx/clean_start_zero` | 🏷  **ver.**: `1.0.2` |
+  | 🗂  **Library**  | `@jaisocx/clean_start_zero` | 🏷  **ver.**: `1.0.3` |
 
   | 🗓  **Updated**  | 🌾 Autumn 2026 | `AD 2026 Oct 20 12:35:10.500 GMT_24h` |
 

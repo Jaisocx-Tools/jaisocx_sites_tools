@@ -1,5 +1,20 @@
 
-/* @start clean_start_tiny theme_fonts_a */
+/* @start  clean_start theme fonts_old_good_fonts */
+/* microsoft, ios, linux, android */
+.clean_start,
+.clean_start.theme_fonts_old_good_fonts,
+.clean_start  .theme_fonts_old_good_fonts {
+                                                  /* microsoft, ios, linux, android */
+  --clean_start--sans--font-family:                 "Arial";
+  --clean_start--serif--font-family:                "Times New Roman";
+  --clean_start--monospace--font-family:            "Courier";
+  --clean_start--handwrite--font-family:            "Segoe Script",   "Bradley Hand",   "Z003",   "cursive";
+}
+/* @finish  clean_start theme fonts_old_good_fonts */
+
+
+
+/* @start  clean_start theme_fonts_a */
 .clean_start.theme_fonts_a,
 .clean_start  .theme_fonts_a {
                                                   /* microsoft, ios, linux, android */
@@ -8,7 +23,7 @@
   --clean_start--monospace--font-family:            "Vivaldi",     "American Typewriter",  "Liberation Mono",  "monospace";
   --clean_start--handwrite--font-family:            "Freestyle Script", "Chalkduster",          "Z003",             "cursive";
 }
-/* @finish clean_start_tiny theme_fonts_a */
+/* @finish clean_start theme_fonts_a */
 
 
 

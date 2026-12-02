@@ -1,9 +1,10 @@
 import { TextEncoder } from "node:util";
 import { TokensParserInterface } from "./TokensParserInterface.js";
-import { FileWriter } from "@jaisocx/file-writer";
+import { FileDataRecord, FileWriter } from "@jaisocx/file-writer";
 export declare class TokensParser implements TokensParserInterface {
     textEncoder: TextEncoder;
     fileWriter: FileWriter;
+    poc_fileDataRecordLog: FileDataRecord;
     constructor();
     trimQuotes(str: string): string;
     contentPreviewByRange(inBitsbuf: Uint8Array, inBitsfufRefs: number[][]): void;
@@ -68,6 +69,6 @@ export declare class TokensParser implements TokensParserInterface {
      *          The return value "false" means, there was no text, exact as the token, in the inBitsBuf.
      */
     firstIndexOf(inBitsBuf: Uint8Array, inToken_Uint8Array: Uint8Array, inStartPos: number, inEndPos: number): Number | false;
-    log(in_logPath: string, in_codeLine: number, in_logRecordName: string, in_logRecordInfo: string, in_rangeOffsets: number[], in_buf: Uint8Array, to_close: boolean): Promise<void>;
+    log(in_logPath: string, in_codeLine: number, in_logRecordName: string, in_logRecordInfo: string, in_rangeOffsets: number[], in_buf: Uint8Array, to_close: boolean): Promise<number>;
 }
 //# sourceMappingURL=TokensParser.d.ts.map

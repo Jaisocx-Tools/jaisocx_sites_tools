@@ -106,5 +106,16 @@ export interface TokensParserInterface {
     inStartPos: number,
     inEndPos: number
   ): Number|false;
+
+
+  log (
+    in_logPath: string,
+    in_codeLine: number,
+    in_logRecordName: string,
+    in_logRecordInfo: string,
+    in_rangeOffsets: number[],
+    in_buf: Uint8Array,
+    to_close: boolean
+  ): Promise<number>;
 }
 

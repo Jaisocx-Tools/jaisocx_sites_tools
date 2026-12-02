@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" id="js_tree_preview" class="jsx jsc">
+<html lang="en" id="spa__lock_viewer" class="jaisocx clean_start theme_fonts_a">
 <head>
 
 
@@ -7,10 +7,10 @@
   <link
       rel="icon"
       type="image/x-icon"
-      href="/cdn/favicons/flaticon_com_flowers_ico/009_bird_of_paradise.ico"
+      href="favicon/flaticon_com_flowers_ico/002_lavender.ico"
   />
 
-  <title> Jaisocx Tree </title>
+  <title> LockViewer </title>
 
 
 
@@ -32,67 +32,82 @@
 
 
 
-  <!--# CSS CLEAN START 2: html & css WHEN STARTING A SITE FROM SCRATCH -->
+
+  <!--# Clean start zero Fonts -->
   <link
       rel="stylesheet"
       type="text/css"
       charset="utf-8"
-      href="/jaisocx/css_clean_start_lite/MediaAndStyles/CssCleanStart_Lite_main_resolved.css"
+      href="/jaisocx/clean_start_zero/MediaAndStyles/clean_start_zero__fonts.css"
   />
+
+
+  <!--# Clean start zero Site -->
+  <link
+      rel="stylesheet"
+      type="text/css"
+      charset="utf-8"
+      href="/jaisocx/clean_start_zero/MediaAndStyles/clean_start_zero__site.css"
+  />
+
 
   <link
-    rel="stylesheet"
-    type="text/css"
-    charset="utf-8"
-    href="/jaisocx/tree/MediaAndStyles/tree-styles-main.css"
-  />
-
-  <link
-    rel="stylesheet"
-    type="text/css"
-    charset="utf-8"
-    href="/jaisocx/tree/MediaAndStyles/themes/theme-funny/theme-funny.css"
+      rel="stylesheet"
+      type="text/css"
+      charset="utf-8"
+      href="/jaisocx/tree/MediaAndStyles/Tree_main_resolved.css"
   />
 
 
 
-  <style naame="styles_css_clean_start_overrides">
 
-    .jsx {
-      --jsx--css-clean-start-2--body-tag--background: white;
-      --jsx--css-clean-start-2--site--background: #fff5f0;
 
-      --jsx--css-clean-start-2--site--padding: 2rem 1rem 3rem 1rem;
+  <style name="styles_css_clean_start_overrides">
 
-      --jsx--css-clean-start-2--h1--font-size: 1.05rem;
-      --jsx--css-clean-start-2--h2--font-size: 0.9rem;
-      --jsx--css-clean-start-2--h3--font-size: 0.83rem;
+    .clean_start {
 
-      --jsx--css-clean-start-2--h2--font-weight: 500;
+      --clean_start--all_tags--font-family: var(--clean_start--sans--font-family);
 
-      --jsx--css-clean-start-2--all-tags--font-family: Verdana;
+
+
+      --clean_start--h1--font-family: var(--clean_start--all_tags--font-family);
+      --clean_start--h--font-family:  var(--clean_start--all_tags--font-family);
+      --clean_start--p--font-family:  var(--clean_start--all_tags--font-family);
+
+      --clean_start--rem:      16px;
+
+      --clean_start--all_tags--font-size:      0.9rem;
+      --clean_start--all_tags--line-height:    1.2rem;
+
+      --clean_start--all_tags--border-width:   0;
+
+      --clean_start--site--background:         white;
+      --clean_start--body_tag--background:     #f5f0ff;
+
+      --clean_start--site--padding:            2rem 1rem 300rem 1rem;
+      --clean_start--site--width:              55%;
+
+      --clean_start--scrollbar-thumb--background-color:   #a090ff;
+      --clean_start--scrollbar-track--background-color:   #f5f0ff;
+      --clean_start--scrollbar--color:                    #a090ff #f5f0ff;
+
+
+      --clean_start--h1--font-size: 1.05rem;
+      --clean_start--h2--font-size: 0.9rem;
+      --clean_start--h3--font-size: 0.83rem;
+
+      --clean_start--h2--font-weight: 500;
 
       --theme-button--width: fit-content;
       --theme-button--font-size: 0.795rem;
     }
 
-    .jsx#js_tree_preview .tree,
-    .jsx#js_tree_preview .tree.theme-funny {
-      --node-label--font-family: Verdana;
-    }
-
 
 
     @media screen and ( min-width: 2px) and (max-width: 767px) {
-      .jsx {
-        --jsx--css-clean-start-2--site--min-width: 100%;
-        --jsx--css-clean-start-2--site--max-width: 100%;
-        --jsx--css-clean-start-2--site--width: 100%;
-      }
-
-      .jsx h2,
-      .jsx h3,
-      .jsx description {
+      .clean_start h2,
+      .clean_start h3,
+      .clean_start description {
         display: none;
       }
     }
@@ -100,78 +115,149 @@
   </style>
 
 
-  <style name="styles_textblock_tests">
 
-    .jsx main content {
-      width: 100%;
-      min-width: 100%;
-      max-width: 100%;
+  <!-- CleanStart_Tiny Overrides -->
+  <style name="overrides">
+
+    .jaisocx.clean_start h1 {
+      font-size:                  0.79rem;
+      line-height:                0.79rem;
+      font-weight:                400;
+      margin:                     0 0 0 0;
+      color:                      #40be30;
+      background:                 #fefefe;
+      border:                     0 solid lime;
     }
 
-    textblock.testing_html {
-      display: flex;
-      flex-direction: row;
-      justify-content: flex-start;
-      align-items: stretch;
-      width: 100%;
-      min-width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
-      line-break: break-all;
-      word-break: break-all;
-      height: 7rem;
-      min-height: fit-content;
-      overflow-y: visible;
-      padding: 1rem;
-      margin: 1rem 0 1rem 0;
-      border: 1px solid #e0e0e0;
+    .jaisocx.clean_start h2 {
+      margin:                     2rem 0 0.21rem 0;
+    }
+    .jaisocx.clean_start h3 {
+      margin:                     2rem 0 0.21rem 0;
+    }
+    .jaisocx.clean_start h4 {
+      margin:                     2rem 0 0.21rem 0;
     }
 
-    textblock.testing_html img.mini_image {
-      display: inline-block;
-      width: 2rem;
-      height: auto;
-      max-height: 2rem;
-      margin-right: 1rem;
+    .jaisocx.clean_start h2:first-of-type {
+      margin:                     1rem 0 1rem 0;
+    }
+
+    .jaisocx.clean_start h2 ~ h3,
+    .jaisocx.clean_start h2 ~ block > h3:first-of-type {
+      margin:                     0.4rem 0 0.21rem 0;
+    }
+
+    .jaisocx.clean_start h3 ~ h4,
+    .jaisocx.clean_start h3 ~ block > h4:first-of-type {
+      margin:                     0.4rem 0 0.21rem 0;
+    }
+
+
+
+      /* label */
+    .jaisocx.clean_start label {
+      display:                    inline-block;
+
+      font-size:                  0.79rem;
+      line-height:                0.79rem;
+
+      padding:                    0.18rem 0.9rem 0.10rem 0.9rem;
+      margin:                     0 0 0 0;
+
+      color:                      #40be30;
+      background:                 #fefefe;
+
+      border:                     2px solid #99faa9;
+      border-radius:              0.8rem;
+
+      overflow-x:                  hidden;
+      overflow-y:                  hidden;
+    }
+
+
+
+      /* hyperlinks <a href="url"> */
+    .jaisocx.clean_start a {
+      color:                     navy;
+    }
+    .jaisocx.clean_start a:hover {
+      color:                     #2255ab;
+    }
+
+
+
+      /* paragraphs <p> */
+    .jaisocx.clean_start p {
+      margin:                    1rem 0 0 0;
+    }
+    .jaisocx.clean_start p:first-of-type {
+      margin:                    0 0 0 0;
     }
 
   </style>
 
+
+
+  <!-- CleanStart_Tiny Mobile friendly -->
+  <style name="mobile_friendly">
+
+    @media only screen and (min-width: 5px) and (max-width: 280px) and (min-height: 5px) and (max-height: 1240px) and (orientation: portrait) {
+      .jaisocx.clean_start {
+        --clean_start--site--padding:      1rem 0.3rem 2rem 0.3rem;
+        --clean_start--site--width:        100%;
+      }
+    }
+
+    @media only screen and (min-width: 281px) and (max-width: 480px) and (min-height: 431px) and (max-height: 1240px) and (orientation: portrait) {
+      .jaisocx.clean_start {
+        --clean_start--site--padding:      1.2rem 0.3rem 5rem 0.3rem;
+        --clean_start--site--width:        92%;
+      }
+    }
+
+    @media only screen and (min-width: 281px) and (max-width: 1024px) and (min-height: 5px) and (max-height: 480px) and (orientation: landscape) {
+      .jaisocx.clean_start {
+        --clean_start--site--padding:      0.3rem 0.3rem 1rem 0.3rem;
+        --clean_start--site--width:        95%;
+      }
+    }
+
+  </style>
+
+
+
 </head>
 <body>
-
-<main>
-
-    <content>
-
-        <h1> Tree </h1>
-        <label> @jaisocx/tree </label>
-
-        <textblock class="testing_html"></textblock>
-
-    </content>
+<site>
 
 
+  <label> <h1> LockViewer  ®  </h1> </label>
 
-  <jstree id="tree_holder_0" class="theme-funny"></jstree>
+  <h2> LockViewer </h2>
 
-  <hr />
 
-  <jstree id="tree_holder_1" class="theme-funny"></jstree>
+  <block>
+    <jstree id="tree_holder_0" class="theme-funny"></jstree>
+  </block>
 
-  <hr />
+  <block>
+    <jstree id="tree_holder_1" class="theme-funny"></jstree>
+  </block>
 
-  <hr />
+  <block>
+    <jstree id="tree_holder_2" class="theme-funny"></jstree>
+  </block>
 
-  <jstree id="tree_holder_2"></jstree>
+  <block>
+    <jstree id="tree_holder_3" class="theme-funny"></jstree>
+  </block>
 
-  <hr />
 
-  <jstree id="tree_holder_3"></jstree>
-
-  </main>
-
+</site>
 </body>
+
+
 
 
 

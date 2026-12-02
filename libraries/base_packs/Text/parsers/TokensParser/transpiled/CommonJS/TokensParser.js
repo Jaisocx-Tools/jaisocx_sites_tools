@@ -1,48 +1,16 @@
 "use strict";
-var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    var desc = Object.getOwnPropertyDescriptor(m, k);
-    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-      desc = { enumerable: true, get: function() { return m[k]; } };
-    }
-    Object.defineProperty(o, k2, desc);
-}) : (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    o[k2] = m[k];
-}));
-var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
-    Object.defineProperty(o, "default", { enumerable: true, value: v });
-}) : function(o, v) {
-    o["default"] = v;
-});
-var __importStar = (this && this.__importStar) || (function () {
-    var ownKeys = function(o) {
-        ownKeys = Object.getOwnPropertyNames || function (o) {
-            var ar = [];
-            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
-            return ar;
-        };
-        return ownKeys(o);
-    };
-    return function (mod) {
-        if (mod && mod.__esModule) return mod;
-        var result = {};
-        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
-        __setModuleDefault(result, mod);
-        return result;
-    };
-})();
+// import * as path from "node:path";
+// import * as fs from "node:fs";
+// import { fileURLToPath } from "url";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TokensParser = void 0;
-const path = __importStar(require("node:path"));
-const url_1 = require("url");
-// import * as fs from "node:fs";
 const node_util_1 = require("node:util");
 const file_writer_1 = require("@jaisocx/file-writer");
 class TokensParser {
     constructor() {
         this.textEncoder = new node_util_1.TextEncoder();
         this.fileWriter = new file_writer_1.FileWriter();
+        this.poc_fileDataRecordLog = (new file_writer_1.FileDataRecord());
     }
     trimQuotes(str) {
         return str.replace(/^['"]|['"]$/g, "");
@@ -73,11 +41,8 @@ class TokensParser {
      * @param inOutRanges_TokensSetsMatched : number[][][]
      * @param maxIterationsNumber : number
      */
-    parseAroundSeveralTokensSets(inBitsbuf, inBitsbufRanges, 
     // datatype explained: [ [startRef: number, endRef: number], [startRef: number, endRef: number], ... ];
-    inSeveralTokensSets, 
-    // where one tokensSet is array of datatype string[]
-    inOutRanges_WithoutTokenizedAreas, inOutRanges_TokensSetsMatched, maxIterationsNumber) {
+    parseAroundSeveralTokensSets(inBitsbuf, inBitsbufRanges, inSeveralTokensSets, inOutRanges_WithoutTokenizedAreas, inOutRanges_TokensSetsMatched, maxIterationsNumber) {
         let numberOfTokensSetsMatched = 0;
         let start = 0;
         let end = 1;
@@ -491,16 +456,24 @@ class TokensParser {
     }
     async log(in_logPath, in_codeLine, in_logRecordName, in_logRecordInfo, in_rangeOffsets, in_buf, to_close) {
         let loc_close = to_close;
-        let loc_logPath = in_logPath;
+        const logsFolder = "/opt/jaisocx/sites_docker_environment/workspace/ts/cloned_repos/jaisocx_sitestools/libraries";
+        let loc_logPath = [logsFolder, in_logPath].join("/");
         let loc_codeLine = in_codeLine;
         let loc_logRecordName = in_logRecordName;
         let loc_logRecordInfo = in_logRecordInfo;
         let loc_rangeOffsets = in_rangeOffsets;
         let loc_buf = in_buf;
         let loc_rangeAsUintArray = loc_rangeOffsets && loc_buf.slice(loc_rangeOffsets[0], loc_rangeOffsets[1]);
-        const __filename = (0, url_1.fileURLToPath)(".");
-        const __dirname = path.resolve(__filename, "..");
-        const loc_resolvedPath = path.resolve(__dirname, loc_logPath);
+        let loc_fileDataRecordLog = this.poc_fileDataRecordLog;
+        if ((!loc_fileDataRecordLog) || (loc_fileDataRecordLog instanceof (file_writer_1.FileDataRecord) === false)) {
+            let loc_fileWriterConstants = (new file_writer_1.FileWriterConstants());
+            let loc_noCleanup = false;
+            this.poc_fileDataRecordLog = await this.fileWriter.initFileHandleOrCreate(loc_logPath, loc_fileWriterConstants.getFHandleModeAdd(), loc_noCleanup);
+            loc_fileDataRecordLog = this.poc_fileDataRecordLog;
+        }
+        let fwriterOffsetInFile = 1;
+        fwriterOffsetInFile = await this.fileWriter.appendTextToFile(loc_fileDataRecordLog, "");
+        let fwriterRetval = fwriterOffsetInFile;
         let loc_log = {
             "code_line": loc_codeLine,
             "log_record_name": loc_logRecordName,
@@ -510,20 +483,12 @@ class TokensParser {
             "range_as_text": loc_rangeAsUintArray && loc_rangeAsUintArray.toLocaleString()
         };
         let json = JSON.stringify(loc_log, null, 2);
-        if (this.fileWriter.filePath !== loc_resolvedPath) {
-            await this.fileWriter.filehandleClose();
-            this.fileWriter.fileHandle = null;
-            this.fileWriter.filePath = loc_resolvedPath;
-        }
-        if (!this.fileWriter.fileHandle) {
-            await this.fileWriter.toAddToFileInLoop_CleanupFileAndGetNewFileHandle(loc_resolvedPath);
-        }
-        await this.fileWriter.appendTextToFile(",\n");
-        await this.fileWriter.appendTextToFile(json);
+        fwriterRetval = await this.fileWriter.appendTextToFile(loc_fileDataRecordLog, ",\n");
+        fwriterRetval = await this.fileWriter.appendTextToFile(loc_fileDataRecordLog, json);
         if (loc_close === true) {
-            await this.fileWriter.filehandleClose();
-            this.fileWriter.fileHandle = null;
+            fwriterRetval = await this.fileWriter.filehandleClose(loc_fileDataRecordLog, false);
         }
+        return fwriterRetval;
     }
 }
 exports.TokensParser = TokensParser;

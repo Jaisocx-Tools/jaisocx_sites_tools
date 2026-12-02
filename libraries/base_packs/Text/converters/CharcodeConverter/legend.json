@@ -1,0 +1,22 @@
+[
+  {
+    "tracePath": "/opt/jaisocx/sites_docker_environment/workspace/ts/cloned_repos/jaisocx_sitestools/libraries/base_packs/text/converters/CharcodeConverter/trace.json",
+    "typesPath": "/opt/jaisocx/sites_docker_environment/workspace/ts/cloned_repos/jaisocx_sitestools/libraries/base_packs/text/converters/CharcodeConverter/types_0.json",
+    "checkerId": 0
+  },
+  {
+    "tracePath": "/opt/jaisocx/sites_docker_environment/workspace/ts/cloned_repos/jaisocx_sitestools/libraries/base_packs/text/converters/CharcodeConverter/trace.json",
+    "typesPath": "/opt/jaisocx/sites_docker_environment/workspace/ts/cloned_repos/jaisocx_sitestools/libraries/base_packs/text/converters/CharcodeConverter/types_1.json",
+    "checkerId": 1
+  },
+  {
+    "tracePath": "/opt/jaisocx/sites_docker_environment/workspace/ts/cloned_repos/jaisocx_sitestools/libraries/base_packs/text/converters/CharcodeConverter/trace.json",
+    "typesPath": "/opt/jaisocx/sites_docker_environment/workspace/ts/cloned_repos/jaisocx_sitestools/libraries/base_packs/text/converters/CharcodeConverter/types_2.json",
+    "checkerId": 2
+  },
+  {
+    "tracePath": "/opt/jaisocx/sites_docker_environment/workspace/ts/cloned_repos/jaisocx_sitestools/libraries/base_packs/text/converters/CharcodeConverter/trace.json",
+    "typesPath": "/opt/jaisocx/sites_docker_environment/workspace/ts/cloned_repos/jaisocx_sitestools/libraries/base_packs/text/converters/CharcodeConverter/types_3.json",
+    "checkerId": 3
+  }
+]

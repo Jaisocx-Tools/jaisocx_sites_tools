@@ -26,7 +26,7 @@
     "@jaisocx/responsive-sizes": "latest"
   },
   "optionalDependencies": {
-    "@jaisocx/css_clean_start_lite": "latest"
+    "@jaisocx/clean_start_zero": "~1.0.3"
   },
   "private": false,
   "publishConfig": {

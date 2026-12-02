@@ -1,10 +1,8 @@
 // ${package}/src/optimized_trimmer/OptimizedTrimmerInterface.ts
-
 /**  @class OptimizedTrimmer
 * the class does trimming actions the optimized efficient fast way, by numerique equality of symbols
 */
 export interface OptimizedTrimmerInterface {
-
 
   /**
   * for the easier debug, string values of modes like "mode_tokens__before", "mode_tokens__after"
@@ -20,7 +18,6 @@ export interface OptimizedTrimmerInterface {
     in_mode_verify: string,
     in_mode_onverify_err: string
   ): number[];
-
 
 
   /**
@@ -84,7 +81,6 @@ export interface OptimizedTrimmerInterface {
     in_tokenChar: number,
     in_mode_tokens: number
   ): number[];
-
 
 
   /* trimQuotes( inText: string ): string|false;

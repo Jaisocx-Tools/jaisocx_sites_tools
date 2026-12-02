@@ -1,10 +1,10 @@
 {
   "thanks": "Intel site on ASM instructions",
   "author": "Software architect ILLIA POLIANSKYI, Jaisocx AG",
-  "name": "@jaisocx/base_optimized_parser",
+  "name": "@jaisocx/optimized_lookup",
   "licence": "IC",
   "version": "1.0.1",
-  "description": "The BaseOptimizedParser class is the pack of base methods for symbol-based markup parsing\nlike splitting by text lines, text lines' columns by tabs or spaces, parsers for xml, html, json.\n\nBy the base parser, later we might lookup, parse and trim,\nbeing sure we've done coding tasks due to modern CPU's opcodes supported.\n\nLike a code snippet, or the very small bibliotheque to install and import,\nreviewed for the code transparency, quality and efficiency.",
+  "description": "The OptimizedLookup class is the pack of base methods for symbol-based markup parsing\nlike splitting by text lines, text lines' columns by tabs or spaces, parsers for xml, html, json.\n\nBy the base parser, later we might lookup, parse and trim,\nbeing sure we've done coding tasks due to modern CPU's opcodes supported.\n\nLike a code snippet, or the very small bibliotheque to install and import,\nreviewed for the code transparency, quality and efficiency.",
   "keywords": [
     "string",
     "text",
@@ -38,7 +38,7 @@
     "access": "public"
   },
   "optionalDependencies": {
-    "@jaisocx/css-code-snippet": "~1.4.3"
+    "@jaisocx/clean_start_zero": "~1.0.3"
   }
 }
 

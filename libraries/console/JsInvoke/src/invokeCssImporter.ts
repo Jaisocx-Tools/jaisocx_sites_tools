@@ -5,7 +5,7 @@ import { CommandLineArgs } from "@jaisocx/command-line";
 import { CssImporter } from "@jaisocx/css-importer";
 
 
-// ### invoked by bash script: {PROJECT}/cmd/cssImporter.sh
+// ### invoked by bash script: {PROJECT}/commandcssImporter.sh
 /**
 
   ## ./.env: IN_DOCKER_WORKSPACE_VOLUME="/opt/jaisocx/sites_docker_environment/workspace/ts"
@@ -13,7 +13,7 @@ import { CssImporter } from "@jaisocx/css-importer";
 
   --BuildData="${IN_DOCKER_WORKSPACE_VOLUME}/ts/BuildData.json" \
 
-  ## this package's 2 paths, of the folder and of the script being invoked by bash script "./cmd/base/js_invoke.sh"
+  ## this package's 2 paths, of the folder and of the script being invoked by bash script "./commandbase/js_invoke.sh"
   --packagePath="ts/cloned_repos/jaisocx_sitestools/console/JsInvoke" \
   --script="invokeCssImporter.js" \
 

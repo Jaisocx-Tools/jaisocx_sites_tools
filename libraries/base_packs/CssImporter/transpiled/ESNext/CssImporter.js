@@ -3,7 +3,6 @@ import * as path from "node:path";
 import { TextDecoder } from "node:util";
 import { FileWriter, FileWriterQueue } from "@jaisocx/file-writer";
 import { TokensParser, FileReader } from "@jaisocx/tokens-parser";
-import { OptimizedTrimmer } from "@jaisocx/text";
 import { CssImporterConstants } from "./CssImporterConstants.js";
 import { ParsedResultDTO } from "./ParsedResultDTO.js";
 export class CssImporter {
@@ -11,7 +10,7 @@ export class CssImporter {
     cssImporterConstants;
     fileReader;
     tokensParser;
-    optimizedTrimmer;
+    // optimizedTrimmer: OptimizedTrimmer;
     packagePath;
     webpackAliases;
     cssFilePath;
@@ -24,7 +23,7 @@ export class CssImporter {
         this.cssImporterConstants = new CssImporterConstants();
         this.fileReader = new FileReader();
         this.tokensParser = new TokensParser();
-        this.optimizedTrimmer = new OptimizedTrimmer();
+        // this.optimizedTrimmer = new OptimizedTrimmer();
         this.packagePath = "";
         this.webpackAliases = "";
         this.cssFilePath = "";
@@ -146,7 +145,8 @@ export class CssImporter {
         let webpackAliases = this.getWebpackAliases();
         // NOTICE: HARDCODED
         let counterStop = 1200;
-        let opened = await this.fileWriterQueue.fileWriter.toAddToFileInLoop_CleanupFileAndGetNewFileHandle(this.cssTargetFilePath);
+        let loc_cssTarget_fileDataRecord = await this.fileWriterQueue.fileWriter.toAddToFileInLoop_CleanupFileAndGetNewFileHandle(this.cssTargetFilePath);
+        this.fileWriterQueue.setFileDataRecord(loc_cssTarget_fileDataRecord);
         // example to be notified on write end and file handle close.
         if (this.debug === true) {
             this.fileWriterQueue.addThisClassEventListener(this.fileWriterQueue.eventEOF.eventName, (eventName, payload) => {
@@ -165,7 +165,7 @@ export class CssImporter {
             hasError = true;
         }
         if (hasError === true) {
-            let closed = await this.fileWriter.filehandleClose();
+            let closed = await this.fileWriterQueue.filehandleClose();
             err.closed = closed;
             throw err;
         }
@@ -178,7 +178,7 @@ export class CssImporter {
         if (this.debug === true) {
             console.log("CssImporter.build()", "After this.fileWriterQueue.filehandleClose();", this.cssTargetFilePath);
         }
-        return opened;
+        return 2;
     }
     cssBundleMake(inOutParsedResultDTO, inFilePath, counterStop, toExcludeComments) {
         let fileContentsBuffer = this.fileReader.readFileContentsAsBitsBuf(inFilePath);
@@ -264,7 +264,19 @@ export class CssImporter {
         let max_aNumberRanges_Imports = (aNumberRanges_Imports - 1);
         markerA: for (aImportsIx = 0; aImportsIx < aNumberRanges_Imports; aImportsIx++) {
             aRange_Imports = [...bitsBufRefs_ImportURLs_Inner[aImportsIx]];
-            let aRangeImportsTrimmed = this.optimizedTrimmer.trimQuotes(fileContentsBuffer, aRange_Imports[0], aRange_Imports[1]);
+            /*
+            let aRangeImportsTrimmed: number[] = ( new Array( 2 ) );
+            let rangeStart = aRange_Imports[0];
+            let rangeFinish = aRange_Imports[1];
+      
+            aRangeImportsTrimmed[0] = ( rangeStart + 1 );
+            aRangeImportsTrimmed[1] = ( rangeFinish - 1 );
+            */
+            /* let aRangeImportsTrimmed: number[] = this.optimizedTrimmer.trimQuotes (
+              fileContentsBuffer,
+              aRange_Imports[0],
+              aRange_Imports[1]
+            ); */
             aRange_Imports_Start = aRange_Imports[0];
             // aRange_Imports_End = aRange_Imports[1];
             bRange_NoImports = [...bitsBufRefs_NoImports[latest_bNoImportsIx]];

@@ -1,4 +1,4 @@
-import { SimpleDataRecord } from "./types/DataRecordTypes.js";
+import { LiteDataRecord } from "./types/DataRecordTypes.ts";
 
 
 
@@ -6,24 +6,24 @@ export interface EngineDataRecordsBaseInterface {
 
   setDebug( inDebug: boolean ): EngineDataRecordsBaseInterface;
 
-  addNewDataRecord(): SimpleDataRecord;
+  addNewDataRecord(): LiteDataRecord;
 
 
 
   getActiveRecordId(): string;
   getActiveRecordIx(): number;
-  getActiveDataRecord(): SimpleDataRecord;
+  getActiveDataRecord(): LiteDataRecord;
 
 
 
-  getDataRecordById( id: string ): SimpleDataRecord;
-  getDataRecordByIx( ix: number ): SimpleDataRecord;
+  getDataRecordById( id: string ): LiteDataRecord|undefined;
+  getDataRecordByIx( ix: number ): LiteDataRecord|undefined;
 
 
 
-  setActiveRecordId( id: string ): SimpleDataRecord;
-  setActiveRecordIx( ix: number ): SimpleDataRecord;
-  setActiveDataRecord( dataRecord: SimpleDataRecord ): boolean;
+  setActiveRecordId( id: string ): LiteDataRecord|undefined;
+  setActiveRecordIx( ix: number ): LiteDataRecord|undefined;
+  setActiveDataRecord( dataRecord: LiteDataRecord ): boolean;
 
 
 

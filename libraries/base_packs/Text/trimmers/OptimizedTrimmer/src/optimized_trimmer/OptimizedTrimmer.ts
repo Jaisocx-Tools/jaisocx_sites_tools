@@ -3,6 +3,7 @@
 import { OptimizedTrimmerInterface } from "./OptimizedTrimmerInterface.js";
 
 
+
 export class OptimizedTrimmer implements OptimizedTrimmerInterface {
 
   NUM_MODE_TOKENS__BEFORE: number             = 21;
@@ -38,7 +39,6 @@ export class OptimizedTrimmer implements OptimizedTrimmerInterface {
 
 
   MAX_ITERATIONS_NUMBER: number = 1;
-
 
 
   //@ts-ignore
@@ -78,7 +78,6 @@ export class OptimizedTrimmer implements OptimizedTrimmerInterface {
     in_mode_verify: string,
     in_mode_onverify_err: string
   ): number[] {
-
     let loc_buf: Uint8Array    = in_buffer;
     let loc_startPos: number   = in_startPos;
     let loc_endPos: number     = in_endPos;
@@ -107,6 +106,7 @@ export class OptimizedTrimmer implements OptimizedTrimmerInterface {
     if ( maxCounter > loc_buflen ) {
       maxCounter = loc_buflen;
     }
+
     if ( maxCounter > LOC_MAX_COUNTER ) {
       maxCounter = LOC_MAX_COUNTER;
     }
@@ -124,28 +124,28 @@ export class OptimizedTrimmer implements OptimizedTrimmerInterface {
 
     ci_marker_a: while ( ci_loopCounter < maxCounter ) {
       ci_loopCounter = ( ci_loopCounter + offsetStep );
+
       if ( ci_loopCounter > maxCounter ) {
         break ci_marker_a;
       }
 
       ci_offset = ( ci_loopCounter - LOC_COUNTER_DEC );
+
       if ( ci_offset > loc_bufLastPos ) {
         break ci_marker_a;
       }
 
-// -- symbol of the bitsbuf --
+
+      // -- symbol of the bitsbuf --
       ci_char = loc_buf[ ci_offset ];
 
-
-
       if (
-           ( ci_mode_tokens === this.MODE_TOKENS__BEFORE )
+        ( ci_mode_tokens === this.MODE_TOKENS__BEFORE )
         && (
-                ( loc_mode_tokens === this.MODE_TOKENS__BEFORE )
+          ( loc_mode_tokens === this.MODE_TOKENS__BEFORE )
              || ( loc_mode_tokens === this.MODE_TOKENS__BEFORE_N_AFTER )
-           )
+        )
       ) {
-
         let loc_tokensNumber: number   = loc_tokensBefore.length;
         let loc_tokensLastPos: number  = ( loc_tokensNumber - 1 );
 
@@ -165,6 +165,7 @@ export class OptimizedTrimmer implements OptimizedTrimmerInterface {
         if ( cib_maxCounter > loc_tokensNumber ) {
           cib_maxCounter = loc_tokensNumber;
         }
+
         if ( cib_maxCounter > B_LOC_MAX_COUNTER ) {
           cib_maxCounter = B_LOC_MAX_COUNTER;
         }
@@ -174,7 +175,6 @@ export class OptimizedTrimmer implements OptimizedTrimmerInterface {
         let cib_token: number[] = ( new Array() );
 
         ci_marker_b: while ( cib_loopCounter < cib_maxCounter ) {
-
           cib_loopCounter = ( cib_loopCounter + cib_offsetStep );
 
           if ( cib_loopCounter > cib_maxCounter ) {
@@ -182,22 +182,24 @@ export class OptimizedTrimmer implements OptimizedTrimmerInterface {
           }
 
           cib_offset = ( cib_loopCounter - B_LOC_COUNTER_DEC );
+
           if ( cib_offset > loc_tokensLastPos ) {
             break ci_marker_b;
           }
 
-// -- one next token of beforeTokens number[][] or ArrayBuffer[] --
+
+          // -- one next token of beforeTokens number[][] or ArrayBuffer[] --
           cib_token = loc_tokensBefore[ cib_offset ];
           equalBufAndTokenChars = true;
 
 
 
           let loc_tokenBytesLen: number     = cib_token.length;
+
           if ( loc_tokenBytesLen === 1 ) {
-// -- same logique like ci_marker_c: while for more bytes of a cib_token  --
+
+            // -- same logique like ci_marker_c: while for more bytes of a cib_token  --
           }
-
-
 
 
 
@@ -218,6 +220,7 @@ export class OptimizedTrimmer implements OptimizedTrimmerInterface {
           if ( cic_maxCounter > loc_tokenBytesLen ) {
             cic_maxCounter = loc_tokenBytesLen;
           }
+
           if ( cic_maxCounter > C_LOC_MAX_COUNTER ) {
             cic_maxCounter = C_LOC_MAX_COUNTER;
           }
@@ -228,7 +231,6 @@ export class OptimizedTrimmer implements OptimizedTrimmerInterface {
           toContinue_in_a = false;
 
           ci_marker_c: while ( cic_loopCounter < cic_maxCounter ) {
-
             cic_loopCounter = ( cic_loopCounter + cic_offsetStep );
 
             if ( cic_loopCounter > cic_maxCounter ) {
@@ -236,6 +238,7 @@ export class OptimizedTrimmer implements OptimizedTrimmerInterface {
             }
 
             cic_offset = ( cic_loopCounter - C_LOC_COUNTER_DEC );
+
             if ( cic_offset > loc_tokenCharLastPos ) {
               break ci_marker_c;
             }
@@ -246,6 +249,7 @@ export class OptimizedTrimmer implements OptimizedTrimmerInterface {
             equalBufAndTokenChars = ( ci_char === cic_tokenChar );
 
             if ( equalBufAndTokenChars === false ) {
+
               // toExit_from_a = true;
               break ci_marker_c;
             }
@@ -253,7 +257,6 @@ export class OptimizedTrimmer implements OptimizedTrimmerInterface {
 
             continue ci_marker_c;
           }
-
 
 
           /* if ( toContinue_in_a === true ) {
@@ -265,12 +268,17 @@ export class OptimizedTrimmer implements OptimizedTrimmerInterface {
 
 
 
-          toExit_from_a = true; // ( custom code ... );
+          toExit_from_a = true;
 
+
+          // ( custom code ... );
           if ( toExit_from_a === true ) {
             break ci_marker_b;
+
+
             // continue ci_marker_a;
           }
+
 
           // break ci_marker_a;
           // break ci_marker_b;
@@ -278,35 +286,21 @@ export class OptimizedTrimmer implements OptimizedTrimmerInterface {
           continue ci_marker_b;
         }
 
-
-
-
-
-
-
         if ( loc_mode_verify === this.MODE_VERIFY__AND ) {
-
         }
-
 
 
         // ci_mode_tokens = this.MODE_TOKENS__AFTER;
       }
 
-
-
       if (
-           ( ci_mode_tokens  === this.MODE_TOKENS__AFTER )
+        ( ci_mode_tokens  === this.MODE_TOKENS__AFTER )
         && (
-                ( loc_mode_tokens === this.MODE_TOKENS__AFTER )
+          ( loc_mode_tokens === this.MODE_TOKENS__AFTER )
              || ( loc_mode_tokens === this.MODE_TOKENS__BEFORE_N_AFTER )
-           )
+        )
       ) {
-
       }
-
-
-
 
 
       /* cib_loopCounter = 1;
@@ -324,6 +318,7 @@ export class OptimizedTrimmer implements OptimizedTrimmerInterface {
         continue ci_marker_b;
       } */
 
+
       /* if ( toExit_from_a === true ) {
         break ci_marker_a;
       } */
@@ -331,7 +326,6 @@ export class OptimizedTrimmer implements OptimizedTrimmerInterface {
 
       continue ci_marker_a;
     }
-
 
 
     return r_range;
@@ -399,7 +393,6 @@ export class OptimizedTrimmer implements OptimizedTrimmerInterface {
     in_tokenChar: number,
     in_mode_tokens: number
   ): number[] {
-
     let loc_buf: Uint8Array      = ( new Uint8Array( in_buffer ) );
     let loc_startPos: number     = in_startPos;
     let loc_endPos: number       = in_endPos;
@@ -427,10 +420,10 @@ export class OptimizedTrimmer implements OptimizedTrimmerInterface {
     if ( maxCounter > loc_buflen ) {
       maxCounter = loc_buflen;
     }
+
     if ( maxCounter > LOC_MAX_COUNTER ) {
       maxCounter = LOC_MAX_COUNTER;
     }
-
 
 
     // let ci_mode_tokens: string   = this.MODE_TOKENS__BEFORE;
@@ -442,47 +435,46 @@ export class OptimizedTrimmer implements OptimizedTrimmerInterface {
     let ci_char: number = 32;
     let equalBufAndTokenChar: boolean = true;
 
-
     if ( loc_mode_tokens === this.NUM_MODE_TOKENS__AFTER ) {
       let twiceOffsetStep: number = ( offsetStep << 1 );
       offsetStep = ( offsetStep - twiceOffsetStep );
     }
 
-
     ci_marker_a: while ( ci_loopCounter < maxCounter ) {
       ci_loopCounter = ( ci_loopCounter + offsetStep );
+
       if ( ci_loopCounter > maxCounter ) {
         break ci_marker_a;
       }
 
-// -- in engineering ...
+
+      // -- in engineering ...
       ci_offset = ( ci_loopCounter - LOC_COUNTER_DEC );
+
       if ( ci_offset > loc_bufLastPos ) {
         break ci_marker_a;
       }
 
-// -- symbol of the bitsbuf --
+
+      // -- symbol of the bitsbuf --
       ci_char = loc_buf[ ci_offset ];
       equalBufAndTokenChar = ( ci_char === loc_tokenChar );
-
 
       if ( equalBufAndTokenChar === true ) {
         continue ci_marker_a;
       }
 
-// -- found the start position of the trimmed text in the bitsbuf --
+
+      // -- found the start position of the trimmed text in the bitsbuf --
       break ci_marker_a;
     }
-// -- loop comparing next byte with the trimmimg token finished --
 
 
-
+    // -- loop comparing next byte with the trimmimg token finished --
     if ( equalBufAndTokenChar === false ) {
       r_startPos = loc_startPos;
       r_endPos = loc_endPos;
     }
-
-
 
     if ( loc_mode_tokens === this.NUM_MODE_TOKENS__BEFORE ) {
       r_startPos = ci_offset;

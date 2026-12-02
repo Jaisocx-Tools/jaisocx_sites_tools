@@ -21,7 +21,7 @@ and use at once the css solutions for some ui development tasks. Every Css tool 
 
 ### CSS Sites Tools have advantages:
 
-1. `No transpilation` needed. (For the `webpack` builds the `transpilation is needed` with the `ProjectBuilder` in this project. For install via `hardcopy` or use with a `cdn link`, a themes webpack `bundle.js`, too).
+1. `No transpilation` needed. (For the `webpack` builds the `transpilation is needed` with the `WorkspaceBuilderCls` in this project. For install via `hardcopy` or use with a `cdn link`, a themes webpack `bundle.js`, too).
 
 2. `No line JavaScript` code needed.
 

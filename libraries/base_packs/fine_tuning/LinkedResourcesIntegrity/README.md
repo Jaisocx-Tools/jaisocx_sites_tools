@@ -1,12 +1,12 @@
 
 # Linked Resources Integrity
-  > 💡 The package produces checksum | 
+  > 💡 The package produces checksum |
 
-  | 📖️  **Library**  | `@jaisocx/linked-resources-integrity` | 🏷️  **ver.**: `1.0.1` | 
+  | 📖️  **Library**  | `@jaisocx/linked-resources-integrity` | 🏷️  **ver.**: `1.0.1` |
 
-  | 🗓  **Updated**  | Winter 2026 | `Tue Jan 20 06:28:29 CET 2026` | 
+  | 🗓  **Updated**  | Winter 2026 | `Tue Jan 20 06:28:29 CET 2026` |
 
-  | 📐  **Size**     | 🗂 Folder: 40 KB | 📦 Tarball: _ KB | 📋 .js: 5 KB | 
+  | 📐  **Size**     | 🗂 Folder: 40 KB | 📦 Tarball: _ KB | 📋 .js: 5 KB |
 
   | ⚡  **just JS Base Engine required** | ❌ no |
 
@@ -34,7 +34,7 @@
 
 ### Link tag integrity to prove hash of the resource being loaded
 
-  1. modify file ./cmd/linkedResourceHash.sh
+  1. modify file ./commandlinkedResourceHash.sh
 
   on line 55 set path to file in the ts dockerized service like this:
 
@@ -49,7 +49,7 @@
 
 ```bash
 
-./cmd/linkedResourceHash.sh
+./commandlinkedResourceHash.sh
 
 ```
 
@@ -77,15 +77,15 @@
 ### Hasher
 
 ```typescript
-  
+
   export interface LinkedResourceHasherInterface {
-  
+
     preloadedResourceIntegrityProduce (
       filePath: string,
       algo: string
     ): string;
-  
-  
+
+
     linkPreloaderProduce (
       href: string,
       path: string,
@@ -94,9 +94,9 @@
       fetchpriority: string,
       prettified: boolean
     ): string;
-  
+
   }
-  
+
 ```
 
 
