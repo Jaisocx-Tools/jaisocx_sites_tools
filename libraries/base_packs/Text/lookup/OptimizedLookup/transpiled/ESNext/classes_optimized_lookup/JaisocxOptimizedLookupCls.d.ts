@@ -2,12 +2,16 @@ import { TextEncoder } from "node:util";
 import { JaisocxCharLookupRet } from "../types_ooptimized_lookup/JaisocxCharLookupRet.ts";
 import { JaisocxOptimizedLookupInterface } from "../interfaces_optimized_lookup/JaisocxOptimizedLookupInterface.ts";
 /**  @class JaisocxOptimizedLookup
- * for a C base library, returns tb of offsets of found char, by numerique equality of symbols.
- */
+* for a C base library, returns tb of offsets of found char, by numerique equality of symbols.
+*/
 export declare class JaisocxOptimizedLookupCls implements JaisocxOptimizedLookupInterface {
-    MAX_BBUF_SIZE: number;
+    #private;
     _textEncoder: TextEncoder;
     constructor();
+    /**
+    * @method MAX_BBUF_SIZE() returns class field MAX_BBUF_SIZE = 5000;
+    */
+    MAX_BBUF_SIZE(): number;
     /**
     * @setter setMaxBbufSize for the field MAX_BBUF_SIZE = 5000;
     */

@@ -1,25 +1,44 @@
 "use strict";
 // @jaisocx OptimizedLookup/src/optimized_lookup/JaisocxOptimizedLookupCls.ts
+var __classPrivateFieldSet = (this && this.__classPrivateFieldSet) || function (receiver, state, value, kind, f) {
+    if (kind === "m") throw new TypeError("Private method is not writable");
+    if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a setter");
+    if (typeof state === "function" ? receiver !== state || !f : !state.has(receiver)) throw new TypeError("Cannot write private member to an object whose class did not declare it");
+    return (kind === "a" ? f.call(receiver, value) : f ? f.value = value : state.set(receiver, value)), value;
+};
+var __classPrivateFieldGet = (this && this.__classPrivateFieldGet) || function (receiver, state, kind, f) {
+    if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a getter");
+    if (typeof state === "function" ? receiver !== state || !f : !state.has(receiver)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
+    return kind === "m" ? f : kind === "a" ? f.call(receiver) : f ? f.value : state.get(receiver);
+};
+var _JaisocxOptimizedLookupCls_MAX_BBUF_SIZE;
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.JaisocxOptimizedLookupCls = void 0;
 const node_util_1 = require("node:util");
 const JaisocxCharLookupRet_ts_1 = require("../types_ooptimized_lookup/JaisocxCharLookupRet.js");
 /**  @class JaisocxOptimizedLookup
- * for a C base library, returns tb of offsets of found char, by numerique equality of symbols.
- */
+* for a C base library, returns tb of offsets of found char, by numerique equality of symbols.
+*/
 class JaisocxOptimizedLookupCls {
     constructor() {
-        this.MAX_BBUF_SIZE = 1;
+        _JaisocxOptimizedLookupCls_MAX_BBUF_SIZE.set(this, 1);
         //@ts-ignore
         this._textEncoder = (new Object());
-        this.MAX_BBUF_SIZE = 5000;
+        __classPrivateFieldSet(this, _JaisocxOptimizedLookupCls_MAX_BBUF_SIZE, 5000, "f");
         this._textEncoder = (new node_util_1.TextEncoder());
+    }
+    /**
+    * @method MAX_BBUF_SIZE() returns class field MAX_BBUF_SIZE = 5000;
+    */
+    MAX_BBUF_SIZE() {
+        const locm_maxBbufSize = __classPrivateFieldGet(this, _JaisocxOptimizedLookupCls_MAX_BBUF_SIZE, "f");
+        return locm_maxBbufSize;
     }
     /**
     * @setter setMaxBbufSize for the field MAX_BBUF_SIZE = 5000;
     */
     setMaxBbufSize(maxBbufSize) {
-        this.MAX_BBUF_SIZE = maxBbufSize;
+        __classPrivateFieldSet(this, _JaisocxOptimizedLookupCls_MAX_BBUF_SIZE, maxBbufSize, "f");
         return this;
     }
     /**
@@ -60,8 +79,8 @@ class JaisocxOptimizedLookupCls {
         * @if ( locm_maxCi > MAX_COUNTER )
         * @aim aligning variables to max number of iterations and bitsbuf array bounds
         */
-        if (locm_maxCi > this.MAX_BBUF_SIZE) {
-            locm_maxCi = this.MAX_BBUF_SIZE;
+        if (locm_maxCi > __classPrivateFieldGet(this, _JaisocxOptimizedLookupCls_MAX_BBUF_SIZE, "f")) {
+            locm_maxCi = __classPrivateFieldGet(this, _JaisocxOptimizedLookupCls_MAX_BBUF_SIZE, "f");
         }
         /**
         * @var locm_equals method's local variable, in order to set to returning object, after lookup finish.
@@ -173,4 +192,5 @@ class JaisocxOptimizedLookupCls {
     }
 }
 exports.JaisocxOptimizedLookupCls = JaisocxOptimizedLookupCls;
+_JaisocxOptimizedLookupCls_MAX_BBUF_SIZE = new WeakMap();
 //# sourceMappingURL=JaisocxOptimizedLookupCls.js.map

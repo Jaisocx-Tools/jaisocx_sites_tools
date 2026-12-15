@@ -237,6 +237,11 @@ nearly 85 CPU tacts for the ASM opcode REP CMP on the 85 bytes long RAM block of
     export interface JaisocxOptimizedLookupInterface {
 
       /**
+      * @method MAX_BBUF_SIZE() returns class field MAX_BBUF_SIZE = 5000;
+      */
+      MAX_BBUF_SIZE(): number;
+
+      /**
       * @setter setMaxBbufSize for the field MAX_BBUF_SIZE = 5000;
       */
       setMaxBbufSize ( maxBbufSize: number ): JaisocxOptimizedLookupInterface;

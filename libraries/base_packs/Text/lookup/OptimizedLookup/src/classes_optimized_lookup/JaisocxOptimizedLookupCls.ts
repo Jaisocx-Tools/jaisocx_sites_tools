@@ -8,19 +8,28 @@ import { JaisocxOptimizedLookupInterface } from "../interfaces_optimized_lookup/
 
 
 /**  @class JaisocxOptimizedLookup
- * for a C base library, returns tb of offsets of found char, by numerique equality of symbols.
- */
+* for a C base library, returns tb of offsets of found char, by numerique equality of symbols.
+*/
 export class JaisocxOptimizedLookupCls implements JaisocxOptimizedLookupInterface {
 
-  MAX_BBUF_SIZE: number                       = 1;
+  #MAX_BBUF_SIZE: number                       = 1;
 
   //@ts-ignore
-  _textEncoder: TextEncoder                   = ( new Object() );
+  _textEncoder: TextEncoder                    = ( new Object() );
 
 
   constructor() {
-    this.MAX_BBUF_SIZE                        = 5000;
-    this._textEncoder                         = ( new TextEncoder() );
+    this.#MAX_BBUF_SIZE                        = 5000;
+    this._textEncoder                          = ( new TextEncoder() );
+  }
+
+
+  /**
+  * @method MAX_BBUF_SIZE() returns class field MAX_BBUF_SIZE = 5000;
+  */
+  MAX_BBUF_SIZE(): number {
+    const locm_maxBbufSize: number = this.#MAX_BBUF_SIZE;
+    return locm_maxBbufSize;
   }
 
 
@@ -28,7 +37,7 @@ export class JaisocxOptimizedLookupCls implements JaisocxOptimizedLookupInterfac
   * @setter setMaxBbufSize for the field MAX_BBUF_SIZE = 5000;
   */
   setMaxBbufSize ( maxBbufSize: number ): JaisocxOptimizedLookupInterface {
-    this.MAX_BBUF_SIZE = maxBbufSize;
+    this.#MAX_BBUF_SIZE = maxBbufSize;
 
     return this;
   }
@@ -85,8 +94,8 @@ export class JaisocxOptimizedLookupCls implements JaisocxOptimizedLookupInterfac
     * @if ( locm_maxCi > MAX_COUNTER )
     * @aim aligning variables to max number of iterations and bitsbuf array bounds
     */
-    if ( locm_maxCi > this.MAX_BBUF_SIZE ) {
-      locm_maxCi = this.MAX_BBUF_SIZE;
+    if ( locm_maxCi > this.#MAX_BBUF_SIZE ) {
+      locm_maxCi = this.#MAX_BBUF_SIZE;
     }
 
 

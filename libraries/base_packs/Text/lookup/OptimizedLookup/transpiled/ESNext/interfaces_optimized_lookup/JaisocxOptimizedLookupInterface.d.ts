@@ -4,6 +4,10 @@ import { JaisocxCharLookupRet } from "../types_ooptimized_lookup/JaisocxCharLook
 */
 export interface JaisocxOptimizedLookupInterface {
     /**
+    * @method MAX_BBUF_SIZE() returns class field MAX_BBUF_SIZE = 5000;
+    */
+    MAX_BBUF_SIZE(): number;
+    /**
     * @setter setMaxBbufSize for the field MAX_BBUF_SIZE = 5000;
     */
     setMaxBbufSize(maxBbufSize: number): JaisocxOptimizedLookupInterface;

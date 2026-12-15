@@ -2,21 +2,28 @@
 import { TextEncoder } from "node:util";
 import { JaisocxCharLookupRet } from "../types_ooptimized_lookup/JaisocxCharLookupRet.js";
 /**  @class JaisocxOptimizedLookup
- * for a C base library, returns tb of offsets of found char, by numerique equality of symbols.
- */
+* for a C base library, returns tb of offsets of found char, by numerique equality of symbols.
+*/
 export class JaisocxOptimizedLookupCls {
-    MAX_BBUF_SIZE = 1;
+    #MAX_BBUF_SIZE = 1;
     //@ts-ignore
     _textEncoder = (new Object());
     constructor() {
-        this.MAX_BBUF_SIZE = 5000;
+        this.#MAX_BBUF_SIZE = 5000;
         this._textEncoder = (new TextEncoder());
+    }
+    /**
+    * @method MAX_BBUF_SIZE() returns class field MAX_BBUF_SIZE = 5000;
+    */
+    MAX_BBUF_SIZE() {
+        const locm_maxBbufSize = this.#MAX_BBUF_SIZE;
+        return locm_maxBbufSize;
     }
     /**
     * @setter setMaxBbufSize for the field MAX_BBUF_SIZE = 5000;
     */
     setMaxBbufSize(maxBbufSize) {
-        this.MAX_BBUF_SIZE = maxBbufSize;
+        this.#MAX_BBUF_SIZE = maxBbufSize;
         return this;
     }
     /**
@@ -57,8 +64,8 @@ export class JaisocxOptimizedLookupCls {
         * @if ( locm_maxCi > MAX_COUNTER )
         * @aim aligning variables to max number of iterations and bitsbuf array bounds
         */
-        if (locm_maxCi > this.MAX_BBUF_SIZE) {
-            locm_maxCi = this.MAX_BBUF_SIZE;
+        if (locm_maxCi > this.#MAX_BBUF_SIZE) {
+            locm_maxCi = this.#MAX_BBUF_SIZE;
         }
         /**
         * @var locm_equals method's local variable, in order to set to returning object, after lookup finish.
