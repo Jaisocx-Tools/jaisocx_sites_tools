@@ -188,30 +188,36 @@ nearly 85 CPU tacts for the ASM opcode REP CMP on the 85 bytes long RAM block of
 ##  Structure. The JaisocxOptimizedLookupTs
 
 ```ls
-32_000  📚  OptimizedLookup/
-          🗂 src/
-            🗂 optimized_lookup/
-  12_633      📄 JaisocxOptimizedLookup.ts.tmp
-   2_918      📄 JaisocxOptimizedLookupInterface.ts
-     238    📄 index.ts
-          📊 test/
-   5_837    📄 JaisocxOptimizedLookupCls_TestTs.ts
-          🗂 transpiled/
-            🗂 CommonJS/
-            🗂 ESNext/
-            🗂 Resolved/
-              📄 jaisocx_optimized_lookup_resolved.js
-            🗂 Simple/
-              🗂 optimized_lookup/
-                📄 JaisocxOptimizedLookupTs.js
-          📄 index_preview.html
-          📄 optimized_lookup_preview.html
-   1_235  📄 package.json
-     223  📄 package-lock.json
-   4_178  📦 jaisocx-optimized_lookup-1.0.1.tgz
-   5_912  📒 README.md
-          📄 README.html
-
+120_000  📚  OptimizedLookup/
+          🗂  src/
+            🗂  classes_optimized_lookup/
+              📄  JaisocxOptimizedLookupCls.ts
+            🗂  interfaces_optimized_lookup/
+              📄  JaisocxOptimizedLookupInterface.ts
+            🗂  types_ooptimized_lookup/
+              📄  JaisocxCharLookupRet.ts
+              📄  JaisocxTokenLookupRet.ts
+            📊  tests_optimized_lookup/
+              📄  JaisocxOptimizedLookupCls_oneCharLookupTest.ts
+              📄  JaisocxTestI.ts
+              📄  JaisocxTestResult.ts
+            📄  index.ts
+          🗂  transpiled/
+            🗂  CommonJS/
+            🗂  ESNext/
+            🗂  Resolved/
+              📄  jaisocx_optimized_lookup_resolved.js
+            🗂  Simple/
+              🗂  classes_optimized_lookup/
+                📄  JaisocxOptimizedLookupCls.js
+              🗂  types_ooptimized_lookup/
+                📄  JaisocxCharLookupRet.js
+          📄  index_preview.html
+          📄  optimized_lookup_preview.html
+   2_091  📄  package.json
+     223  📄  package-lock.json
+   4_178  📦  jaisocx-optimized_lookup-1.0.4.tgz
+  10_000  📒  README.md
 ```
 
 

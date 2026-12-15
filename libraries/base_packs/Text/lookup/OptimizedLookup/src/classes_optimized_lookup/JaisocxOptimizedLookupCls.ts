@@ -56,7 +56,7 @@ export class JaisocxOptimizedLookupCls implements JaisocxOptimizedLookupInterfac
   ): JaisocxCharLookupRet {
 
     /**
-    * @lines 105 til 112 no_relay_on_stack.
+    * @lines 62 til 67 no_relay_on_stack.
     * @aim no relay on stack, method's local variables declared.
     */
     let locm_bitsbuf: Uint8Array                   = in_bitsbuf;

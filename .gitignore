@@ -19,6 +19,7 @@
 # like idea to publish just typescript in order to save up,
 #     to save up for npm, whether both, CommonJS for legacy support,
 #     ESNext modern, too, then twice.
+/libraries/base_packs/Text/lookup/OptimizedLookup/src/bkp/
 /libraries/base_packs/Text/lookup/OptimizedLookup/transpiled/
 
 
