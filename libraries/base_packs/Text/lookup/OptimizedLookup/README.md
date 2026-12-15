@@ -29,8 +29,6 @@
 
 
 
-
-
 ## The aim of the setup. The JaisocxOptimizedLookupTs
 
   >  💡  The base for a C library for the very quick parsing
@@ -227,28 +225,36 @@ nearly 85 CPU tacts for the ASM opcode REP CMP on the 85 bytes long RAM block of
   **JaisocxOptimizedLookupInterface**
 
   ```typescript
-    // ${package}/src/optimized_lookup/JaisocxOptimizedLookupInterface.ts
+    // @jaisocx OptimizedLookup/src/optimized_lookup/JaisocxOptimizedLookupInterface.ts
 
-    /**  @class JaisocxOptimizedLookupTs
-    * 💡 the parser does the optimized efficient fast way, by numerique equality of symbols
+    import { JaisocxCharLookupRet } from "../types_ooptimized_lookup/JaisocxCharLookupRet.ts";
+
+
+
+    /**  @class JaisocxOptimizedLookup
+    * for a C base library, returns tb of offsets of found char, by numerique equality of symbols.
     */
     export interface JaisocxOptimizedLookupInterface {
 
       /**
-      * 💡 for the easier debug, string values of modes like "mode_tokens__before", "mode_tokens__after"
-      * @method devTrimSurroundingTokens( ...@args ): number[]
+      * @setter setMaxBbufSize for the field MAX_BBUF_SIZE = 5000;
       */
-      devTrimSurroundingTokens (
+      setMaxBbufSize ( maxBbufSize: number ): JaisocxOptimizedLookupInterface;
+
+      /**
+      * @method lookupOneChar
+      */
+      lookupOneChar (
         in_buffer: Uint8Array,
-        in_startPos: number,
-        in_endPos: number,
-        in_tokensBefore: number[][]
-      ): number[];
+        in_charCode: number,
+        in_start: number,
+        in_finish: number,
+        in_maxFound: number,
+        in_maxLenghCi: number
+      ): JaisocxCharLookupRet;
 
     }
   ```
-
-
 
 
 
@@ -259,17 +265,37 @@ nearly 85 CPU tacts for the ASM opcode REP CMP on the 85 bytes long RAM block of
   **IDE, js**
 
   ```javascript
-    // ...
+    let arg_buffer: Uint8Array = this._textEncoder.encode( '<html lang="en" class="clean_start"><body><site><h1> Hello </h1></site></body></html>' );
+    let arg_startPos: number = 0;
+    let arg_endPos: number = ( arg_buffer.byteLength - 1 );
+    let arg_tokenChar: number = ( new String( "<" ) ).charCodeAt (0);
+    let arg_maxFound: number = 2;
+    let arg_maxIterations: number = 100;
+
+    let ci_lookupRet: JaisocxCharLookupRet = ( new JaisocxCharLookupRet() );
+    let ci_foundOffsetsArray: number[] = ( ( new Array(0) ) as number[] );
+
+    ci_lookupRet = jaisocxOptimizedLookup
+      .lookupOneChar (
+        arg_buffer,
+        arg_tokenChar,
+        arg_startPos,
+        arg_endPos,
+        arg_maxFound,
+        arg_maxIterations
+      );
+
+    ci_foundOffsetsArray = ci_lookupRet.foundBbufOffsets;
   ```
 
 
 
 ## Test
 
-  **terminal**
+**terminal**
 
-  ```bash
-    node "./test/JaisocxOptimizedLookupCls_Test.ts.tmp"
+  ```sh
+    node -e "import { TestCls } from './transpiled/ESNext/TestCls.js'; ( new TestCls() ).test();" ./transpiled/ESNext/index.js
   ```
 
 
@@ -284,11 +310,10 @@ nearly 85 CPU tacts for the ASM opcode REP CMP on the 85 bytes long RAM block of
     # cd "/opt/jaisocx/sites_docker_environment/workspace/ts/cloned_repos/jaisocx_sites_tools/libraries/base_packs/text/lookup/OptimizedLookup"
     # cd "./cloned_repos/jaisocx_sites_tools/libraries/base_packs/text/lookup/OptimizedLookup"
     # cd libraries/base_packs/text/lookup/OptimizedLookup
-    
-    node "./test/JaisocxOptimizedLookupCls_Test.ts.tmp"
+
+    # node -e "import { TestCls } from './transpiled/ESNext/TestCls.js'; ( new TestCls() ).test();" ./transpiled/ESNext/index.js
+
   ```
-
-
 
 ---
 
@@ -296,6 +321,6 @@ nearly 85 CPU tacts for the ASM opcode REP CMP on the 85 bytes long RAM block of
 
 Have a nice day,
 
-Jaisocx Software Architect I.P.
+Jaisocx Inc. Software Arcitect I.P.
 
 

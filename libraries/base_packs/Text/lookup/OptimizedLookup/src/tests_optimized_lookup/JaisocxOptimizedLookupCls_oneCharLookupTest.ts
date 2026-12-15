@@ -2,9 +2,11 @@
 
 import { TextEncoder } from "node:util";
 
+import { JaisocxCharLookupRet } from "../types_ooptimized_lookup/JaisocxCharLookupRet.ts";
+import { JaisocxOptimizedLookupCls } from "../classes_optimized_lookup/JaisocxOptimizedLookupCls.ts";
+
 import { JaisocxTestResult } from "./JaisocxTestResult.ts";
 import { JaisocxTestI } from "./JaisocxTestI.ts";
-import { JaisocxOptimizedLookupCls } from "../classes_optimized_lookup/JaisocxOptimizedLookupCls.ts";
 
 
 
@@ -19,20 +21,20 @@ export class JaisocxOptimizedLookupCls_oneCharLookupTest implements JaisocxTestI
   #testsResults: JaisocxTestResult  = ( new Object() );
 
   // @ts-ignore
-  testAssertions: any[]             = ( new Array() );
+  testAssertions: any               = ( new Array() );
 
 
 
   constructor() {
 
-    this.ITERATIONS_MAX    = 1;
+    this.ITERATIONS_MAX    = 5;
 
     this._textEncoder      = ( new TextEncoder() );
 
     this.#testsResults     = ( new Object( { ok: 0, no: 0, sum: 0 } ) ) as JaisocxTestResult;
 
-    this.testAssertions    = [
-      {
+    this.testAssertions    = {
+      "first_token_byte": {
         "text": '<html lang="en" class="clean_start"><body><site><h1> Hello </h1></site></body></html>',
         "text_length": 85,
         "tokens_found": {
@@ -66,86 +68,140 @@ export class JaisocxOptimizedLookupCls_oneCharLookupTest implements JaisocxTestI
           },
           "html_end_tag_left_arrow": {
             "tokens": [ "</" ],
-            "occurencies_number": 4
+            "occurencies_array": [
+              0,
+              36,
+              42,
+              48,
+              59,
+              64,
+              71,
+              78
+            ],
+            "occurencies_number": 8
           },
           "attr_start_quote": {
             "tokens": [ '<', ' ', '="' ],
-            "occurencies_number": 2
+            "occurencies_array": [
+              0,
+              36,
+              42,
+              48,
+              59,
+              64,
+              71,
+              78
+            ],
+            "occurencies_number": 8
           },
           "attr_end_quote": {
             "tokens": [ ' ', '="', '"' ],
-            "occurencies_number": 2
+            "occurencies_array": [
+              5, 15, 52, 58
+            ],
+            "occurencies_number": 4
           }
         }
       }
-    ];
+    };
 
   }
 
 
 
-  test ( assertions: any ): number {
-
-    // let tokens: any[] = [];
-    let foundOffsetsArray: any[] = ( new Array() );
-    // let found: string = "";
+  test (
+    data: any,
+    maxFound: number
+  ): number {
 
     let testNum: number = 0;
 
     let jaisocxOptimizedLookup: JaisocxOptimizedLookupCls = ( new JaisocxOptimizedLookupCls() );
 
-    let loc_text: string = assertions["text"];
+    let loc_text: string = data["text"];
     let arg_buffer: Uint8Array = this._textEncoder.encode( loc_text );
     let arg_startPos: number = 0;
-    let arg_endPos: number = 10;
+    let arg_endPos: number = ( arg_buffer.byteLength - 1 );
     let arg_tokenChar: number = ( new String( "<" ) ).charCodeAt (0);
-    let arg_mode_tokens: number = jaisocxOptimizedLookup.NUM_MODE_TOKENS__BEFORE_N_AFTER;
+    let arg_maxFound: number = maxFound;
+    let arg_maxIterations: number = 400;
 
     let ci_assertion: object = ( new Object() );
     let ci_tokens: any[] = ( new Array() );
     let ci_equals: any[] = ( new Array() );
-    let ci_foundOffsetsArray: any[] = ( new Array() );
+    let ci_lookupRet: JaisocxCharLookupRet = ( new JaisocxCharLookupRet() );
+    let ci_foundOffsetsArray: number[] = ( ( new Array(0) ) as number[] );
 
 
-    let counter = 1;
-    let id = 1;
-    let elemsNumber = assertions.length;
-    let maxNumber = ( elemsNumber + 2 );
+    let counter: number = 1;
+    let id: number = 1;
+
+    // @ts-ignore
+    let assertions: any[] = Object.values( data["tokens_found"] );
+
+    console.log( assertions );
+
+    // @ts-ignore
+    let elemsNumber: number = assertions.length;
+
+    let maxNumber: number = ( elemsNumber );
 
     if ( this.ITERATIONS_MAX < maxNumber ) {
       maxNumber = this.ITERATIONS_MAX;
     }
 
-    ci_level_a: while ( counter <= maxNumber ) {
+
+    let locm_untilMaxCnt: number = ( maxNumber + 2 + 1 );
+    let locm_maxCnt: number = ( maxNumber + 2 - 1 );
+
+
+    ci_level_a: while ( counter < locm_untilMaxCnt ) {
       counter++;
-      if ( counter >= maxNumber ) {
+      if ( counter > locm_maxCnt ) {
         break ci_level_a;
       }
 
       id = ( counter - 2 );
+
+      // @ts-ignore
       ci_assertion = assertions[ id ];
 
       // @ts-ignore
       ci_tokens = ci_assertion[ "tokens" ];
+      console.info( { ci_tokens } );
 
       // @ts-ignore
       ci_equals = ci_assertion[ "occurencies_array" ];
+      if ( arg_maxFound !== 0 ) {
+        // @ts-ignore
+        ci_equals = ci_assertion[ "occurencies_array" ].slice( 0, arg_maxFound );
+      }
 
       arg_tokenChar = ci_tokens[0].charCodeAt(0);
+      console.info( { arg_tokenChar } );
 
-      ci_foundOffsetsArray = jaisocxOptimizedLookup
+      ci_lookupRet = jaisocxOptimizedLookup
         .lookupOneChar (
           arg_buffer,
+          arg_tokenChar,
           arg_startPos,
           arg_endPos,
-          arg_tokenChar,
-          arg_mode_tokens
+          arg_maxFound,
+          arg_maxIterations
         );
+
+      ci_foundOffsetsArray = ci_lookupRet.foundBbufOffsets;
 
 
       console.info( "\n\n" );
 
-      if ( foundOffsetsArray.length !== ci_equals.length ) {
+      console.info( { ci_lookupRet } );
+
+      if ( ci_equals === undefined ) {
+        continue ci_level_a;
+      }
+
+      if ( ci_foundOffsetsArray.length != ci_equals.length ) {
         testNum = this.#testsResults[ "no" ];
         this.#testsResults[ "no" ] = ( testNum + 1 );
 

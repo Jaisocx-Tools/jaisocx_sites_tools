@@ -1,0 +1,15 @@
+import { JaisocxCharLookupRet } from "../types_ooptimized_lookup/JaisocxCharLookupRet.ts";
+/**  @class JaisocxOptimizedLookup
+* for a C base library, returns tb of offsets of found char, by numerique equality of symbols.
+*/
+export interface JaisocxOptimizedLookupInterface {
+    /**
+    * @setter setMaxBbufSize for the field MAX_BBUF_SIZE = 5000;
+    */
+    setMaxBbufSize(maxBbufSize: number): JaisocxOptimizedLookupInterface;
+    /**
+    * @method lookupOneChar
+    */
+    lookupOneChar(in_buffer: Uint8Array, in_charCode: number, in_start: number, in_finish: number, in_maxFound: number, in_maxLenghCi: number): JaisocxCharLookupRet;
+}
+//# sourceMappingURL=JaisocxOptimizedLookupInterface.d.ts.map

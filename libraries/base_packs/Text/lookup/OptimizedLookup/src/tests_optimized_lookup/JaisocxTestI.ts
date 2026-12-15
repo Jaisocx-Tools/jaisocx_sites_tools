@@ -8,7 +8,12 @@
 
 
 export interface JaisocxTestI {
-  test ( assertions: any ): number;
+
+  test (
+    assertions: any,
+    maxFound: number
+  ): number;
+
   printTestsResults(): number;
 }
 

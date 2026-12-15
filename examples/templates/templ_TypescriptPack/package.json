@@ -1,26 +1,88 @@
 {
-  "author": "<Author's Name>",
-  "name": "namespace/package-name",
-  "version": "2.0.1",
-  "description": "The @jaisocx template for a Typescript Package",
-  "keywords": [],
-  "files": [
-    "transpiled/CommonJS",
-    "transpiled/ESNext",
-    "transpiled/Simple",
-    "README.md"
+  "author": "< Author >",
+  "name": "< Namespace >/< bibliotheque name >",
+  "licence": "ICT",
+  "version": "1.0.4",
+  "update_info": "updated README.md",
+  "keywords": [
+    "look up",
+    "buffer",
+    "arraybuffer",
+    "lookup",
+    "index",
+    "indexof",
+    "match",
+    "search",
+    "find",
+    "trim",
+    "parse",
+    "regexp",
+    "charcode"
   ],
-  "type": "module",
-  "main": "./transpiled/CommonJS/index.js",
-  "types": "./transpiled/ESNext/index.d.ts",
-  "module": "./transpiled/ESNext/index.js",
-  "exports": {
-    "require": "./transpiled/CommonJS/index.js",
-    "import": "./transpiled/ESNext/index.js"
+  "description": "The BaseOptimizedParser class is the pack of base methods for symbol-based markup parsing\nlike splitting by text lines, text lines' columns by tabs or spaces, parsers for xml, html, json.\n\nBy the base parser, later we might lookup, parse and trim,\nbeing sure we've done coding tasks due to modern CPU's opcodes supported.\n\nLike a code snippet, or the very small bibliotheque to install and import,\nreviewed for the code transparency, quality and efficiency.",
+  "tech": {
+    "just_js": true,
+    "supports": {
+      "clientside_browser": true,
+      "serverside_express": true,
+      "command_line": true
+    },
+    "requires": {
+      "clientside_browser": false,
+      "serverside_express": false,
+      "command_line": false
+    }
   },
-  "private": false,
+  "engine": {
+    "build": {
+      "year": "2026",
+      "since": "2026 Nov 19 02:02:01 GMT",
+      "node": "26.13.1",
+      "npm": "11.20.0",
+      "tsc": "7.0.2",
+      "tsx": "4.23.15"
+    },
+    "requires": {
+      "year": ">=2014",
+      "node": ">=26.13.1",
+      "npm": ">=11.20.0",
+      "tsc": ">=7.0.2",
+      "tsx": ">=4.23.15"
+    }
+  },
+  "type": "module",
+  "main": "./transpiled/CommonJS/index.cjs",
+  "types": "./transpiled/ESNext/index.d.ts",
+  "module": "./transpiled/ESNext/index.mjs",
+  "exports": {
+    ".": {
+      "import": "./transpiled/ESNext/index.mjs",
+      "require": "./transpiled/CommonJS/index.cjs"
+    }
+  },
   "publishConfig": {
     "access": "public"
+  },
+  "files": [
+    "README.md",
+    "index_preview.html",
+    "example_package_json.bkp",
+    "example_tsconfig_json.bkp",
+    "transpiled/CommonJS",
+    "transpiled/ESNext",
+    "transpiled/Simple"
+  ],
+  "scripts": {
+    "start": "node ./transpiled/ESNext/invoke.js",
+    "test": "node ./transpiled/ESNext/test.js",
+    "ts_test": "npx tsx ./src/test.ts"
+  },
+  "dependencies": {
+    "@jaisocx/command-line": "~1.2.4",
+    "@jaisocx/css-importer": "~1.4.1",
+    "@jaisocx/event-emitter": "~1.4.3",
+    "@jaisocx/file-writer": "~1.2.7",
+    "@jaisocx/tokens-parser": "~1.2.2"
   }
 }
 

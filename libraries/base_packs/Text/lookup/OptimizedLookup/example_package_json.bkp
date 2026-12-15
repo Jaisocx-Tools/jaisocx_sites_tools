@@ -1,7 +1,7 @@
 {
   "thanks": "Intel site on ASM instructions",
-  "author": "Software architect ILLIA POLIANSKYI, Jaisocx Inc.",
-  "licence": "IC",
+  "author": "Jaisocx AG Software arcitect ILLIA POLIANSKYI",
+  "licence": "ICT",
   "name": "@jaisocx/optimized_lookup",
   "version": "1.0.4",
   "update_info": "updated README.md",
@@ -34,22 +34,31 @@
       "command_line": false
     }
   },
-  "deploy": {
-    "year": "2026",
-    "since": "2026 Nov 19 02:02:01 GMT",
-    "node": "26.13.1",
-    "npm": "11.20.0",
-    "ts": "7.0.2",
-    "tsx": "4.23.15"
+  "engine": {
+    "build": {
+      "year": "2026",
+      "since": "2026 Nov 19 02:02:01 GMT",
+      "node": "26.5.0",
+      "npm": "11.20.0",
+      "tsc": "7.0.2",
+      "tsx": "4.23.15"
+    },
+    "requires": {
+      "year": ">=2014",
+      "node": ">=26.5.0",
+      "npm": ">=11.20.0",
+      "tsc": ">=7.0.2",
+      "tsx": ">=4.23.15"
+    }
   },
   "type": "module",
-  "main": "./transpiled/CommonJS/index.js",
+  "main": "./transpiled/CommonJS/index.cjs",
   "types": "./transpiled/ESNext/index.d.ts",
-  "module": "./transpiled/ESNext/index.js",
+  "module": "./transpiled/ESNext/index.mjs",
   "exports": {
     ".": {
-      "import": "./transpiled/ESNext/index.js",
-      "require": "./transpiled/CommonJS/index.js"
+      "require": "./transpiled/CommonJS/index.cjs",
+      "import": "./transpiled/ESNext/index.mjs"
     }
   },
   "publishConfig": {
@@ -57,17 +66,13 @@
   },
   "files": [
     "README.md",
-    "README.html",
     "index_preview.html",
+    "example_tsconfig_json.bkp",
+    "example_package_json.bkp",
     "transpiled/CommonJS",
     "transpiled/ESNext",
-    "transpiled/Simple",
-    "test"
-  ],
-  "scripts": {
-    "start": "node ./transpiled/ESNext/invoke.js",
-    "test": "npx tsx ./test/test.ts"
-  }
+    "transpiled/Simple"
+  ]
 }
 
 
