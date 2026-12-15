@@ -16,6 +16,12 @@
 
 
 
+# like idea to publish just typescript in order to save up,
+#     to save up for npm, whether both, CommonJS for legacy support,
+#     ESNext modern, too, then twice.
+/libraries/base_packs/text/lookup/OptimizedLookup/transpiled
+
+
 # node_modules by npm, yarn, or pnpm
 /cdn/node_cdn_installs/package.json
 /**/node_cdn_installs/package.json
