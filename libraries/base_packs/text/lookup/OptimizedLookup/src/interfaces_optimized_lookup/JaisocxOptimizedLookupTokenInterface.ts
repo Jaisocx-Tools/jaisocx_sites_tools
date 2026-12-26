@@ -112,6 +112,20 @@ export interface JaisocxOptimizedLookupTokenInterface {
     in_tlincl_bbufOffsetFinish: number
   ): JaisocxTokenTellRet[];
 
+  optimizedTokenLookupExcl (
+    in_tx_bbuf: Uint8Array,
+    in_tx_tokens: Uint8Array[],
+    in_tx_bbufOffsetStart: number,
+    in_tx_bbufOffsetFinish: number
+  ): JaisocxTokenTellRet[];
+
+  optimizedTokenLookupByLength (
+    in_tll_bbuf: Uint8Array,
+    in_tll_tokens: Uint8Array[],
+    in_tll_bbufOffsetStart: number,
+    in_tll_bbufNumberOfChars: number
+  ): JaisocxTokenTellRet[];
+
 
 
   offsetsTbTokenLookup (

@@ -462,6 +462,70 @@ export class JaisocxOptimizedLookupTokenCls implements JaisocxOptimizedLookupTok
 
 
 
+  optimizedTokenLookupExcl (
+    in_tx_bbuf: Uint8Array,
+    in_tx_tokens: Uint8Array[],
+    in_tx_bbufOffsetStart: number,
+    in_tx_bbufOffsetFinish: number
+  ): JaisocxTokenTellRet[] {
+
+    let locm_tx_bbuf: Uint8Array                      = in_tx_bbuf;
+    let locm_tx_tokens: Uint8Array[]                  = in_tx_tokens;
+
+    let locm_tx_bbufOffsetStart: number               = in_tx_bbufOffsetStart;
+    let locm_tx_bbufOffsetFinish: number              = in_tx_bbufOffsetFinish;
+
+    const CONST_H_CODE_BASE: number                   = 1;
+
+    let arg_tx_bbufOffsetFinish: number               = ( locm_tx_bbufOffsetFinish + CONST_H_CODE_BASE );
+
+    let loc_tx_ret: JaisocxTokenTellRet               = ( new JaisocxTokenTellRet() );
+
+    loc_tx_ret = this.optimizedTokenLookupIncl (
+      locm_tx_bbuf,
+      locm_tx_tokens,
+      locm_tx_bbufOffsetStart,
+      arg_tx_bbufOffsetFinish
+    );
+
+
+    return loc_tx_ret;
+  }
+
+
+
+  optimizedTokenLookupByLength (
+    in_tll_bbuf: Uint8Array,
+    in_tll_tokens: Uint8Array[],
+    in_tll_bbufOffsetStart: number,
+    in_tll_bbufNumberOfChars: number
+  ): JaisocxTokenTellRet[] {
+
+    let locm_tll_bbuf: Uint8Array                     = in_tll_bbuf;
+    let locm_tll_tokens: Uint8Array[]                 = in_tll_tokens;
+
+    let locm_tll_bbufOffsetStart: number              = in_tll_bbufOffsetStart;
+    let locm_tll_bbufNumberOfChars: number            = in_tll_bbufNumberOfChars;
+
+    const CONST_H_CODE_BASE: number                   = 1;
+
+    let arg_tll_bbufOffsetFinish: number              = ( locm_tll_bbufOffsetStart  + locm_tll_bbufNumberOfChars  - CONST_H_CODE_BASE );
+
+    let loc_tll_ret: JaisocxTokenTellRet              = ( new JaisocxTokenTellRet() );
+
+    loc_tll_ret = this.optimizedTokenLookupIncl (
+      locm_tll_bbuf,
+      locm_tll_tokens,
+      locm_tll_bbufOffsetStart,
+      arg_tll_bbufOffsetFinish
+    );
+
+
+    return loc_tll_ret;
+  }
+
+
+
   // @ts-ignore
   offsetsTbTokenLookup (
     // @ts-ignore
