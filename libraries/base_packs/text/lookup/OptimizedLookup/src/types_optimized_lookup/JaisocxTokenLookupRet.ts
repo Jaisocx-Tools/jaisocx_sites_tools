@@ -1,4 +1,4 @@
-// @jaisocx OptimizedLookup/types_ooptimized_lookup/JaisocxTokenLookupRet.ts
+// @jaisocx OptimizedLookup/types_optimized_lookup/JaisocxTokenLookupRet.ts
 
 export class JaisocxTokenLookupRet {
 

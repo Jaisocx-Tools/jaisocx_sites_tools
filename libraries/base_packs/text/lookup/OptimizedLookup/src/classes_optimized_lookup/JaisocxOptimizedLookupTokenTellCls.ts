@@ -1,18 +1,17 @@
-// @jaisocx OptimizedLookup/classes_optimized_lookup/JaisocxOptimizedLookupTokenCls.ts
+// @jaisocx OptimizedLookup/classes_optimized_lookup/JaisocxOptimizedLookupTokenTellCls.ts
 
 import { JaisocxOptimizedLookupOneCharInterface } from "../interfaces_optimized_lookup/JaisocxOptimizedLookupOneCharInterface.ts";
-import { JaisocxOptimizedLookupTokenInterface } from "../interfaces_optimized_lookup/JaisocxOptimizedLookupTokenInterface.ts";
+import { JaisocxOptimizedLookupTokenTellInterface } from "../interfaces_optimized_lookup/JaisocxOptimizedLookupTokenTellInterface.ts";
 import { JaisocxOptimizedLookupOneCharCls } from "./JaisocxOptimizedLookupOneCharCls.ts";
-// import { JaisocxTokenLookupRet } from "../types_ooptimized_lookup/JaisocxTokenLookupRet.ts";
-import { JaisocxTokenTellRet } from "../types_ooptimized_lookup/JaisocxTokenTellRet.ts";
-import { JaisocxCharLookupRet } from "../types_ooptimized_lookup/JaisocxCharLookupRet.ts";
+import { JaisocxTokenTellRet } from "../types_optimized_lookup/JaisocxTokenTellRet.ts";
+import { JaisocxCharLookupRet } from "../types_optimized_lookup/JaisocxCharLookupRet.ts";
 
 
 
-/**  @class JaisocxOptimizedLookupTokenCls
+/**  @class JaisocxOptimizedLookupTokenTellCls
 * parses the optimized efficient fast way, by numerique equality of symbols
 */
-export class JaisocxOptimizedLookupTokenCls implements JaisocxOptimizedLookupTokenInterface {
+export class JaisocxOptimizedLookupTokenTellCls implements JaisocxOptimizedLookupTokenTellInterface {
 
   #MAX_BBUF_SIZE: number                         = 1;
   #MAX_COUNTER: number                           = 1;
@@ -53,7 +52,7 @@ export class JaisocxOptimizedLookupTokenCls implements JaisocxOptimizedLookupTok
   /**
   * @setter setMaxBbufSize for the field MAX_BBUF_SIZE = 5000;
   */
-  setMaxBbufSize ( maxBbufSize: number ): JaisocxOptimizedLookupTokenInterface {
+  setMaxBbufSize ( maxBbufSize: number ): JaisocxOptimizedLookupTokenTellInterface {
     this.#MAX_BBUF_SIZE = maxBbufSize;
 
     return this;
@@ -63,7 +62,7 @@ export class JaisocxOptimizedLookupTokenCls implements JaisocxOptimizedLookupTok
   /**
   * @setter setMaxLenCi for the field MAX_COUNTER = 1;
   */
-  setMaxLenCi ( maxLenCi: number ): JaisocxOptimizedLookupTokenInterface {
+  setMaxLenCi ( maxLenCi: number ): JaisocxOptimizedLookupTokenTellInterface {
     this.#MAX_COUNTER = maxLenCi;
 
     return this;
@@ -82,7 +81,7 @@ export class JaisocxOptimizedLookupTokenCls implements JaisocxOptimizedLookupTok
   *     since for the ASM opcode REP CMP I'd like to keep just a little function or method,
   *       whether in other programming syntax like PHP, there are similar compiled C++ methods invoked by the ASM instruction.
   */
-  setOptimizedLookupOneCharCls ( cls: JaisocxOptimizedLookupOneCharInterface ): JaisocxOptimizedLookupTokenInterface {
+  setOptimizedLookupOneCharCls ( cls: JaisocxOptimizedLookupOneCharInterface ): JaisocxOptimizedLookupTokenTellInterface {
     // @ts-ignore
     this._optimizedLookupOneCharCls = cls;
 
@@ -128,7 +127,7 @@ export class JaisocxOptimizedLookupTokenCls implements JaisocxOptimizedLookupTok
 
 
 
-  oneTokenLookup (
+  oneTokenTell (
     in_otl_bbuf: Uint8Array,
     in_otl_token: Uint8Array,
     in_otl_bbufOffsetStart: number
@@ -151,7 +150,7 @@ export class JaisocxOptimizedLookupTokenCls implements JaisocxOptimizedLookupTok
 
 
 
-    loc_ret = this.optimizedOneTokenLookupIncl (
+    loc_ret = this.tellOneTokenIncl (
       locm_otl_buffer,
       locm_otl_token,
       arg_otl_bbufOffsetStart,
@@ -166,7 +165,7 @@ export class JaisocxOptimizedLookupTokenCls implements JaisocxOptimizedLookupTok
 
 
 
-  optimizedOneTokenLookupIncl (
+  tellOneTokenIncl (
     in_optli_bbuf: Uint8Array,
     in_optli_token: Uint8Array,
     in_optli_bbufOffsetStart: number,
@@ -194,8 +193,8 @@ export class JaisocxOptimizedLookupTokenCls implements JaisocxOptimizedLookupTok
      * same like CODE_BASE of counters, zero or one. in our method, 2 ( two ).
      * in order to set other variables, where we need their Zero CODE_BASE.
      */
-    const CONST_CI_COUNTER_CODE_BASE: number           = 2;
-    const CONST_H_CODE_BASE: number                    = 1;
+    const CONST_CI_COUNTER_CODE_BASE: number            = 2;
+    const CONST_H_CODE_BASE: number                     = 1;
 
     /**
      * @const CONST_CI_MOREOREQUAL_FINETUNER
@@ -205,7 +204,7 @@ export class JaisocxOptimizedLookupTokenCls implements JaisocxOptimizedLookupTok
      *         in order to compare by more | less in iterations,
      *         saving up on every iteration CPU tacts.
      */
-    const CONST_CI_MOREOREQUAL_FINETUNER: number       = 1;
+    const CONST_CI_MOREOREQUAL_FINETUNER: number        = 1;
 
     let locm_optli_maxLenCi: number                     = this.#MAX_COUNTER;
 
@@ -348,7 +347,7 @@ export class JaisocxOptimizedLookupTokenCls implements JaisocxOptimizedLookupTok
 
 
 
-  optimizedOneTokenLookupExcl (
+  tellOneTokenExcl (
     in_optle_bbuf: Uint8Array,
     in_optle_token: Uint8Array,
     in_optle_bbufOffsetStart: number,
@@ -373,7 +372,7 @@ export class JaisocxOptimizedLookupTokenCls implements JaisocxOptimizedLookupTok
 
     let loc_optle_ret: JaisocxTokenTellRet              = ( new JaisocxTokenTellRet() );
 
-    loc_optle_ret = this.optimizedOneTokenLookupIncl (
+    loc_optle_ret = this.tellOneTokenIncl (
       locm_optle_bbuf,
       locm_optle_token,
       locm_optle_bbufOffsetStart,
@@ -388,7 +387,7 @@ export class JaisocxOptimizedLookupTokenCls implements JaisocxOptimizedLookupTok
 
 
 
-  optimizedOneTokenLookupByLength (
+  tellOneTokenByLength (
     in_optll_bbuf: Uint8Array,
     in_optll_token: Uint8Array,
     in_optll_bbufOffsetStart: number,
@@ -413,7 +412,7 @@ export class JaisocxOptimizedLookupTokenCls implements JaisocxOptimizedLookupTok
 
     let loc_optll_ret: JaisocxTokenTellRet              = ( new JaisocxTokenTellRet() );
 
-    loc_optll_ret = this.optimizedOneTokenLookupIncl (
+    loc_optll_ret = this.tellOneTokenIncl (
       locm_optll_bbuf,
       locm_optll_token,
       locm_optll_bbufOffsetStart,
@@ -424,167 +423,6 @@ export class JaisocxOptimizedLookupTokenCls implements JaisocxOptimizedLookupTok
 
 
     return loc_optll_ret;
-  }
-
-
-
-  tokenLookup (
-    in_tl_bbuf: Uint8Array,
-    in_tl_tokens: Uint8Array[],
-    in_tl_bbufOffsetStart: number
-  ): JaisocxTokenTellRet[] {
-
-    let locm_tl_bbuf: Uint8Array                      = in_tl_bbuf;
-    let locm_tl_tokens: Uint8Array[]                  = in_tl_tokens;
-    let locm_tl_bbufOffsetStart: number               = in_tl_bbufOffsetStart;
-
-    const CONST_H_CODE_BASE: number                   = 1;
-
-    let arg_tl_bbufOffsetFinish: number               = ( this.#MAX_BBUF_SIZE - locm_tl_bbufOffsetStart - CONST_H_CODE_BASE );
-
-    let loc_tl_ret: JaisocxTokenTellRet[]             = ( ( new Array(0) ) as JaisocxTokenTellRet[] );
-
-    loc_tl_ret = this.optimizedTokenLookupIncl (
-      locm_tl_bbuf,
-      locm_tl_tokens,
-      locm_tl_bbufOffsetStart,
-      arg_tl_bbufOffsetFinish
-    );
-
-
-    return loc_tl_ret;
-  }
-
-
-
-  // @ts-ignore
-  optimizedTokenLookupIncl (
-    // @ts-ignore
-    in_tlincl_bbuf: Uint8Array,
-    // @ts-ignore
-    in_tlincl_tokens: Uint8Array[],
-    // @ts-ignore
-    in_tlincl_bbufOffsetStart: number,
-    // @ts-ignore
-    in_tlincl_bbufOffsetFinish: number
-  ): JaisocxTokenTellRet[] {
-
-    throw new Error ( "Method wasn't written." );
-
-  }
-
-
-
-  optimizedTokenLookupExcl (
-    in_tx_bbuf: Uint8Array,
-    in_tx_tokens: Uint8Array[],
-    in_tx_bbufOffsetStart: number,
-    in_tx_bbufOffsetFinish: number
-  ): JaisocxTokenTellRet[] {
-
-    let locm_tx_bbuf: Uint8Array                      = in_tx_bbuf;
-    let locm_tx_tokens: Uint8Array[]                  = in_tx_tokens;
-
-    let locm_tx_bbufOffsetStart: number               = in_tx_bbufOffsetStart;
-    let locm_tx_bbufOffsetFinish: number              = in_tx_bbufOffsetFinish;
-
-    const CONST_H_CODE_BASE: number                   = 1;
-
-    let arg_tx_bbufOffsetFinish: number               = ( locm_tx_bbufOffsetFinish + CONST_H_CODE_BASE );
-
-    let loc_tx_ret: JaisocxTokenTellRet[]             = ( ( new Array(0) ) as JaisocxTokenTellRet[] );
-
-    loc_tx_ret = this.optimizedTokenLookupIncl (
-      locm_tx_bbuf,
-      locm_tx_tokens,
-      locm_tx_bbufOffsetStart,
-      arg_tx_bbufOffsetFinish
-    );
-
-
-    return loc_tx_ret;
-  }
-
-
-
-  optimizedTokenLookupByLength (
-    in_tll_bbuf: Uint8Array,
-    in_tll_tokens: Uint8Array[],
-    in_tll_bbufOffsetStart: number,
-    in_tll_bbufNumberOfChars: number
-  ): JaisocxTokenTellRet[] {
-
-    let locm_tll_bbuf: Uint8Array                     = in_tll_bbuf;
-    let locm_tll_tokens: Uint8Array[]                 = in_tll_tokens;
-
-    let locm_tll_bbufOffsetStart: number              = in_tll_bbufOffsetStart;
-    let locm_tll_bbufNumberOfChars: number            = in_tll_bbufNumberOfChars;
-
-    const CONST_H_CODE_BASE: number                   = 1;
-
-    let arg_tll_bbufOffsetFinish: number              = ( locm_tll_bbufOffsetStart  + locm_tll_bbufNumberOfChars  - CONST_H_CODE_BASE );
-
-    let loc_tll_ret: JaisocxTokenTellRet[]            = ( ( new Array(0) ) as JaisocxTokenTellRet[] );
-
-    loc_tll_ret = this.optimizedTokenLookupIncl (
-      locm_tll_bbuf,
-      locm_tll_tokens,
-      locm_tll_bbufOffsetStart,
-      arg_tll_bbufOffsetFinish
-    );
-
-
-    return loc_tll_ret;
-  }
-
-
-
-  // @ts-ignore
-  offsetsTbTokenLookup (
-    // @ts-ignore
-    in_otb_bbuf: Uint8Array,
-    // @ts-ignore
-    in_otb_tokens: Uint8Array[],
-    // @ts-ignore
-    in_otb_ixTbTokenFirstSymbol: number[],
-    // @ts-ignore
-    in_otb_bbufOffsetStart: number,
-    // @ts-ignore
-    in_otb_bbufOffsetFinish: number,
-    // @ts-ignore
-    in_otb_tokenOffsetStart: number,
-    // @ts-ignore
-    in_otb_tokenOffsetFinish: number,
-    // @ts-ignore
-    in_otb_ixTbStart: number,
-    // @ts-ignore
-    in_otb_ixTbFinish: number,
-    // @ts-ignore
-    in_otb_maxFound: number,
-    // @ts-ignore
-    in_otb_maxLenCi: number
-    // @ts-ignore
-  ): JaisocxTokenTellRet[][] {
-
-    throw new Error ( "Method wasn't written." );
-
-    /* let loc_otb_bbuf: Uint8Array = in_otb_bbuf;
-    let loc_otb_token: Uint8Array = in_otb_token;
-    let loc_otb_ixTbTokenFirstSymbol: number[] = in_otb_ixTbTokenFirstSymbol;
-    let loc_otb_bbufOffsetStart: number = in_otb_bbufOffsetStart;
-    let loc_otb_bbufOffsetFinish: number = in_otb_bbufOffsetFinish;
-    let loc_otb_tokenOffsetStart: number = in_otb_tokenOffsetStart;
-    let loc_otb_tokenOffsetFinish: number = in_otb_tokenOffsetFinish;
-    let loc_otb_ixTbStart: number = in_otb_ixTbStart;
-    let loc_otb_ixTbFinish: number = in_otb_ixTbFinish;
-    let loc_otb_maxFound: number = in_otb_maxFound;
-    let loc_otb_maxLenCi: number = in_otb_maxLenCi;
-
-
-    let loc_charsFound: JaisocxTokenLookupRet[]  = ( ( new Array(1) ) as JaisocxTokenLookupRet[] );
-
-
-    return loc_charsFound; */
   }
 
 }

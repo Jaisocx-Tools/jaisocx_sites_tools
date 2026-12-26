@@ -2,12 +2,11 @@
 
 import { TextEncoder } from "node:util";
 
-import { JaisocxOptimizedLookupTokenCls } from "../classes_optimized_lookup/JaisocxOptimizedLookupTokenCls.ts";
+import { JaisocxOptimizedLookupTokenTellCls } from "../classes_optimized_lookup/JaisocxOptimizedLookupTokenTellCls.ts";
 import { JaisocxOptimizedLookupOneCharCls } from "../classes_optimized_lookup/JaisocxOptimizedLookupOneCharCls.ts";
 
-// import { JaisocxTokenLookupRet } from "../types_ooptimized_lookup/JaisocxTokenLookupRet.ts";
-import { JaisocxTokenTellRet } from "../types_ooptimized_lookup/JaisocxTokenTellRet.ts";
-import { JaisocxCharLookupRet } from "../types_ooptimized_lookup/JaisocxCharLookupRet.ts";
+import { JaisocxTokenTellRet } from "../types_optimized_lookup/JaisocxTokenTellRet.ts";
+import { JaisocxCharLookupRet } from "../types_optimized_lookup/JaisocxCharLookupRet.ts";
 
 import { JaisocxTestResult } from "./JaisocxTestResult.ts";
 import { JaisocxTestI } from "./JaisocxTestI.ts";
@@ -164,8 +163,8 @@ export class JaisocxOptimizedLookupCls_oneTokenTellTest implements JaisocxTestI 
 
     let testNum: number = 0;
 
-    let optimizedLookupTokenCls: JaisocxOptimizedLookupTokenCls = ( new JaisocxOptimizedLookupTokenCls() );
-    optimizedLookupTokenCls
+    let optimizedLookupTokenTellCls: JaisocxOptimizedLookupTokenTellCls = ( new JaisocxOptimizedLookupTokenTellCls() );
+    optimizedLookupTokenTellCls
       .setMaxBbufSize( 85 )
       .setMaxLenCi( 3 )
       .setOptimizedLookupOneCharCls( new JaisocxOptimizedLookupOneCharCls() );
@@ -232,7 +231,7 @@ export class JaisocxOptimizedLookupCls_oneTokenTellTest implements JaisocxTestI 
       arg_tokenChar = ci_tokens[0].charCodeAt(0);
       console.info( { arg_tokenChar } );
 
-      ci_lookupRet = optimizedLookupTokenCls
+      ci_lookupRet = optimizedLookupTokenTellCls
         .lookupOneChar (
           arg_bbuf,
           arg_tokenChar,
@@ -285,8 +284,8 @@ export class JaisocxOptimizedLookupCls_oneTokenTellTest implements JaisocxTestI 
 
     let testNum: number = 0;
 
-    let optimizedLookupTokenCls: JaisocxOptimizedLookupTokenCls = ( new JaisocxOptimizedLookupTokenCls() );
-    optimizedLookupTokenCls
+    let optimizedLookupTokenTellCls: JaisocxOptimizedLookupTokenTellCls = ( new JaisocxOptimizedLookupTokenTellCls() );
+    optimizedLookupTokenTellCls
       .setMaxBbufSize ( 100 )
       .setMaxLenCi ( 20 )
       .setOptimizedLookupOneCharCls ( new JaisocxOptimizedLookupOneCharCls() );
@@ -363,7 +362,7 @@ export class JaisocxOptimizedLookupCls_oneTokenTellTest implements JaisocxTestI 
       }
 
 
-      ci_lookupRet = optimizedLookupTokenCls
+      ci_lookupRet = optimizedLookupTokenTellCls
         .lookupOneChar (
           arg_bbuf,
           arg_tokenChar,
@@ -406,8 +405,8 @@ export class JaisocxOptimizedLookupCls_oneTokenTellTest implements JaisocxTestI 
         ci_ixTokenOffset = ( ci_b_counter - 2 );
         ci_tokenOffset   = ci_foundOneCharOffsetsArray[ ci_ixTokenOffset ];
 
-        const ci_tokenTell: JaisocxTokenTellRet = optimizedLookupTokenCls
-          .oneTokenLookup (
+        const ci_tokenTell: JaisocxTokenTellRet = optimizedLookupTokenTellCls
+          .oneTokenTell (
             arg_bbuf,
             ci_Token,
             ( ci_tokenOffset as number )

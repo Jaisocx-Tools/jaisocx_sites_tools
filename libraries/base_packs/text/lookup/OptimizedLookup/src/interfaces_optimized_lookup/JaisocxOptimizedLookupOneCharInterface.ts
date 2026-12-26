@@ -1,6 +1,6 @@
 // @jaisocx OptimizedLookup/interfaces_optimized_lookup/JaisocxOptimizedLookupOneCharInterface.ts
 
-import { JaisocxCharLookupRet } from "../types_ooptimized_lookup/JaisocxCharLookupRet.ts";
+import { JaisocxCharLookupRet } from "../types_optimized_lookup/JaisocxCharLookupRet.ts";
 
 
 

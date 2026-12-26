@@ -1,4 +1,4 @@
-// @jaisocx OptimizedLookup/types_ooptimized_lookup/JaisocxCharLookupRet.ts
+// @jaisocx OptimizedLookup/types_optimized_lookup/JaisocxCharLookupRet.ts
 
 /**
 * @class JaisocxCharLookupRet datatype

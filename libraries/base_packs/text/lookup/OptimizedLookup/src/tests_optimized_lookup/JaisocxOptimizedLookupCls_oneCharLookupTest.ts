@@ -2,7 +2,7 @@
 
 import { TextEncoder } from "node:util";
 
-import { JaisocxCharLookupRet } from "../types_ooptimized_lookup/JaisocxCharLookupRet.ts";
+import { JaisocxCharLookupRet } from "../types_optimized_lookup/JaisocxCharLookupRet.ts";
 import { JaisocxOptimizedLookupOneCharCls } from "../classes_optimized_lookup/JaisocxOptimizedLookupOneCharCls.ts";
 
 import { JaisocxTestResult } from "./JaisocxTestResult.ts";
