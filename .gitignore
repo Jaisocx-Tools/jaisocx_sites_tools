@@ -1,7 +1,10 @@
 #!/bin/sh
 
 /.idea
+/**/.idea
+
 /.vscode
+/**/.vscode
 
 
 
