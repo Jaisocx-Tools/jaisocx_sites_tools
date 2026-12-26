@@ -68,7 +68,6 @@
     "README.md",
     "index_preview.html",
     "example_tsconfig_json.bkp",
-    "example_package_json.bkp",
     "transpiled/CommonJS",
     "transpiled/ESNext",
     "transpiled/Simple"

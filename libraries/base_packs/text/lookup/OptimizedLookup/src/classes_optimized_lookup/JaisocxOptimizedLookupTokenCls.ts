@@ -428,18 +428,31 @@ export class JaisocxOptimizedLookupTokenCls implements JaisocxOptimizedLookupTok
 
 
 
-  // @ts-ignore
   tokenLookup (
-    // @ts-ignore
     in_tl_bbuf: Uint8Array,
-    // @ts-ignore
     in_tl_tokens: Uint8Array[],
-    // @ts-ignore
     in_tl_bbufOffsetStart: number
   ): JaisocxTokenTellRet[] {
 
-    throw new Error ( "Method wasn't written." );
+    let locm_tl_bbuf: Uint8Array                      = in_tl_bbuf;
+    let locm_tl_tokens: Uint8Array[]                  = in_tl_tokens;
+    let locm_tl_bbufOffsetStart: number               = in_tl_bbufOffsetStart;
 
+    const CONST_H_CODE_BASE: number                   = 1;
+
+    let arg_tl_bbufOffsetFinish: number               = ( this.#MAX_BBUF_SIZE - locm_tl_bbufOffsetStart - CONST_H_CODE_BASE );
+
+    let loc_tl_ret: JaisocxTokenTellRet[]             = ( ( new Array(0) ) as JaisocxTokenTellRet[] );
+
+    loc_tl_ret = this.optimizedTokenLookupIncl (
+      locm_tl_bbuf,
+      locm_tl_tokens,
+      locm_tl_bbufOffsetStart,
+      arg_tl_bbufOffsetFinish
+    );
+
+
+    return loc_tl_ret;
   }
 
 
@@ -479,7 +492,7 @@ export class JaisocxOptimizedLookupTokenCls implements JaisocxOptimizedLookupTok
 
     let arg_tx_bbufOffsetFinish: number               = ( locm_tx_bbufOffsetFinish + CONST_H_CODE_BASE );
 
-    let loc_tx_ret: JaisocxTokenTellRet               = ( new JaisocxTokenTellRet() );
+    let loc_tx_ret: JaisocxTokenTellRet[]             = ( ( new Array(0) ) as JaisocxTokenTellRet[] );
 
     loc_tx_ret = this.optimizedTokenLookupIncl (
       locm_tx_bbuf,
@@ -511,7 +524,7 @@ export class JaisocxOptimizedLookupTokenCls implements JaisocxOptimizedLookupTok
 
     let arg_tll_bbufOffsetFinish: number              = ( locm_tll_bbufOffsetStart  + locm_tll_bbufNumberOfChars  - CONST_H_CODE_BASE );
 
-    let loc_tll_ret: JaisocxTokenTellRet              = ( new JaisocxTokenTellRet() );
+    let loc_tll_ret: JaisocxTokenTellRet[]            = ( ( new Array(0) ) as JaisocxTokenTellRet[] );
 
     loc_tll_ret = this.optimizedTokenLookupIncl (
       locm_tll_bbuf,
