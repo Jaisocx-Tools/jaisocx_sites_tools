@@ -1,0 +1,40 @@
+{
+  "name": "@jaisocx/clean_start_zero",
+  "version": "1.0.3",
+  "description": "Jaisocx Sites Tools base aligning styles, multiplatform fonts, example html pages",
+  "license": "ISC",
+  "author": "Jaisocx Inc. Software Architect I. P.",
+  "keywords": [
+    "css"
+  ],
+  "files": [
+    "index_preview.html",
+    "clean_start_zero_cdn__base.html",
+
+    "favicon/*.ico",
+    "MediaAndStyles/*.css",
+
+    "transpiled/CommonJS",
+    "transpiled/ESNext",
+
+    "webpack.aliases.json",
+
+    "README.md",
+    "README.html"
+  ],
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "./transpiled/CommonJS/index.js",
+  "module": "./transpiled/ESNext/index.js",
+  "exports": {
+    ".": {
+      "import": "./transpiled/ESNext/index.js",
+      "require": "./transpiled/CommonJS/index.js"
+    }
+  }
+}
+
+

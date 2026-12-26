@@ -1,0 +1,47 @@
+{
+  "author": "I. P., Jaisocx Company",
+  "name": "@jaisocx/css_tool_template",
+  "version": "2.1.5",
+  "description": "Two simple html blocks styles with base template and example for responsive styling and color themes. The infrastructure files are here for the webpack, typescript and publications on npm.",
+  "keywords": [
+    "css"
+  ],
+  "files": [
+    "index_preview.html",
+    "css_tool_template_preview.html",
+
+    "MediaAndStyles/*.css",
+    "MediaAndStyles/themes/",
+
+    "transpiled/CommonJS",
+    "transpiled/ESNext",
+
+    "webpack.aliases.json",
+
+    "README.md"
+  ],
+  "optionalDependencies": {
+    "@jaisocx/css_clean_start_lite": "~1.0.2"
+  },
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "./transpiled/CommonJS/index.js",
+  "types": "./transpiled/ESNext/index.d.ts",
+  "module": "./transpiled/ESNext/index.js",
+  "exports": {
+    ".": {
+      "import": "./transpiled/ESNext/index.js",
+      "require": "./transpiled/CommonJS/index.js"
+    },
+    "./WebpackAliases": {
+      "import": "./transpiled/ESNext/webpack.aliases.mjs",
+      "require": "./transpiled/CommonJS/webpack.aliases.cjs"
+    }
+  }
+}
+
+
+

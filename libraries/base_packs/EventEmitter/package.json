@@ -1,0 +1,29 @@
+{
+  "author": "I. P., Jaisocx Company",
+  "name": "@jaisocx/event-emitter",
+  "version": "1.4.3",
+  "description": "",
+  "keywords": [
+    "event",
+    "efficiency",
+    "improval"
+  ],
+  "files": [
+    "transpiled/CommonJS",
+    "transpiled/ESNext",
+    "transpiled/Simple",
+    "README.md"
+  ],
+  "type": "module",
+  "main": "./transpiled/CommonJS/index.js",
+  "types": "./transpiled/ESNext/index.d.ts",
+  "module": "./transpiled/ESNext/index.js",
+  "exports": {
+    "require": "./transpiled/CommonJS/index.js",
+    "import": "./transpiled/ESNext/index.js"
+  },
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}

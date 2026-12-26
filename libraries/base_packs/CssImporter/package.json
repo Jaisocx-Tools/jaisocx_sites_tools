@@ -1,0 +1,38 @@
+{
+  "author": "I. P., Jaisocx Company",
+  "name": "@jaisocx/css-importer",
+  "version": "1.4.2",
+  "description": "Like the Webpack, builds a bundle of several sources, however just with .css stylesheets, and also very fast, in milliseconds.",
+  "keywords": [
+    "css",
+    "css import",
+    "import resolver",
+    "bundler"
+  ],
+  "files": [
+    "transpiled/CommonJS",
+    "transpiled/ESNext",
+    "README.md"
+  ],
+  "dependencies": {
+    "@jaisocx/event-emitter": "file:../EventEmitter",
+    "@jaisocx/file-writer": "file:../FileWriter",
+    "@jaisocx/text": "file:../text/Text",
+    "@jaisocx/tokens-parser": "file:../text/parsers/TokensParser",
+    "@jaisocx/trimmer": "file:../text/trimmers/Trimmer"
+  },
+  "type": "module",
+  "main": "./transpiled/CommonJS/index.js",
+  "types": "./transpiled/ESNext/index.d.ts",
+  "module": "./transpiled/ESNext/index.js",
+  "exports": {
+    "require": "./transpiled/CommonJS/index.js",
+    "import": "./transpiled/ESNext/index.js"
+  },
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}
+
+

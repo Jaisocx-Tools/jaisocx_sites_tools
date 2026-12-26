@@ -1,0 +1,33 @@
+{
+  "author": "I. P., Jaisocx Company",
+  "name": "@jaisocx/responsive-sizes",
+  "version": "1.3.7",
+  "description": "",
+  "keywords": [],
+  "files": [
+    "index.preview.html",
+
+    "transpiled/CommonJS",
+    "transpiled/ESNext",
+    "transpiled/Simple",
+
+    "README.md"
+  ],
+  "optionalDependencies": {
+    "@jaisocx/css-clean-start-2": "~1.2.9"
+  },
+  "type": "module",
+  "main": "./transpiled/CommonJS/index.js",
+  "types": "./transpiled/ESNext/index.d.ts",
+  "module": "./transpiled/ESNext/index.js",
+  "exports": {
+    "require": "./transpiled/CommonJS/index.js",
+    "import": "./transpiled/ESNext/index.js"
+  },
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}
+
+

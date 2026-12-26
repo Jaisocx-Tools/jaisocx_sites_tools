@@ -1,0 +1,58 @@
+{
+  "author": "I. P., Jaisocx Company",
+  "name": "@jaisocx/css-clean-start-2",
+  "version": "1.2.9",
+  "description": "Css sites resetting default styles with main.css of few hundereds css code lines, and the very nice infrastructure for responsive sites bugfixing and fine-tuning",
+  "keywords": [
+    "css",
+    "styles"
+  ],
+  "files": [
+    "favicon",
+
+    "index.preview.html",
+    "responsive_sizes.html",
+    "with_preloaded_fonts_cdn__preview.html",
+    "with_preloaded_fonts_node_modules__preview.html",
+
+    "MediaAndStyles/*.css",
+    "MediaAndStyles/themes/theme_base",
+    "MediaAndStyles/themes/theme_lightmode",
+    "MediaAndStyles/themes/theme_darkmode",
+    "MediaAndStyles/themes/theme_visible_height",
+
+    "transpiled/CommonJS",
+    "transpiled/ESNext",
+
+    "webpack.aliases.json",
+
+    "README.md"
+  ],
+  "devDependencies": {
+    "@jaisocx/responsive-sizes": "~1.3.4"
+  },
+  "optionalDependencies": {
+    "@jaisocx/media_tools_fonts_base": "~1.0.9"
+  },
+  "type": "module",
+  "main": "./transpiled/CommonJS/index.js",
+  "types": "./transpiled/ESNext/index.d.ts",
+  "module": "./transpiled/ESNext/index.js",
+  "exports": {
+    ".": {
+      "import": "./transpiled/ESNext/index.js",
+      "require": "./transpiled/CommonJS/index.js"
+    },
+    "./WebpackAliases": {
+      "import": "./transpiled/ESNext/webpack.aliases.mjs",
+      "require": "./transpiled/CommonJS/webpack.aliases.cjs"
+    }
+  },
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}
+
+
+

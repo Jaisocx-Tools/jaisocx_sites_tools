@@ -1,0 +1,25 @@
+
+/.env
+
+/.idea
+/.vscode
+
+/node_modules/
+
+# npm
+/package-lock.json
+
+# yarn
+/yarn.lock
+
+# pnpm
+/package.json5
+/package.yml
+/package.yaml
+/pnpm-workspace.yaml
+/.pnpmfile.cjs
+
+/.DS_Store
+/**/.DS_Store
+
+

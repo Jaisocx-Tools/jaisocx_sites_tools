@@ -1,0 +1,43 @@
+{
+  "name": "@jaisocx/tooltip",
+  "keywords": [
+    "tooltip"
+  ],
+  "description": "The js tool, showing on some event, sets the right apparance, and calculates the appearance relative to the targetEvent html node, when the js tool is not in the browser visible area",
+  "author": "Jaisocx",
+  "version": "1.2.6",
+  "private": false,
+  "type": "module",
+  "main": "./transpiled/CommonJS/index.js",
+  "types": "./transpiled/ESNext/index.d.ts",
+  "module": "./transpiled/ESNext/index.js",
+  "exports": {
+    ".": {
+      "import": "./transpiled/ESNext/index.js",
+      "require": "./transpiled/CommonJS/index.js"
+    },
+    "./WebpackAliases": {
+      "import": "./transpiled/ESNext/webpack.aliases.mjs",
+      "require": "./transpiled/CommonJS/webpack.aliases.cjs"
+    }
+  },
+  "files": [
+    "transpiled/CommonJS",
+    "transpiled/ESNext",
+    "transpiled/Simple",
+    "MediaAndStyles",
+    "webpack.aliases.json",
+    "README.md"
+  ],
+  "optionalDependencies": {
+    "@jaisocx/event-emitter": "~1.4.3",
+    "@jaisocx/template-renderer": "~1.6.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "ISC"
+}
+
+
+

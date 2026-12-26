@@ -1,0 +1,52 @@
+{
+  "author": "I. P., Jaisocx Company",
+  "name": "@jaisocx/css-table-ordered",
+  "version": "2.4.5",
+  "description": "Css sites tool styling a server side rendered database table data to a grid view, with solutions for sticky scroll and order by on columns via browser's js engine",
+  "keywords": [
+    "table",
+    "order_by",
+    "css",
+    "styles",
+    "ui"
+  ],
+  "files": [
+    "README.md",
+    "webpack.aliases.json",
+
+    "css_table_ordered_few_rows_preview.html",
+    "css_table_ordered_preview.html",
+    "index_preview.html",
+
+    "MediaAndStyles/*.css",
+    "MediaAndStyles/themes/theme_base/",
+    "MediaAndStyles/themes/theme_fixed_columns_labels/",
+    "MediaAndStyles/themes/theme_jaisocx_folder_listing/",
+
+    "transpiled/CommonJS/",
+    "transpiled/ESNext/",
+    "transpiled/Simple/"
+  ],
+  "optionalDependencies": {
+    "@jaisocx/css_clean_start_lite": "~1.0.3",
+    "@jaisocx/css-table": "~3.5.93"
+  },
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "./transpiled/CommonJS/index.js",
+  "types": "./transpiled/ESNext/index.d.ts",
+  "module": "./transpiled/ESNext/index.js",
+  "exports": {
+    ".": {
+      "import": "./transpiled/ESNext/index.js",
+      "require": "./transpiled/CommonJS/index.js"
+    },
+    "./WebpackAliases": {
+      "import": "./transpiled/ESNext/webpack.aliases.mjs",
+      "require": "./transpiled/CommonJS/webpack.aliases.cjs"
+    }
+  }
+}

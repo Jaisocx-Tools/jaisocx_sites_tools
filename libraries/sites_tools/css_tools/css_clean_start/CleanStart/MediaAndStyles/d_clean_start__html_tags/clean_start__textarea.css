@@ -1,0 +1,33 @@
+
+/* @start clean_start_tiny html tag textarea */
+.clean_start textarea {
+
+  font-family:             var(--clean_start--textarea--font-family, Arial);
+  line-height:             var(--clean_start--textarea--line-height, 1.2rem);
+  font-size:               var(--clean_start--textarea--font-size, 0.9rem);
+
+  padding:                 var(--clean_start--textarea--padding, 0 0 0 0);
+  margin:                  var(--clean_start--textarea--margin, 0 0 0 0);
+
+  min-width:               var(--clean_start--textarea--min-width, unset);
+  max-width:               var(--clean_start--textarea--max-width, 100%);
+  width:                   var(--clean_start--textarea--width, 10rem);
+
+  color:                   var(--clean_start--textarea--color, #303030);
+  background:              var(--clean_start--textarea--background, #fdfdfd);
+
+  border:                  var(--clean_start--textarea--border, 0.4px solid #ddd);
+  outline:                 var(--clean_start--textarea--outline, 0 solid lime);
+
+}
+
+.clean_start textarea:hover {
+  color:                   var(--clean_start--textarea_hover--color, #050505);
+  background:              var(--clean_start--textarea_hover--background, #fefefe);
+
+  border:                  var(--clean_start--textarea_hover--border, 0.4px solid lime);
+  outline:                 var(--clean_start--textarea_hover--outline, 0 solid lime);
+}
+/* @finish clean_start_tiny html tag textarea */
+
+
