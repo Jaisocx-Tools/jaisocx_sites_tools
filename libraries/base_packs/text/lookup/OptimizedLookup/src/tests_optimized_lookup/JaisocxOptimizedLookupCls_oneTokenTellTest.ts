@@ -48,7 +48,7 @@ export class JaisocxOptimizedLookupCls_oneTokenTellTest implements JaisocxTestI 
           },
           "body_tag": {
             "tokens": [ "body>" ],
-            "occurencies_array": [ 36, 72 ],
+            "occurencies_array": [ 37, 73 ],
             "occurencies_number": 2
           },
           "site_tag": {
@@ -58,7 +58,7 @@ export class JaisocxOptimizedLookupCls_oneTokenTellTest implements JaisocxTestI 
           },
           "h_tag": {
             "tokens": [ "h1>" ],
-            "occurencies_array": [ 48, 60 ],
+            "occurencies_array": [ 49, 61 ],
             "occurencies_number": 2
           },
         }
@@ -252,7 +252,20 @@ export class JaisocxOptimizedLookupCls_oneTokenTellTest implements JaisocxTestI 
         continue ci_a_marker;
       }
 
-      if ( ci_foundOffsetsArray.length != ci_equals.length ) {
+
+
+      let ci_equal_arrays: boolean = ( ci_foundOffsetsArray.length === ci_equals.length );
+
+      if ( ci_equal_arrays === true ) {
+        let ci_json_found: string     = JSON.stringify( ci_foundOffsetsArray);
+        let ci_json_assertion: string = JSON.stringify( ci_equals );
+
+        ci_equal_arrays = ( ci_json_found === ci_json_assertion );
+      }
+
+
+
+      if ( ci_equal_arrays === false ) {
         testNum = this.#testsResults[ "no" ];
         this.#testsResults[ "no" ] = ( testNum + 1 );
 

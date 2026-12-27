@@ -306,7 +306,8 @@ nearly 85 CPU tacts for the ASM opcode REP CMP on the 85 bytes long RAM block of
 **terminal**
 
   ```sh
-    node -e "import { TestCls } from './transpiled/ESNext/TestCls.js'; ( new TestCls() ).test();" ./transpiled/ESNext/index.js
+    cd ./transpiled/ESNext/
+    node -e "import { TestCls } from './TestCls.js'; ( new TestCls() ).test();" ./index.js
   ```
 
 
