@@ -430,7 +430,7 @@ export class JaisocxOptimizedLookupTokenTellCls implements JaisocxOptimizedLooku
   offsetsTbTokenLookup (
     in_otb_bbuf: Uint8Array,
     in_otb_token: Uint8Array,
-    in_otb_ixTbTokenFirstSymbol: number[],
+    in_otb_TbOfIxTokenFirstSymbol: number[],
     in_otb_bbufOffsetStart: number,
     in_otb_bbufOffsetFinish: number,
     in_otb_tokenOffsetStart: number,
@@ -443,7 +443,7 @@ export class JaisocxOptimizedLookupTokenTellCls implements JaisocxOptimizedLooku
 
     let loc_otb_bbuf: Uint8Array = in_otb_bbuf;
     let loc_otb_token: Uint8Array = in_otb_token;
-    let loc_otb_ixTbTokenFirstSymbol: number[] = in_otb_ixTbTokenFirstSymbol;
+    let loc_otb_TbOfIxTokenFirstSymbol: number[] = in_otb_TbOfIxTokenFirstSymbol;
     let loc_otb_bbufOffsetStart: number = in_otb_bbufOffsetStart;
     let loc_otb_bbufOffsetFinish: number = in_otb_bbufOffsetFinish;
     let loc_otb_tokenOffsetStart: number = in_otb_tokenOffsetStart;
@@ -458,65 +458,162 @@ export class JaisocxOptimizedLookupTokenTellCls implements JaisocxOptimizedLooku
     const CONST_H_CODE_BASE: number                     = 1;
     const CONST_CI_MOREOREQUAL_FINETUNER: number        = 1;
 
-    let locm_tlincl_lenTb: number                       = loc_otb_ixTbTokenFirstSymbol.length;
-    let loc_tlincl_arrayTokenTellRet: JaisocxTokenTellRet[] = ( ( new Array(locm_tlincl_lenTb) ) as JaisocxTokenTellRet[] );
-    let loc_tlincl_ret: JaisocxTokenTellRet[]           = ( ( new Array(0) ) as JaisocxTokenTellRet[] );
+    let locm_otb_lenBbuf: number                        = in_otb_bbuf.length;
+    let locm_otb_lenToken: number                       = in_otb_token.length;
+    let locm_otb_lenTb: number                          = loc_otb_TbOfIxTokenFirstSymbol.length;
 
-    let locm_tlincl_untilCounter: number                = 1;
-    let locm_tlincl_maxCounter: number                  = 1;
-    let locm_tlincl_maxIxBbufChar: number               = 1;
-    let locm_tlincl_maxIxTokenChar: number              = 1;
+    let loc_otb_arrayTokenTellRet: JaisocxTokenTellRet[] = ( ( new Array(locm_otb_lenTb) ) as JaisocxTokenTellRet[] );
+    let loc_otb_ret: JaisocxTokenTellRet[]              = ( ( new Array(0) ) as JaisocxTokenTellRet[] );
+    let locci_otb_tokenTellRet: JaisocxTokenTellRet|undefined = ( new JaisocxTokenTellRet() );
 
-    let locci_tlincl_counter: number                    = 1;
-    let locci_tlincl_offsetBbufChar: number             = 1;
-    let locci_tlincl_offsetTokenChar: number            = 1;
-    let locci_tlincl_ixToken: number                    = 1;
+    let locm_otb_untilCounter: number                = 1;
+    let locm_otb_maxCounter: number                  = 1;
+    let locm_otb_maxIxTb: number                     = 1;
+    let locm_otb_maxIxBbufChar: number               = 1;
+    let locm_otb_maxIxTokenChar: number              = 1;
 
-    let locci_tlincl_BbufChar: number|undefined          = 1;
-    let locci_tlincl_TokenChar: number|undefined         = 1;
+    let locci_otb_counter: number                    = 1;
+    let locci_otb_ixTb: number                       = 1;
+    let locci_otb_offsetBbufChar: number|undefined    = 1;
+    // let locci_otb_offsetTokenChar: number            = 1;
+    let locci_otb_ixTokenTellRet: number             = 1;
+    let locci_otb_ixFoundTokenTellRet: number        = 1;
 
-    let locci_tlincl_equals: boolean                    = false;
-    let locci_tlincl_found: boolean                     = false;
-    let locm_tlincl_found: boolean                      = false;
+    // let locci_otb_BbufChar: number|undefined          = 1;
+    // let locci_otb_TokenChar: number|undefined         = 1;
+
+    // let locci_otb_equals: boolean                    = false;
+    // let locci_otb_found: boolean                     = false;
+    // let locm_otb_found: boolean                      = false;
 
 
-    locm_tlincl_untilCounter                            = ( locm_tlincl_lenTb + CONST_CI_COUNTER_CODE_BASE + CONST_CI_MOREOREQUAL_FINETUNER );
-    locm_tlincl_maxCounter                              = ( locm_tlincl_lenTb + CONST_CI_COUNTER_CODE_BASE );
-    locm_tlincl_maxIxBbufChar                           = loc_otb_bbufOffsetFinish;
-    locm_tlincl_maxIxTokenChar                          = ( loc_otb_token.length - CONST_H_CODE_BASE );
-    locci_tlincl_counter                                = 1;
 
-    if ( locm_tlincl_maxCounter > ( this.#MAX_COUNTER + CONST_CI_COUNTER_CODE_BASE ) ) {
-      locm_tlincl_maxCounter     = ( this.#MAX_COUNTER + CONST_CI_COUNTER_CODE_BASE );
-      locm_tlincl_untilCounter   = ( this.#MAX_COUNTER + CONST_CI_COUNTER_CODE_BASE + CONST_CI_MOREOREQUAL_FINETUNER );
-      locm_tlincl_maxIxTokenChar = this.#MAX_COUNTER;
+    locci_otb_counter                                = ( loc_otb_ixTbStart + CONST_H_CODE_BASE );
+
+    locm_otb_untilCounter                            = ( locm_otb_lenTb + CONST_CI_COUNTER_CODE_BASE + CONST_CI_MOREOREQUAL_FINETUNER );
+    locm_otb_maxCounter                              = ( locm_otb_lenTb + CONST_CI_COUNTER_CODE_BASE );
+    locm_otb_maxIxTb                                 = ( locm_otb_lenTb - CONST_H_CODE_BASE );
+
+    if ( locm_otb_maxIxTb > loc_otb_ixTbFinish ) {
+      locm_otb_untilCounter                            = ( loc_otb_ixTbFinish + CONST_CI_COUNTER_CODE_BASE + CONST_CI_MOREOREQUAL_FINETUNER );
+      locm_otb_maxCounter                              = ( loc_otb_ixTbFinish + CONST_CI_COUNTER_CODE_BASE );
+      locm_otb_maxIxTb                                 = loc_otb_ixTbFinish;
     }
 
-    locci_tlincl_singleTokenLookupRet.offsetBbufTokenStart  = locm_tlincl_bbufOffsetStart;
-    locci_tlincl_singleTokenLookupRet.offsetBbufTokenFinish = ( locm_tlincl_bbufOffsetStart - 1 );
+    if ( loc_otb_maxLenCi > this.#MAX_COUNTER ) {
+      loc_otb_maxLenCi = this.#MAX_COUNTER;
+    }
+
+    if ( locm_otb_maxCounter > ( loc_otb_maxLenCi + CONST_CI_COUNTER_CODE_BASE ) ) {
+      locm_otb_untilCounter   = ( loc_otb_maxLenCi + CONST_CI_COUNTER_CODE_BASE + CONST_CI_MOREOREQUAL_FINETUNER );
+      locm_otb_maxCounter     = ( loc_otb_maxLenCi + CONST_CI_COUNTER_CODE_BASE );
+      locm_otb_maxIxTb        = ( loc_otb_maxLenCi - CONST_H_CODE_BASE );
+    }
+
+    if ( loc_otb_ixTbStart > locm_otb_maxIxTb ) {
+      throw new Error( "Array OutOfBounds!" );
+    }
 
 
-    /* @start ci_tlincl_marker lookup by many tokens */
-    ci_tlincl_marker: while ( locci_tlincl_counter < locm_tlincl_untilCounter ) {
 
-      locci_tlincl_counter++;
-      if ( locci_tlincl_counter > locm_tlincl_maxCounter ) {
-        break ci_tlincl_marker;
+    locm_otb_maxIxBbufChar      = ( locm_otb_lenBbuf - CONST_H_CODE_BASE );
+
+    if ( loc_otb_bbufOffsetStart > locm_otb_maxIxBbufChar ) {
+      throw new Error( "Array OutOfBounds!" );
+    }
+
+    if ( locm_otb_maxIxBbufChar > loc_otb_bbufOffsetFinish ) {
+      locm_otb_maxIxBbufChar    = loc_otb_bbufOffsetFinish;
+    }
+
+    if ( locm_otb_maxIxBbufChar > ( loc_otb_bbufOffsetStart + this.#MAX_BBUF_SIZE - CONST_H_CODE_BASE ) ) {
+      locm_otb_maxIxBbufChar    = ( loc_otb_bbufOffsetStart + this.#MAX_BBUF_SIZE - CONST_H_CODE_BASE );
+    }
+
+
+
+    if ( loc_otb_tokenOffsetStart > ( locm_otb_lenToken - CONST_H_CODE_BASE ) ) {
+      throw new Error( "Array OutOfBounds!" );
+    }
+
+    locm_otb_maxIxTokenChar = ( locm_otb_lenToken - CONST_H_CODE_BASE );
+
+    if ( locm_otb_maxIxTokenChar > loc_otb_tokenOffsetFinish ) {
+      locm_otb_maxIxTokenChar = loc_otb_tokenOffsetFinish;
+    }
+
+    let loc_wasLookupShorter: boolean = false;
+    if ( locm_otb_maxIxTokenChar > ( loc_otb_tokenOffsetStart + this.#MAX_BBUF_SIZE - CONST_H_CODE_BASE ) ) {
+      locm_otb_maxIxTokenChar = ( loc_otb_tokenOffsetStart + this.#MAX_BBUF_SIZE - CONST_H_CODE_BASE );
+      loc_wasLookupShorter = true;
+    }
+
+
+
+    locci_otb_ixFoundTokenTellRet = 0;
+
+    /* @start ci_otb_marker lookup by many tokens */
+    ci_otb_marker: while ( locci_otb_counter < locm_otb_untilCounter ) {
+
+      locci_otb_counter++;
+      if ( locci_otb_counter > locm_otb_maxCounter ) {
+        break ci_otb_marker;
+      }
+
+      locci_otb_ixTb = ( loc_otb_ixTbStart + locci_otb_counter - CONST_CI_COUNTER_CODE_BASE );
+      if ( locci_otb_ixTb > locm_otb_maxIxTb ) {
+        break ci_otb_marker;
+      }
+
+      locci_otb_offsetBbufChar = loc_otb_TbOfIxTokenFirstSymbol[ locci_otb_ixTb ];
+      if ( locci_otb_offsetBbufChar === undefined ) {
+        throw new Error( "wrong ix in Tb of ixTokenFirstSymbol!" );
+      }
+
+      if ( locci_otb_offsetBbufChar > locm_otb_maxIxBbufChar ) {
+        break ci_otb_marker;
+      }
+
+      locci_otb_ixTokenTellRet = ( locci_otb_counter - CONST_CI_COUNTER_CODE_BASE );
+      loc_otb_arrayTokenTellRet[ locci_otb_ixTokenTellRet ] = this.tellOneTokenIncl (
+          loc_otb_bbuf,
+          loc_otb_token,
+          locci_otb_offsetBbufChar,
+          locm_otb_maxIxBbufChar,
+          loc_otb_tokenOffsetStart,
+          locm_otb_maxIxTokenChar
+        );
+      locci_otb_tokenTellRet = loc_otb_arrayTokenTellRet[ locci_otb_ixTokenTellRet ];
+
+      if ( locci_otb_tokenTellRet === undefined ) {
+        throw new Error( "Array OutOfBounds!" );
+      }
+
+      if (loc_wasLookupShorter === true ) {
+        locci_otb_tokenTellRet.wasLookupShorter = true;
+      }
+
+      if ( locci_otb_tokenTellRet.wasTokenFound === true ) {
+        locci_otb_ixFoundTokenTellRet++;
+      }
+
+      if ( locci_otb_ixFoundTokenTellRet > loc_otb_maxFound ) {
+        break ci_otb_marker;
       }
 
 
-      locci_tlincl_offsetBbufChar = ( loc_otb_bbufOffsetStart + locci_tlincl_counter - CONST_CI_COUNTER_CODE_BASE );
-      if ( locci_tlincl_offsetBbufChar > locm_tlincl_maxIxBbufChar ) {
-        break ci_tlincl_marker;
-      }
 
-
-
-      continue ci_tlincl_marker;
+      continue ci_otb_marker;
     }
 
+    loc_otb_ret = loc_otb_arrayTokenTellRet
+      .slice (
+        0,
+        ( locci_otb_ixTokenTellRet + CONST_H_CODE_BASE )
+      );
 
-    return loc_charsFound;
+
+    return loc_otb_ret;
   }
 
 }
