@@ -1,6 +1,7 @@
 // @jaisocx OptimizedLookup/interfaces_optimized_lookup/JaisocxOptimizedLookupTokensInterface.ts
 
 import { JaisocxOptimizedLookupOneCharInterface } from "./JaisocxOptimizedLookupOneCharInterface.ts";
+import { JaisocxOptimizedLookupTokenTellInterface } from "./JaisocxOptimizedLookupTokenTellInterface.ts";
 import { JaisocxTokenTellRet } from "../types_optimized_lookup/JaisocxTokenTellRet.ts";
 
 
@@ -17,7 +18,13 @@ export interface JaisocxOptimizedLookupTokensInterface {
 
 
   /**
-  * @method MAX_COUNTER() returns class field MAX_BBUF_SIZE = 1;
+  * @method MAX_TOKEN_LOOKUP_BBUF_SIZE() returns class field MAX_TOKEN_LOOKUP_BBUF_SIZE = 100;
+  */
+  MAX_TOKEN_LOOKUP_BBUF_SIZE(): number;
+
+
+  /**
+  * @method MAX_COUNTER() returns class field MAX_COUNTER = 1;
   */
   MAX_COUNTER(): number;
 
@@ -26,6 +33,12 @@ export interface JaisocxOptimizedLookupTokensInterface {
   * @setter setMaxBbufSize for the field MAX_BBUF_SIZE = 5000;
   */
   setMaxBbufSize ( maxBbufSize: number ): JaisocxOptimizedLookupTokensInterface;
+
+
+  /**
+  * @setter setMaxTokenLookupBbufSize for the field MAX_BBUF_SIZE = 5000;
+  */
+  setMaxTokenLookupBbufSize ( maxTokenLookupBbufSize: number ): JaisocxOptimizedLookupTokensInterface;
 
 
   /**
@@ -46,6 +59,8 @@ export interface JaisocxOptimizedLookupTokensInterface {
   *       whether in other programming syntax like PHP, there are similar compiled C++ methods invoked by the ASM instruction.
   */
   setOptimizedLookupOneCharCls ( cls: JaisocxOptimizedLookupOneCharInterface ): JaisocxOptimizedLookupTokensInterface;
+
+  setOptimizedLookupTokenTellCls ( cls: JaisocxOptimizedLookupTokenTellInterface ): JaisocxOptimizedLookupTokensInterface;
 
 
 

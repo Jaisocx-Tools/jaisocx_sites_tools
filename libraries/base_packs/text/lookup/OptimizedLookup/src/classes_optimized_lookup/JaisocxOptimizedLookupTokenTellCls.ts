@@ -367,8 +367,8 @@ export class JaisocxOptimizedLookupTokenTellCls implements JaisocxOptimizedLooku
 
     const CONST_H_CODE_BASE: number                     = 1;
 
-    let arg_optle_bbufOffsetFinish: number              = ( locm_optle_bbufOffsetFinish  + CONST_H_CODE_BASE );
-    let arg_optle_tokenOffsetFinish: number             = ( locm_optle_tokenOffsetFinish + CONST_H_CODE_BASE );
+    let arg_optle_bbufOffsetFinish: number              = ( locm_optle_bbufOffsetFinish  - CONST_H_CODE_BASE );
+    let arg_optle_tokenOffsetFinish: number             = ( locm_optle_tokenOffsetFinish - CONST_H_CODE_BASE );
 
     let loc_optle_ret: JaisocxTokenTellRet              = ( new JaisocxTokenTellRet() );
 

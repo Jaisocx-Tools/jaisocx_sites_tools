@@ -18,7 +18,7 @@ export interface JaisocxOptimizedLookupTokenTellInterface {
 
 
   /**
-  * @method MAX_COUNTER() returns class field MAX_BBUF_SIZE = 1;
+  * @method MAX_COUNTER() returns class field MAX_COUNTER = 1;
   */
   MAX_COUNTER(): number;
 
