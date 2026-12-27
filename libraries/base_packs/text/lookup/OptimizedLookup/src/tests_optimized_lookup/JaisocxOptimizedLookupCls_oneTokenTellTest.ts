@@ -440,7 +440,19 @@ export class JaisocxOptimizedLookupCls_oneTokenTellTest implements JaisocxTestI 
       console.info ( { ci_foundOneTokenOffsetsArray } );
 
 
-      if ( ci_foundOneTokenOffsetsArray.length != arrayOccurencies.length ) {
+
+      let ci_equal_arrays: boolean = ( ci_foundOneTokenOffsetsArray.length === arrayOccurencies.length );
+
+      if ( ci_equal_arrays === true ) {
+        let ci_json_found: string     = JSON.stringify( ci_foundOneTokenOffsetsArray);
+        let ci_json_assertion: string = JSON.stringify( arrayOccurencies );
+
+        ci_equal_arrays = ( ci_json_found === ci_json_assertion );
+      }
+
+
+
+      if ( ci_equal_arrays === false ) {
         testNum = this.#testsResults[ "no" ];
         this.#testsResults[ "no" ] = ( testNum + 1 );
 
