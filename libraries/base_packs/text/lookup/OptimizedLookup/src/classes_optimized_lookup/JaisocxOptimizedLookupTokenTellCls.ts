@@ -425,6 +425,100 @@ export class JaisocxOptimizedLookupTokenTellCls implements JaisocxOptimizedLooku
     return loc_optll_ret;
   }
 
+
+
+  offsetsTbTokenLookup (
+    in_otb_bbuf: Uint8Array,
+    in_otb_token: Uint8Array,
+    in_otb_ixTbTokenFirstSymbol: number[],
+    in_otb_bbufOffsetStart: number,
+    in_otb_bbufOffsetFinish: number,
+    in_otb_tokenOffsetStart: number,
+    in_otb_tokenOffsetFinish: number,
+    in_otb_ixTbStart: number,
+    in_otb_ixTbFinish: number,
+    in_otb_maxFound: number,
+    in_otb_maxLenCi: number
+  ): JaisocxTokenTellRet[] {
+
+    let loc_otb_bbuf: Uint8Array = in_otb_bbuf;
+    let loc_otb_token: Uint8Array = in_otb_token;
+    let loc_otb_ixTbTokenFirstSymbol: number[] = in_otb_ixTbTokenFirstSymbol;
+    let loc_otb_bbufOffsetStart: number = in_otb_bbufOffsetStart;
+    let loc_otb_bbufOffsetFinish: number = in_otb_bbufOffsetFinish;
+    let loc_otb_tokenOffsetStart: number = in_otb_tokenOffsetStart;
+    let loc_otb_tokenOffsetFinish: number = in_otb_tokenOffsetFinish;
+    let loc_otb_ixTbStart: number = in_otb_ixTbStart;
+    let loc_otb_ixTbFinish: number = in_otb_ixTbFinish;
+    let loc_otb_maxFound: number = in_otb_maxFound;
+    let loc_otb_maxLenCi: number = in_otb_maxLenCi;
+
+
+    const CONST_CI_COUNTER_CODE_BASE: number            = 2;
+    const CONST_H_CODE_BASE: number                     = 1;
+    const CONST_CI_MOREOREQUAL_FINETUNER: number        = 1;
+
+    let locm_tlincl_lenTb: number                       = loc_otb_ixTbTokenFirstSymbol.length;
+    let loc_tlincl_arrayTokenTellRet: JaisocxTokenTellRet[] = ( ( new Array(locm_tlincl_lenTb) ) as JaisocxTokenTellRet[] );
+    let loc_tlincl_ret: JaisocxTokenTellRet[]           = ( ( new Array(0) ) as JaisocxTokenTellRet[] );
+
+    let locm_tlincl_untilCounter: number                = 1;
+    let locm_tlincl_maxCounter: number                  = 1;
+    let locm_tlincl_maxIxBbufChar: number               = 1;
+    let locm_tlincl_maxIxTokenChar: number              = 1;
+
+    let locci_tlincl_counter: number                    = 1;
+    let locci_tlincl_offsetBbufChar: number             = 1;
+    let locci_tlincl_offsetTokenChar: number            = 1;
+    let locci_tlincl_ixToken: number                    = 1;
+
+    let locci_tlincl_BbufChar: number|undefined          = 1;
+    let locci_tlincl_TokenChar: number|undefined         = 1;
+
+    let locci_tlincl_equals: boolean                    = false;
+    let locci_tlincl_found: boolean                     = false;
+    let locm_tlincl_found: boolean                      = false;
+
+
+    locm_tlincl_untilCounter                            = ( locm_tlincl_lenTb + CONST_CI_COUNTER_CODE_BASE + CONST_CI_MOREOREQUAL_FINETUNER );
+    locm_tlincl_maxCounter                              = ( locm_tlincl_lenTb + CONST_CI_COUNTER_CODE_BASE );
+    locm_tlincl_maxIxBbufChar                           = loc_otb_bbufOffsetFinish;
+    locm_tlincl_maxIxTokenChar                          = ( loc_otb_token.length - CONST_H_CODE_BASE );
+    locci_tlincl_counter                                = 1;
+
+    if ( locm_tlincl_maxCounter > ( this.#MAX_COUNTER + CONST_CI_COUNTER_CODE_BASE ) ) {
+      locm_tlincl_maxCounter     = ( this.#MAX_COUNTER + CONST_CI_COUNTER_CODE_BASE );
+      locm_tlincl_untilCounter   = ( this.#MAX_COUNTER + CONST_CI_COUNTER_CODE_BASE + CONST_CI_MOREOREQUAL_FINETUNER );
+      locm_tlincl_maxIxTokenChar = this.#MAX_COUNTER;
+    }
+
+    locci_tlincl_singleTokenLookupRet.offsetBbufTokenStart  = locm_tlincl_bbufOffsetStart;
+    locci_tlincl_singleTokenLookupRet.offsetBbufTokenFinish = ( locm_tlincl_bbufOffsetStart - 1 );
+
+
+    /* @start ci_tlincl_marker lookup by many tokens */
+    ci_tlincl_marker: while ( locci_tlincl_counter < locm_tlincl_untilCounter ) {
+
+      locci_tlincl_counter++;
+      if ( locci_tlincl_counter > locm_tlincl_maxCounter ) {
+        break ci_tlincl_marker;
+      }
+
+
+      locci_tlincl_offsetBbufChar = ( loc_otb_bbufOffsetStart + locci_tlincl_counter - CONST_CI_COUNTER_CODE_BASE );
+      if ( locci_tlincl_offsetBbufChar > locm_tlincl_maxIxBbufChar ) {
+        break ci_tlincl_marker;
+      }
+
+
+
+      continue ci_tlincl_marker;
+    }
+
+
+    return loc_charsFound;
+  }
+
 }
 
 

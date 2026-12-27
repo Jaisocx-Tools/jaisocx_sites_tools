@@ -91,22 +91,6 @@ export interface JaisocxOptimizedLookupTokensInterface {
     in_tll_bbufNumberOfChars: number
   ): JaisocxTokenTellRet[];
 
-
-
-  offsetsTbTokenLookup (
-    in_otb_bbuf: Uint8Array,
-    in_otb_tokens: Uint8Array[],
-    in_otb_ixTbTokenFirstSymbol: number[],
-    in_otb_bbufOffsetStart: number,
-    in_otb_bbufOffsetFinish: number,
-    in_otb_tokenOffsetStart: number,
-    in_otb_tokenOffsetFinish: number,
-    in_otb_ixTbStart: number,
-    in_otb_ixTbFinish: number,
-    in_otb_maxFound: number,
-    in_otb_maxLenCi: number
-  ): JaisocxTokenTellRet[][];
-
 }
 
 

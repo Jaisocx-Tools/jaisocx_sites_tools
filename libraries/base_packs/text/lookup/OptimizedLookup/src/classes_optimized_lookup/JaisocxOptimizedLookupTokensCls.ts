@@ -6,7 +6,7 @@ import { JaisocxOptimizedLookupTokensInterface } from "../interfaces_optimized_l
 import { JaisocxOptimizedLookupOneCharCls } from "./JaisocxOptimizedLookupOneCharCls.ts";
 import { JaisocxOptimizedLookupTokenTellCls } from "./JaisocxOptimizedLookupTokenTellCls.ts";
 import { JaisocxTokenTellRet } from "../types_optimized_lookup/JaisocxTokenTellRet.ts";
-// import { JaisocxCharLookupRet } from "../types_optimized_lookup/JaisocxCharLookupRet.ts";
+import { JaisocxCharLookupRet } from "../types_optimized_lookup/JaisocxCharLookupRet.ts";
 
 
 
@@ -157,19 +157,13 @@ export class JaisocxOptimizedLookupTokensCls implements JaisocxOptimizedLookupTo
 
 
 
-  // @ts-ignore
   lookupIncl (
-    // @ts-ignore
     in_tlincl_bbuf: Uint8Array,
-    // @ts-ignore
     in_tlincl_tokens: Uint8Array[],
-    // @ts-ignore
     in_tlincl_bbufOffsetStart: number,
-    // @ts-ignore
     in_tlincl_bbufOffsetFinish: number
   ): JaisocxTokenTellRet[] {
 
-    // @ts-ignore
     let locm_tlincl_bbuf: Uint8Array                    = in_tlincl_bbuf;
     let locm_tlincl_tokens: Uint8Array[]                = in_tlincl_tokens;
     let locm_tlincl_bbufOffsetStart: number             = in_tlincl_bbufOffsetStart;
@@ -196,7 +190,7 @@ export class JaisocxOptimizedLookupTokensCls implements JaisocxOptimizedLookupTo
     let locci_tlincl_ixToken: number                    = 1;
 
     // let locci_tlincl_BbufChar: number|undefined          = 1;
-    // let locci_tlincl_TokenChar: number|undefined         = 1;
+    let locci_tlincl_TokenChar: number|undefined         = 1;
     let locci_tlincl_singleToken: Uint8Array|undefined   = ( new Uint8Array() );
     let locci_tlincl_singleTokenLookupRet: JaisocxTokenTellRet = ( new JaisocxTokenTellRet() );
 
@@ -243,10 +237,48 @@ export class JaisocxOptimizedLookupTokensCls implements JaisocxOptimizedLookupTo
       if ( locm_tlincl_bbufOffsetFinish < locm_tlincl_bbufOffsetStart ) {
         break ci_tlincl_marker;
       }
+
       if ( locci_tlincl_singleToken === undefined ) {
         break ci_tlincl_marker;
       }
 
+
+
+      locci_tlincl_TokenChar = locci_tlincl_singleToken[0];
+      if ( locci_tlincl_TokenChar === undefined ) {
+        break ci_tlincl_marker;
+      }
+
+      let loc_charsFound: JaisocxCharLookupRet  = ( new JaisocxCharLookupRet() );
+      loc_charsFound = this._optimizedLookupOneCharCls.lookupOneChar (
+        locm_tlincl_bbuf,
+        ( locci_tlincl_TokenChar as number ),
+        locm_tlincl_bbufOffsetStart,
+        locm_tlincl_bbufOffsetFinish,
+        ( this.#MAX_TOKEN_LOOKUP_BBUF_SIZE >>> 1 ),
+        this.#MAX_COUNTER
+      );
+
+      if ( loc_charsFound.whetherFound === false ) {
+        break ci_tlincl_marker;
+      }
+
+      let ci_tlincl_tokenTbOfFirstChar: number[] = loc_charsFound.foundBbufOffsets;
+
+      this._optimizedLookupTokenTellCls
+        .offsetsTbTokenLookup (
+          locm_tlincl_bbuf,
+          locci_tlincl_singleToken,
+          ci_tlincl_tokenTbOfFirstChar,
+          locm_tlincl_bbufOffsetStart,
+          locm_tlincl_bbufOffsetFinish,
+          1,
+          ( locci_tlincl_singleToken.length - CONST_H_CODE_BASE ),
+          0,
+          ( ci_tlincl_tokenTbOfFirstChar.length - CONST_H_CODE_BASE ),
+          1,
+          this._optimizedLookupTokenTellCls.MAX_COUNTER()
+        );
 
       loc_tlincl_arrayTokenTellRet[ locci_tlincl_ixToken ] = this._optimizedLookupTokenTellCls
         .oneTokenTell (
@@ -342,56 +374,6 @@ export class JaisocxOptimizedLookupTokensCls implements JaisocxOptimizedLookupTo
 
 
     return loc_tll_ret;
-  }
-
-
-
-  // @ts-ignore
-  offsetsTbTokenLookup (
-    // @ts-ignore
-    in_otb_bbuf: Uint8Array,
-    // @ts-ignore
-    in_otb_tokens: Uint8Array[],
-    // @ts-ignore
-    in_otb_ixTbTokenFirstSymbol: number[],
-    // @ts-ignore
-    in_otb_bbufOffsetStart: number,
-    // @ts-ignore
-    in_otb_bbufOffsetFinish: number,
-    // @ts-ignore
-    in_otb_tokenOffsetStart: number,
-    // @ts-ignore
-    in_otb_tokenOffsetFinish: number,
-    // @ts-ignore
-    in_otb_ixTbStart: number,
-    // @ts-ignore
-    in_otb_ixTbFinish: number,
-    // @ts-ignore
-    in_otb_maxFound: number,
-    // @ts-ignore
-    in_otb_maxLenCi: number
-    // @ts-ignore
-  ): JaisocxTokenTellRet[][] {
-
-    throw new Error ( "Method wasn't written." );
-
-    /* let loc_otb_bbuf: Uint8Array = in_otb_bbuf;
-    let loc_otb_token: Uint8Array = in_otb_token;
-    let loc_otb_ixTbTokenFirstSymbol: number[] = in_otb_ixTbTokenFirstSymbol;
-    let loc_otb_bbufOffsetStart: number = in_otb_bbufOffsetStart;
-    let loc_otb_bbufOffsetFinish: number = in_otb_bbufOffsetFinish;
-    let loc_otb_tokenOffsetStart: number = in_otb_tokenOffsetStart;
-    let loc_otb_tokenOffsetFinish: number = in_otb_tokenOffsetFinish;
-    let loc_otb_ixTbStart: number = in_otb_ixTbStart;
-    let loc_otb_ixTbFinish: number = in_otb_ixTbFinish;
-    let loc_otb_maxFound: number = in_otb_maxFound;
-    let loc_otb_maxLenCi: number = in_otb_maxLenCi;
-
-
-    let loc_charsFound: JaisocxTokenLookupRet[]  = ( ( new Array(1) ) as JaisocxTokenLookupRet[] );
-
-
-    return loc_charsFound; */
   }
 
 }
