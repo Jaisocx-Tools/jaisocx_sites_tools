@@ -143,10 +143,10 @@ export class JaisocxOptimizedLookupTokenTellCls implements JaisocxOptimizedLooku
     let locm_otl_lenToken: number                      = locm_otl_token.byteLength;
 
     let arg_otl_bbufOffsetStart: number                = locm_otl_bbufOffsetStart;
-    let arg_otl_bbufOffsetFinish: number               = ( locm_otl_bbufOffsetStart + locm_otl_lenToken - CONST_H_CODE_BASE );
+    let arg_otl_bbufOffsetFinishIncl: number           = ( locm_otl_bbufOffsetStart + locm_otl_lenToken - CONST_H_CODE_BASE );
 
     let arg_optl_tokenOffsetStart: number              = 0;
-    let arg_optl_tokenOffsetFinish: number             = ( locm_otl_lenToken - CONST_H_CODE_BASE );
+    let arg_optl_tokenOffsetFinishIncl: number         = ( locm_otl_lenToken - CONST_H_CODE_BASE );
 
 
 
@@ -154,9 +154,9 @@ export class JaisocxOptimizedLookupTokenTellCls implements JaisocxOptimizedLooku
       locm_otl_buffer,
       locm_otl_token,
       arg_otl_bbufOffsetStart,
-      arg_otl_bbufOffsetFinish,
+      arg_otl_bbufOffsetFinishIncl,
       arg_optl_tokenOffsetStart,
-      arg_optl_tokenOffsetFinish
+      arg_optl_tokenOffsetFinishIncl
     );
 
 
@@ -169,19 +169,19 @@ export class JaisocxOptimizedLookupTokenTellCls implements JaisocxOptimizedLooku
     in_optli_bbuf: Uint8Array,
     in_optli_token: Uint8Array,
     in_optli_bbufOffsetStart: number,
-    in_optli_bbufOffsetFinish: number,
+    in_optli_bbufOffsetFinishIncl: number,
     in_optli_tokenOffsetStart: number,
-    in_optli_tokenOffsetFinish: number
+    in_optli_tokenOffsetFinishIncl: number
   ): JaisocxTokenTellRet {
 
     let locm_optli_bbuf: Uint8Array                     = in_optli_bbuf;
     let locm_optli_token: Uint8Array                    = in_optli_token;
 
     let locm_optli_bbufOffsetStart: number              = in_optli_bbufOffsetStart;
-    let locm_optli_bbufOffsetFinish: number             = in_optli_bbufOffsetFinish;
+    let locm_optli_bbufOffsetFinish: number             = in_optli_bbufOffsetFinishIncl;
 
     let locm_optli_tokenOffsetStart: number             = in_optli_tokenOffsetStart;
-    let locm_optli_tokenOffsetFinish: number            = in_optli_tokenOffsetFinish;
+    let locm_optli_tokenOffsetFinish: number            = in_optli_tokenOffsetFinishIncl;
 
 
     /**
@@ -351,24 +351,24 @@ export class JaisocxOptimizedLookupTokenTellCls implements JaisocxOptimizedLooku
     in_optle_bbuf: Uint8Array,
     in_optle_token: Uint8Array,
     in_optle_bbufOffsetStart: number,
-    in_optle_bbufOffsetFinish: number,
+    in_optle_bbufOffsetFinishExcl: number,
     in_optle_tokenOffsetStart: number,
-    in_optle_tokenOffsetFinish: number
+    in_optle_tokenOffsetFinishExcl: number
   ): JaisocxTokenTellRet {
 
     let locm_optle_bbuf: Uint8Array                     = in_optle_bbuf;
     let locm_optle_token: Uint8Array                    = in_optle_token;
 
     let locm_optle_bbufOffsetStart: number              = in_optle_bbufOffsetStart;
-    let locm_optle_bbufOffsetFinish: number             = in_optle_bbufOffsetFinish;
+    let locm_optle_bbufOffsetFinishExcl: number         = in_optle_bbufOffsetFinishExcl;
 
     let locm_optle_tokenOffsetStart: number             = in_optle_tokenOffsetStart;
-    let locm_optle_tokenOffsetFinish: number            = in_optle_tokenOffsetFinish;
+    let locm_optle_tokenOffsetFinishExcl: number        = in_optle_tokenOffsetFinishExcl;
 
     const CONST_H_CODE_BASE: number                     = 1;
 
-    let arg_optle_bbufOffsetFinish: number              = ( locm_optle_bbufOffsetFinish  - CONST_H_CODE_BASE );
-    let arg_optle_tokenOffsetFinish: number             = ( locm_optle_tokenOffsetFinish - CONST_H_CODE_BASE );
+    let arg_optle_bbufOffsetFinishIncl: number          = ( locm_optle_bbufOffsetFinishExcl  - CONST_H_CODE_BASE );
+    let arg_optle_tokenOffsetFinishIncl: number         = ( locm_optle_tokenOffsetFinishExcl - CONST_H_CODE_BASE );
 
     let loc_optle_ret: JaisocxTokenTellRet              = ( new JaisocxTokenTellRet() );
 
@@ -376,9 +376,9 @@ export class JaisocxOptimizedLookupTokenTellCls implements JaisocxOptimizedLooku
       locm_optle_bbuf,
       locm_optle_token,
       locm_optle_bbufOffsetStart,
-      arg_optle_bbufOffsetFinish,
+      arg_optle_bbufOffsetFinishIncl,
       locm_optle_tokenOffsetStart,
-      arg_optle_tokenOffsetFinish
+      arg_optle_tokenOffsetFinishIncl
     );
 
 
@@ -407,8 +407,8 @@ export class JaisocxOptimizedLookupTokenTellCls implements JaisocxOptimizedLooku
 
     const CONST_H_CODE_BASE: number                     = 1;
 
-    let arg_optll_bbufOffsetFinish: number              = ( locm_optll_bbufOffsetStart  + locm_optll_bbufNumberOfChars  - CONST_H_CODE_BASE );
-    let arg_optll_tokenOffsetFinish: number             = ( locm_optll_tokenOffsetStart + locm_optll_tokenNumberOfChars - CONST_H_CODE_BASE );
+    let arg_optll_bbufOffsetFinishIncl: number          = ( locm_optll_bbufOffsetStart  + locm_optll_bbufNumberOfChars  - CONST_H_CODE_BASE );
+    let arg_optll_tokenOffsetFinishIncl: number         = ( locm_optll_tokenOffsetStart + locm_optll_tokenNumberOfChars - CONST_H_CODE_BASE );
 
     let loc_optll_ret: JaisocxTokenTellRet              = ( new JaisocxTokenTellRet() );
 
@@ -416,9 +416,9 @@ export class JaisocxOptimizedLookupTokenTellCls implements JaisocxOptimizedLooku
       locm_optll_bbuf,
       locm_optll_token,
       locm_optll_bbufOffsetStart,
-      arg_optll_bbufOffsetFinish,
+      arg_optll_bbufOffsetFinishIncl,
       locm_optll_tokenOffsetStart,
-      arg_optll_tokenOffsetFinish
+      arg_optll_tokenOffsetFinishIncl
     );
 
 
@@ -435,11 +435,11 @@ export class JaisocxOptimizedLookupTokenTellCls implements JaisocxOptimizedLooku
   ): number[][] {
 
     let arg_otb_bbufOffsetStart: number        = ( in_otb_TbOfIxTokenFirstSymbol[0] || 0 );
-    let arg_otb_bbufOffsetFinish: number       = ( in_otb_bbuf.length - 1 );
+    let arg_otb_bbufOffsetFinishIncl: number   = ( in_otb_bbuf.length - 1 );
     let arg_otb_tokenOffsetStart: number       = 0;
-    let arg_otb_tokenOffsetFinish: number      = ( in_otb_token.length - 1 );
+    let arg_otb_tokenOffsetFinishIncl: number  = ( in_otb_token.length - 1 );
     let arg_otb_ixTbStart: number              = 0;
-    let arg_otb_ixTbFinish: number             = ( in_otb_TbOfIxTokenFirstSymbol.length - 1 );
+    let arg_otb_ixTbFinishIncl: number         = ( in_otb_TbOfIxTokenFirstSymbol.length - 1 );
     let arg_otb_lenTokenFirstSymbol: number    = 1;
     let arg_otb_maxLenCi: number               = this.#MAX_COUNTER;
 
@@ -448,11 +448,11 @@ export class JaisocxOptimizedLookupTokenTellCls implements JaisocxOptimizedLooku
       in_otb_token,
       in_otb_TbOfIxTokenFirstSymbol,
       arg_otb_bbufOffsetStart,
-      arg_otb_bbufOffsetFinish,
+      arg_otb_bbufOffsetFinishIncl,
       arg_otb_tokenOffsetStart,
-      arg_otb_tokenOffsetFinish,
+      arg_otb_tokenOffsetFinishIncl,
       arg_otb_ixTbStart,
-      arg_otb_ixTbFinish,
+      arg_otb_ixTbFinishIncl,
       arg_otb_lenTokenFirstSymbol,
       in_otb_maxFound,
       arg_otb_maxLenCi
@@ -464,16 +464,106 @@ export class JaisocxOptimizedLookupTokenTellCls implements JaisocxOptimizedLooku
 
 
 
+  lookupOneNextTokenIncl (
+    in_otb_bbuf: Uint8Array,
+    in_otb_token: Uint8Array,
+    in_otb_bbufOffsetStart: number,
+    in_otb_bbufOffsetFinishIncl: number
+  ): number[] {
+
+    let ret_foundTokenOffset: number[] = ( ( new Array(2) ) as number[] );
+
+    let nextTokenFirstCharLookupRet: JaisocxCharLookupRet = this.lookupOneChar (
+      in_otb_bbuf,
+      // @ts-ignore
+      in_otb_token[0],
+      in_otb_bbufOffsetStart,
+      in_otb_bbufOffsetFinishIncl,
+      ( in_otb_bbufOffsetFinishIncl - in_otb_bbufOffsetStart ),
+      ( in_otb_bbufOffsetFinishIncl - in_otb_bbufOffsetStart )
+    );
+
+    let locm_foundTokenOffsets: number[][] = this.foundOffsetsTbTokenLookupIncl (
+      in_otb_bbuf,
+      in_otb_token,
+      nextTokenFirstCharLookupRet.foundBbufOffsets,
+      in_otb_bbufOffsetStart,
+      in_otb_bbufOffsetFinishIncl,
+      0,
+      ( in_otb_token.length - 1 ),
+      0,
+      ( nextTokenFirstCharLookupRet.foundBbufOffsets.length - 1 ),
+      1,
+      1,
+      nextTokenFirstCharLookupRet.foundBbufOffsets.length
+    );
+
+    // @ts-ignore
+    ret_foundTokenOffset = locm_foundTokenOffsets[0];
+
+
+    return ret_foundTokenOffset;
+  }
+
+
+
+  optimizedLookupNextTokenIncl (
+    in_otb_bbuf: Uint8Array,
+    in_otb_token: Uint8Array,
+    in_otb_bbufOffsetStart: number,
+    in_otb_bbufOffsetFinishIncl: number,
+    in_otb_tokenOffsetStart: number,
+    in_otb_tokenOffsetFinishIncl: number,
+    in_otb_lenTokenFirstSymbol: number,
+    in_otb_maxFound: number,
+    in_otb_maxLenCi: number
+  ): JaisocxTokenTellRet[] {
+
+    let ret_foundTokenOffsets: JaisocxTokenTellRet[]  = ( ( new Array(0) ) as JaisocxTokenTellRet[] );
+
+    let nextTokenFirstCharLookupRet: JaisocxCharLookupRet = this.lookupOneChar (
+      in_otb_bbuf,
+      // @ts-ignore
+      in_otb_token[0],
+      in_otb_bbufOffsetStart,
+      in_otb_bbufOffsetFinishIncl,
+      ( in_otb_bbufOffsetFinishIncl - in_otb_bbufOffsetStart ),
+      ( in_otb_bbufOffsetFinishIncl - in_otb_bbufOffsetStart )
+    );
+
+    let locm_foundTokenOffsets: JaisocxTokenTellRet[] = this.foundTokenTellTbTokenLookupIncl (
+      in_otb_bbuf,
+      in_otb_token,
+      nextTokenFirstCharLookupRet.foundBbufOffsets,
+      in_otb_bbufOffsetStart,
+      in_otb_bbufOffsetFinishIncl,
+      in_otb_tokenOffsetStart,
+      in_otb_tokenOffsetFinishIncl,
+      0,
+      ( nextTokenFirstCharLookupRet.foundBbufOffsets.length - 1 ),
+      in_otb_lenTokenFirstSymbol,
+      in_otb_maxFound,
+      in_otb_maxLenCi
+    );
+
+    ret_foundTokenOffsets = locm_foundTokenOffsets;
+
+
+    return ret_foundTokenOffsets;
+  }
+
+
+
   optimizedTokenTellTbTokenLookupIncl (
     in_otb_bbuf: Uint8Array,
     in_otb_token: Uint8Array,
     in_otb_TbOfIxTokenFirstSymbol: number[],
     in_otb_bbufOffsetStart: number,
-    in_otb_bbufOffsetFinish: number,
+    in_otb_bbufOffsetFinishIncl: number,
     in_otb_tokenOffsetStart: number,
-    in_otb_tokenOffsetFinish: number,
+    in_otb_tokenOffsetFinishIncl: number,
     in_otb_ixTbStart: number,
-    in_otb_ixTbFinish: number,
+    in_otb_ixTbFinishIncl: number,
     in_otb_lenTokenFirstSymbol: number,
     in_otb_maxFound: number,
     in_otb_maxLenCi: number
@@ -483,11 +573,11 @@ export class JaisocxOptimizedLookupTokenTellCls implements JaisocxOptimizedLooku
     let loc_otb_token: Uint8Array = in_otb_token;
     let loc_otb_TbOfIxTokenFirstSymbol: number[] = in_otb_TbOfIxTokenFirstSymbol;
     let loc_otb_bbufOffsetStart: number = in_otb_bbufOffsetStart;
-    let loc_otb_bbufOffsetFinish: number = in_otb_bbufOffsetFinish;
+    let loc_otb_bbufOffsetFinish: number = in_otb_bbufOffsetFinishIncl;
     let loc_otb_tokenOffsetStart: number = in_otb_tokenOffsetStart;
-    let loc_otb_tokenOffsetFinish: number = in_otb_tokenOffsetFinish;
+    let loc_otb_tokenOffsetFinish: number = in_otb_tokenOffsetFinishIncl;
     let loc_otb_ixTbStart: number = in_otb_ixTbStart;
-    let loc_otb_ixTbFinish: number = in_otb_ixTbFinish;
+    let loc_otb_ixTbFinish: number = in_otb_ixTbFinishIncl;
     let loc_otb_lenTokenFirstSymbol: number = in_otb_lenTokenFirstSymbol;
     let loc_otb_maxFound: number = in_otb_maxFound;
     let loc_otb_maxLenCi: number = in_otb_maxLenCi;
@@ -679,11 +769,11 @@ export class JaisocxOptimizedLookupTokenTellCls implements JaisocxOptimizedLooku
     in_otb_token: Uint8Array,
     in_otb_TbOfIxTokenFirstSymbol: number[],
     in_otb_bbufOffsetStart: number,
-    in_otb_bbufOffsetFinish: number,
+    in_otb_bbufOffsetFinishIncl: number,
     in_otb_tokenOffsetStart: number,
-    in_otb_tokenOffsetFinish: number,
+    in_otb_tokenOffsetFinishIncl: number,
     in_otb_ixTbStart: number,
-    in_otb_ixTbFinish: number,
+    in_otb_ixTbFinishIncl: number,
     in_otb_lenTokenFirstSymbol: number,
     in_otb_maxFound: number,
     in_otb_maxLenCi: number
@@ -694,11 +784,11 @@ export class JaisocxOptimizedLookupTokenTellCls implements JaisocxOptimizedLooku
       in_otb_token,
       in_otb_TbOfIxTokenFirstSymbol,
       in_otb_bbufOffsetStart,
-      in_otb_bbufOffsetFinish,
+      in_otb_bbufOffsetFinishIncl,
       in_otb_tokenOffsetStart,
-      in_otb_tokenOffsetFinish,
+      in_otb_tokenOffsetFinishIncl,
       in_otb_ixTbStart,
-      in_otb_ixTbFinish,
+      in_otb_ixTbFinishIncl,
       in_otb_lenTokenFirstSymbol,
       in_otb_maxFound,
       in_otb_maxLenCi
@@ -725,11 +815,11 @@ export class JaisocxOptimizedLookupTokenTellCls implements JaisocxOptimizedLooku
     in_otb_token: Uint8Array,
     in_otb_TbOfIxTokenFirstSymbol: number[],
     in_otb_bbufOffsetStart: number,
-    in_otb_bbufOffsetFinish: number,
+    in_otb_bbufOffsetFinishIncl: number,
     in_otb_tokenOffsetStart: number,
-    in_otb_tokenOffsetFinish: number,
+    in_otb_tokenOffsetFinishIncl: number,
     in_otb_ixTbStart: number,
-    in_otb_ixTbFinish: number,
+    in_otb_ixTbFinishIncl: number,
     in_otb_lenTokenFirstSymbol: number,
     in_otb_maxFound: number,
     in_otb_maxLenCi: number
@@ -740,11 +830,11 @@ export class JaisocxOptimizedLookupTokenTellCls implements JaisocxOptimizedLooku
       in_otb_token,
       in_otb_TbOfIxTokenFirstSymbol,
       in_otb_bbufOffsetStart,
-      in_otb_bbufOffsetFinish,
+      in_otb_bbufOffsetFinishIncl,
       in_otb_tokenOffsetStart,
-      in_otb_tokenOffsetFinish,
+      in_otb_tokenOffsetFinishIncl,
       in_otb_ixTbStart,
-      in_otb_ixTbFinish,
+      in_otb_ixTbFinishIncl,
       in_otb_lenTokenFirstSymbol,
       in_otb_maxFound,
       in_otb_maxLenCi
