@@ -219,12 +219,13 @@ export class JaisocxOptimizedLookupTokenTellTbLookupTest implements JaisocxTestI
         in_otb_tokenOffsetFinish: ( ci_Token.length - 1 ),
         in_otb_ixTbStart: 0,
         in_otb_ixTbFinish: ( ci_foundOneCharOffsetsArray.length - 1 ),
+        in_otb_lenTokenFirstSymbol: 1,
         in_otb_maxFound: maxFound,
         in_otb_maxLenCi: ( ci_foundOneCharOffsetsArray.length )
       };
 
       arrayTokenTell = optimizedLookupTokenTellCls
-        .foundTokenTellTbTokenLookup (
+        .foundTokenTellTbTokenLookupIncl (
           arg.in_otb_bbuf,
           arg.in_otb_token,
           arg.in_otb_TbOfIxTokenFirstSymbol,
@@ -234,6 +235,7 @@ export class JaisocxOptimizedLookupTokenTellTbLookupTest implements JaisocxTestI
           arg.in_otb_tokenOffsetFinish,
           arg.in_otb_ixTbStart,
           arg.in_otb_ixTbFinish,
+          arg.in_otb_lenTokenFirstSymbol,
           arg.in_otb_maxFound,
           arg.in_otb_maxLenCi
         );
@@ -243,8 +245,7 @@ export class JaisocxOptimizedLookupTokenTellTbLookupTest implements JaisocxTestI
       ci_foundOneToken2dimOffsetsArray = arrayTokenTell.map (
         ( ci_tokenTellRet: JaisocxTokenTellRet ): number[] => {
           let ci_array: number[] = ( ( new Array(2) ) as number[] );
-          /*  */
-          ci_array[0] = ( ci_tokenTellRet.offsetBbufTokenStart - arg.in_otb_tokenOffsetStart );
+          ci_array[0] = ci_tokenTellRet.offsetBbufTokenStart;
           ci_array[1] = ci_tokenTellRet.offsetBbufTokenFinish;
 
           return ci_array;

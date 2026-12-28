@@ -263,21 +263,38 @@ export class JaisocxOptimizedLookupTokensCls implements JaisocxOptimizedLookupTo
         break ci_tlincl_marker;
       }
 
+
       let ci_tlincl_tokenTbOfFirstChar: number[] = loc_charsFound.foundBbufOffsets;
 
+      let arg: any = {
+        in_otb_bbuf: locm_tlincl_bbuf,
+        in_otb_token: locci_tlincl_singleToken,
+        in_otb_TbOfIxTokenFirstSymbol: ci_tlincl_tokenTbOfFirstChar,
+        in_otb_bbufOffsetStart: locm_tlincl_bbufOffsetStart,
+        in_otb_bbufOffsetFinish: locm_tlincl_bbufOffsetFinish,
+        in_otb_tokenOffsetStart: 1,
+        in_otb_tokenOffsetFinish: ( locci_tlincl_singleToken.length - CONST_H_CODE_BASE ),
+        in_otb_ixTbStart: 0,
+        in_otb_ixTbFinish: ( ci_tlincl_tokenTbOfFirstChar.length - CONST_H_CODE_BASE ),
+        in_otb_lenTokenFirstSymbol: 1,
+        in_otb_maxFound: 1,
+        in_otb_maxLenCi: ci_tlincl_tokenTbOfFirstChar.length
+      };
+
       this._optimizedLookupTokenTellCls
-        .foundTokenTellTbTokenLookup (
-          locm_tlincl_bbuf,
-          locci_tlincl_singleToken,
-          ci_tlincl_tokenTbOfFirstChar,
-          locm_tlincl_bbufOffsetStart,
-          locm_tlincl_bbufOffsetFinish,
-          1,
-          ( locci_tlincl_singleToken.length - CONST_H_CODE_BASE ),
-          0,
-          ( ci_tlincl_tokenTbOfFirstChar.length - CONST_H_CODE_BASE ),
-          1,
-          this._optimizedLookupTokenTellCls.MAX_COUNTER()
+        .foundTokenTellTbTokenLookupIncl (
+          arg.in_otb_bbuf,
+          arg.in_otb_token,
+          arg.in_otb_TbOfIxTokenFirstSymbol,
+          arg.in_otb_bbufOffsetStart,
+          arg.in_otb_bbufOffsetFinish,
+          arg.in_otb_tokenOffsetStart,
+          arg.in_otb_tokenOffsetFinish,
+          arg.in_otb_ixTbStart,
+          arg.in_otb_ixTbFinish,
+          arg.in_otb_lenTokenFirstSymbol,
+          arg.in_otb_maxFound,
+          arg.in_otb_maxLenCi
         );
 
       loc_tlincl_arrayTokenTellRet[ locci_tlincl_ixToken ] = this._optimizedLookupTokenTellCls

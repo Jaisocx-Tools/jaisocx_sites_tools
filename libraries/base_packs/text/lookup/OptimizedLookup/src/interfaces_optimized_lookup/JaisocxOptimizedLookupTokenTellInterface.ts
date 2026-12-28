@@ -98,7 +98,16 @@ export interface JaisocxOptimizedLookupTokenTellInterface {
 
 
 
-  tokenTellTbTokenLookup (
+  tokenTellTbTokenLookupIncl (
+    in_otb_bbuf: Uint8Array,
+    in_otb_token: Uint8Array,
+    in_otb_TbOfIxTokenFirstSymbol: number[],
+    in_otb_maxFound: number
+  ): number[][];
+
+
+
+  optimizedTokenTellTbTokenLookupIncl (
     in_otb_bbuf: Uint8Array,
     in_otb_token: Uint8Array,
     in_otb_TbOfIxTokenFirstSymbol: number[],
@@ -108,13 +117,14 @@ export interface JaisocxOptimizedLookupTokenTellInterface {
     in_otb_tokenOffsetFinish: number,
     in_otb_ixTbStart: number,
     in_otb_ixTbFinish: number,
+    in_otb_lenTokenFirstSymbol: number,
     in_otb_maxFound: number,
     in_otb_maxLenCi: number
   ): JaisocxTokenTellRet[];
 
 
 
-  foundTokenTellTbTokenLookup (
+  foundTokenTellTbTokenLookupIncl (
     in_otb_bbuf: Uint8Array,
     in_otb_token: Uint8Array,
     in_otb_TbOfIxTokenFirstSymbol: number[],
@@ -124,13 +134,14 @@ export interface JaisocxOptimizedLookupTokenTellInterface {
     in_otb_tokenOffsetFinish: number,
     in_otb_ixTbStart: number,
     in_otb_ixTbFinish: number,
+    in_otb_lenTokenFirstSymbol: number,
     in_otb_maxFound: number,
     in_otb_maxLenCi: number
   ): JaisocxTokenTellRet[];
 
 
 
-  foundOffsetsTbTokenLookup (
+  foundOffsetsTbTokenLookupIncl (
     in_otb_bbuf: Uint8Array,
     in_otb_token: Uint8Array,
     in_otb_TbOfIxTokenFirstSymbol: number[],
@@ -140,6 +151,7 @@ export interface JaisocxOptimizedLookupTokenTellInterface {
     in_otb_tokenOffsetFinish: number,
     in_otb_ixTbStart: number,
     in_otb_ixTbFinish: number,
+    in_otb_lenTokenFirstSymbol: number,
     in_otb_maxFound: number,
     in_otb_maxLenCi: number
   ): number[][];
