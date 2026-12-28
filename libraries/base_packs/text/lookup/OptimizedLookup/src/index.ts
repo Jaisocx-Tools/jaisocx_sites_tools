@@ -15,6 +15,7 @@ export { JaisocxCharLookupRet } from "./types_optimized_lookup/JaisocxCharLookup
 
 export { JaisocxOptimizedLookupCls_oneCharLookupTest } from "./tests_optimized_lookup/JaisocxOptimizedLookupCls_oneCharLookupTest.ts";
 export { JaisocxOptimizedLookupCls_oneTokenTellTest } from "./tests_optimized_lookup/JaisocxOptimizedLookupCls_oneTokenTellTest.ts";
+export { JaisocxOptimizedLookupTokenTellTbLookupTest } from "./tests_optimized_lookup/JaisocxOptimizedLookupTokenTellTbLookupTest.ts";
 export { JaisocxTestI } from "./tests_optimized_lookup/JaisocxTestI.ts";
 export { JaisocxTestResult } from "./tests_optimized_lookup/JaisocxTestResult.ts";
 export { TestCls } from "./TestCls.ts";

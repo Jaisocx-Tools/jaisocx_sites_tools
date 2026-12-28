@@ -427,7 +427,7 @@ export class JaisocxOptimizedLookupTokenTellCls implements JaisocxOptimizedLooku
 
 
 
-  offsetsTbTokenLookup (
+  tokenTellTbTokenLookup (
     in_otb_bbuf: Uint8Array,
     in_otb_token: Uint8Array,
     in_otb_TbOfIxTokenFirstSymbol: number[],
@@ -471,6 +471,8 @@ export class JaisocxOptimizedLookupTokenTellCls implements JaisocxOptimizedLooku
     let locm_otb_maxIxTb: number                     = 1;
     let locm_otb_maxIxBbufChar: number               = 1;
     let locm_otb_maxIxTokenChar: number              = 1;
+    let locm_otb_finetunedMaxFound: number            = 1;
+
 
     let locci_otb_counter: number                    = 1;
     let locci_otb_ixTb: number                       = 1;
@@ -550,6 +552,7 @@ export class JaisocxOptimizedLookupTokenTellCls implements JaisocxOptimizedLooku
 
 
 
+    locm_otb_finetunedMaxFound = ( loc_otb_maxFound - CONST_CI_MOREOREQUAL_FINETUNER );
     locci_otb_ixFoundTokenTellRet = 0;
 
     /* @start ci_otb_marker lookup by many tokens */
@@ -570,6 +573,8 @@ export class JaisocxOptimizedLookupTokenTellCls implements JaisocxOptimizedLooku
         throw new Error( "wrong ix in Tb of ixTokenFirstSymbol!" );
       }
 
+      /* @moves to number of byts to sdd for the src bbuf and token bbuf. adds number of bytes compared. the first byte, 2, 4 or 8 ( when REP CMP by 64bits long integer ) of bbuf and token are compared. */
+      locci_otb_offsetBbufChar += 1;
       if ( locci_otb_offsetBbufChar > locm_otb_maxIxBbufChar ) {
         break ci_otb_marker;
       }
@@ -597,7 +602,7 @@ export class JaisocxOptimizedLookupTokenTellCls implements JaisocxOptimizedLooku
         locci_otb_ixFoundTokenTellRet++;
       }
 
-      if ( locci_otb_ixFoundTokenTellRet > loc_otb_maxFound ) {
+      if ( locci_otb_ixFoundTokenTellRet > locm_otb_finetunedMaxFound ) {
         break ci_otb_marker;
       }
 
@@ -614,6 +619,100 @@ export class JaisocxOptimizedLookupTokenTellCls implements JaisocxOptimizedLooku
 
 
     return loc_otb_ret;
+  }
+
+
+
+  foundTokenTellTbTokenLookup (
+    in_otb_bbuf: Uint8Array,
+    in_otb_token: Uint8Array,
+    in_otb_TbOfIxTokenFirstSymbol: number[],
+    in_otb_bbufOffsetStart: number,
+    in_otb_bbufOffsetFinish: number,
+    in_otb_tokenOffsetStart: number,
+    in_otb_tokenOffsetFinish: number,
+    in_otb_ixTbStart: number,
+    in_otb_ixTbFinish: number,
+    in_otb_maxFound: number,
+    in_otb_maxLenCi: number
+  ): JaisocxTokenTellRet[] {
+
+    let arrayOfTokenTellRet: JaisocxTokenTellRet[] = this.tokenTellTbTokenLookup (
+      in_otb_bbuf,
+      in_otb_token,
+      in_otb_TbOfIxTokenFirstSymbol,
+      in_otb_bbufOffsetStart,
+      in_otb_bbufOffsetFinish,
+      in_otb_tokenOffsetStart,
+      in_otb_tokenOffsetFinish,
+      in_otb_ixTbStart,
+      in_otb_ixTbFinish,
+      in_otb_maxFound,
+      in_otb_maxLenCi
+    );
+
+    let arrayOfFoundTokenTellRet: JaisocxTokenTellRet[]|undefined = ( ( new Array(0) ) as JaisocxTokenTellRet[] );
+    arrayOfFoundTokenTellRet = arrayOfTokenTellRet.filter (
+      ( ci_tokenTellRet: JaisocxTokenTellRet ): boolean => ci_tokenTellRet.wasTokenFound
+    );
+
+    let ret_arrayOfFoundTokenTellRet: JaisocxTokenTellRet[] = ( ( new Array(0) ) as JaisocxTokenTellRet[] );
+    if ( arrayOfFoundTokenTellRet !== undefined ) {
+      ret_arrayOfFoundTokenTellRet = arrayOfFoundTokenTellRet;
+    }
+
+
+    return ret_arrayOfFoundTokenTellRet;
+  }
+
+
+
+  foundOffsetsTbTokenLookup (
+    in_otb_bbuf: Uint8Array,
+    in_otb_token: Uint8Array,
+    in_otb_TbOfIxTokenFirstSymbol: number[],
+    in_otb_bbufOffsetStart: number,
+    in_otb_bbufOffsetFinish: number,
+    in_otb_tokenOffsetStart: number,
+    in_otb_tokenOffsetFinish: number,
+    in_otb_ixTbStart: number,
+    in_otb_ixTbFinish: number,
+    in_otb_maxFound: number,
+    in_otb_maxLenCi: number
+  ): number[][] {
+
+    let arrayOfFoundTokenTellRet: JaisocxTokenTellRet[] = this.foundTokenTellTbTokenLookup (
+      in_otb_bbuf,
+      in_otb_token,
+      in_otb_TbOfIxTokenFirstSymbol,
+      in_otb_bbufOffsetStart,
+      in_otb_bbufOffsetFinish,
+      in_otb_tokenOffsetStart,
+      in_otb_tokenOffsetFinish,
+      in_otb_ixTbStart,
+      in_otb_ixTbFinish,
+      in_otb_maxFound,
+      in_otb_maxLenCi
+    );
+
+    let ret_arrayOfFoundTokenTellRet: number[][] = ( ( new Array(0) ) as number[][] );
+
+    if ( arrayOfFoundTokenTellRet.length === 0 ) {
+      return ret_arrayOfFoundTokenTellRet;
+    }
+
+    ret_arrayOfFoundTokenTellRet = arrayOfFoundTokenTellRet.map (
+      ( ci_tokenTellRet: JaisocxTokenTellRet ): number[] => {
+        let ci_array: number[] = ( ( new Array(2) ) as number[] );
+        ci_array[0] = ci_tokenTellRet.offsetBbufTokenStart;
+        ci_array[1] = ci_tokenTellRet.offsetBbufTokenFinish;
+
+        return ci_array;
+      }
+    );
+
+
+    return ret_arrayOfFoundTokenTellRet;
   }
 
 }

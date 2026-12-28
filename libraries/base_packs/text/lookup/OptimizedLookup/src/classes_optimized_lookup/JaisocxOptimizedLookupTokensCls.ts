@@ -266,7 +266,7 @@ export class JaisocxOptimizedLookupTokensCls implements JaisocxOptimizedLookupTo
       let ci_tlincl_tokenTbOfFirstChar: number[] = loc_charsFound.foundBbufOffsets;
 
       this._optimizedLookupTokenTellCls
-        .offsetsTbTokenLookup (
+        .foundTokenTellTbTokenLookup (
           locm_tlincl_bbuf,
           locci_tlincl_singleToken,
           ci_tlincl_tokenTbOfFirstChar,

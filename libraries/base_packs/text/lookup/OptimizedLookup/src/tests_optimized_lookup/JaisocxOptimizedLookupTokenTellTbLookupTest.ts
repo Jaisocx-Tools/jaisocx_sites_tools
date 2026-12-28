@@ -1,0 +1,367 @@
+// @jaisocx OptimizedLookup/tests_optimized_lookup/JaisocxOptimizedLookupCls_oneTokenTellTest.ts
+
+import { TextEncoder } from "node:util";
+
+import { JaisocxOptimizedLookupTokenTellCls } from "../classes_optimized_lookup/JaisocxOptimizedLookupTokenTellCls.ts";
+import { JaisocxOptimizedLookupOneCharCls } from "../classes_optimized_lookup/JaisocxOptimizedLookupOneCharCls.ts";
+
+import { JaisocxTokenTellRet } from "../types_optimized_lookup/JaisocxTokenTellRet.ts";
+import { JaisocxCharLookupRet } from "../types_optimized_lookup/JaisocxCharLookupRet.ts";
+
+import { JaisocxTestResult } from "./JaisocxTestResult.ts";
+import { JaisocxTestI } from "./JaisocxTestI.ts";
+
+
+
+export class JaisocxOptimizedLookupTokenTellTbLookupTest implements JaisocxTestI {
+
+  ITERATIONS_MAX: number            = 1;
+
+  //@ts-ignore
+  _textEncoder: TextEncoder         = ( new Object() );
+
+  // @ts-ignore
+  #testsResults: JaisocxTestResult  = ( new Object() );
+
+  tokenLookupAssertions: any        = ( new Object() );
+  oneCharLookupAssertions: any      = ( new Object() );
+
+
+
+  constructor() {
+
+    this.ITERATIONS_MAX    = 50;
+
+    this._textEncoder      = ( new TextEncoder() );
+
+    this.#testsResults     = ( new Object( { ok: 0, no: 0, sum: 0 } ) ) as JaisocxTestResult;
+
+    this.tokenLookupAssertions = {
+      "one_token": {
+        "text": '<html lang="en" class="clean_start"><body><site><h1> Hello </h1></site></body></html>',
+        "text_length": 85,
+        "tokens_found": {
+          "html_tag": {
+            "tokens": [ "html" ],
+            "occurencies_array": [ 1, 80 ],
+            "occurencies_2dimArray": [ [1, 4], [80, 83] ],
+            "occurencies_number": 2
+          },
+          "body_tag": {
+            "tokens": [ "body>" ],
+            "occurencies_array": [ 37, 73 ],
+            "occurencies_2dimArray": [ [37, 41], [73, 77] ],
+            "occurencies_number": 2
+          },
+          "site_tag": {
+            "tokens": [ "<site>" ],
+            "occurencies_array": [ 42 ],
+            "occurencies_2dimArray": [ [42, 47] ],
+            "occurencies_number": 1
+          },
+          "h_tag": {
+            "tokens": [ "h1>" ],
+            "occurencies_array": [ 49, 61 ],
+            "occurencies_2dimArray": [ [49, 51], [61, 63] ],
+            "occurencies_number": 2
+          },
+        }
+      }
+    };
+
+  }
+
+
+
+  test (
+    data: any,
+    maxFound: number
+  ): number {
+
+    this.tokenTellLookupTbTest (
+      data,
+      maxFound
+    );
+
+    return 1;
+  }
+
+
+
+  tokenTellLookupTbTest (
+    data: any,
+    maxFound: number
+  ): number {
+
+    let testNum: number = 0;
+
+    let optimizedLookupTokenTellCls: JaisocxOptimizedLookupTokenTellCls = ( new JaisocxOptimizedLookupTokenTellCls() );
+    optimizedLookupTokenTellCls
+      .setMaxBbufSize ( 100 )
+      .setMaxLenCi ( 50 )
+      .setOptimizedLookupOneCharCls ( new JaisocxOptimizedLookupOneCharCls() );
+
+    let loc_text: string = data["text"];
+    let arg_bbuf: Uint8Array = this._textEncoder.encode ( loc_text );
+    let arg_startPos: number = 0;
+    let arg_endPos: number = ( arg_bbuf.byteLength - 1 );
+    let arg_tokenChar: number | undefined = ( new String( "<" ) ).charCodeAt (0);
+    let arg_tokenSymbolMaxFound: number = 30;
+    let arg_maxFound: number = maxFound;
+
+    let ci_assertion: object = ( new Object() );
+    let ci_tokens: any[] = ( new Array() );
+    let ci_lookupRet: JaisocxCharLookupRet = ( new JaisocxCharLookupRet() );
+    let ci_foundOneCharOffsetsArray: number[] = ( ( new Array() ) as number[] );
+    let ci_foundOneTokenOffsetsArray: number[] = ( ( new Array() ) as number[] );
+    let ci_foundOneToken2dimOffsetsArray: number[][] = ( ( new Array() ) as number[][] );
+
+
+    let counter: number = 1;
+    let id: number = 1;
+
+    // @ts-ignore
+    let assertions: any[] = Object.values( data[ "tokens_found" ] );
+
+    // console.log ( assertions );
+
+    // @ts-ignore
+    let elemsNumber: number = assertions.length;
+
+    let maxNumber: number = ( elemsNumber );
+
+    if ( this.ITERATIONS_MAX < maxNumber ) {
+      maxNumber = this.ITERATIONS_MAX;
+    }
+
+
+    let locm_untilMaxCnt: number = ( maxNumber + 2 + 1 );
+    let locm_maxCnt: number = ( maxNumber + 2 - 1 );
+    // let arg_maxIterations: number = maxNumber;
+
+
+    ci_a_marker: while ( counter < locm_untilMaxCnt ) {
+      counter++;
+      if ( counter > locm_maxCnt ) {
+        break ci_a_marker;
+      }
+      console.info ( "\n\n" );
+
+
+
+      id = ( counter - 2 );
+
+      // @ts-ignore
+      ci_assertion = assertions[ id ];
+
+      // @ts-ignore
+      ci_tokens = ci_assertion[ "tokens" ];
+      // console.info ( { ci_tokens } );
+
+      // @ts-ignore
+      let arrayOccurencies: number[] = ci_assertion[ "occurencies_array" ];
+      // @ts-ignore
+      let array2dimOccurencies: number[][] = ci_assertion[ "occurencies_2dimArray" ];
+      let lenArrayOccurencies: number = arrayOccurencies.length;
+      if ( arg_maxFound !== 0 ) {
+        // @ts-ignore
+        arrayOccurencies = ci_assertion[ "occurencies_array" ].slice ( 0, Math.min ( arg_maxFound, lenArrayOccurencies ) );
+        // @ts-ignore
+        array2dimOccurencies = ci_assertion[ "occurencies_2dimArray" ].slice ( 0, Math.min ( arg_maxFound, lenArrayOccurencies ) );
+        lenArrayOccurencies = arrayOccurencies.length;
+      }
+
+      let ci_Token: Uint8Array = this._textEncoder.encode ( ci_tokens[0] );
+      arg_tokenChar = ci_Token[0];
+      if ( arg_tokenChar === undefined ) {
+        break ci_a_marker;
+      }
+
+
+
+      ci_lookupRet = optimizedLookupTokenTellCls
+        .lookupOneChar (
+          arg_bbuf,
+          arg_tokenChar,
+          arg_startPos,
+          arg_endPos,
+          arg_tokenSymbolMaxFound,
+          arg_bbuf.byteLength
+        );
+
+      console.info (
+        {
+          "tokenChar": ci_tokens[0].charAt(0),
+          arg_bbuf,
+          arg_tokenChar,
+          arg_startPos,
+          arg_endPos,
+          arg_tokenSymbolMaxFound,
+          "arg_maxIterations": ( arg_bbuf.byteLength),
+          "ci_lookupRet": ci_lookupRet
+        }
+      );
+
+
+
+      ci_foundOneCharOffsetsArray               = ci_lookupRet.foundBbufOffsets;
+      ci_foundOneTokenOffsetsArray              = ( ( new Array() ) as number[] );
+      let arrayTokenTell: JaisocxTokenTellRet[] = ( ( new Array() ) as JaisocxTokenTellRet[] );
+
+
+      let arg: any = {
+        in_otb_bbuf: arg_bbuf,
+        in_otb_token: ci_Token,
+        in_otb_TbOfIxTokenFirstSymbol: ci_foundOneCharOffsetsArray,
+        in_otb_bbufOffsetStart: 0,
+        in_otb_bbufOffsetFinish: ( arg_bbuf.length - 1 ),
+        in_otb_tokenOffsetStart: 1,
+        in_otb_tokenOffsetFinish: ( ci_Token.length - 1 ),
+        in_otb_ixTbStart: 0,
+        in_otb_ixTbFinish: ( ci_foundOneCharOffsetsArray.length - 1 ),
+        in_otb_maxFound: maxFound,
+        in_otb_maxLenCi: ( ci_foundOneCharOffsetsArray.length )
+      };
+
+      arrayTokenTell = optimizedLookupTokenTellCls
+        .foundTokenTellTbTokenLookup (
+          arg.in_otb_bbuf,
+          arg.in_otb_token,
+          arg.in_otb_TbOfIxTokenFirstSymbol,
+          arg.in_otb_bbufOffsetStart,
+          arg.in_otb_bbufOffsetFinish,
+          arg.in_otb_tokenOffsetStart,
+          arg.in_otb_tokenOffsetFinish,
+          arg.in_otb_ixTbStart,
+          arg.in_otb_ixTbFinish,
+          arg.in_otb_maxFound,
+          arg.in_otb_maxLenCi
+        );
+
+      console.info ( { arg } );
+
+      ci_foundOneToken2dimOffsetsArray = arrayTokenTell.map (
+        ( ci_tokenTellRet: JaisocxTokenTellRet ): number[] => {
+          let ci_array: number[] = ( ( new Array(2) ) as number[] );
+          /*  */
+          ci_array[0] = ( ci_tokenTellRet.offsetBbufTokenStart - arg.in_otb_tokenOffsetStart );
+          ci_array[1] = ci_tokenTellRet.offsetBbufTokenFinish;
+
+          return ci_array;
+        }
+      );
+
+      ci_foundOneTokenOffsetsArray = ci_foundOneToken2dimOffsetsArray.map (
+        ( ci_2dimOffsets: number[] ): number => ( ( ci_2dimOffsets[0] || 0 ) as number )
+      );
+
+      console.info ( { arrayTokenTell } );
+      console.info ( { ci_foundOneToken2dimOffsetsArray } );
+      console.info ( { ci_foundOneTokenOffsetsArray } );
+
+
+
+      let ci_equal_arrays: boolean = ( ci_foundOneTokenOffsetsArray.length === arrayOccurencies.length );
+
+      if ( ci_equal_arrays === true ) {
+        let ci_json_found: string     = JSON.stringify( ci_foundOneTokenOffsetsArray );
+        let ci_json_assertion: string = JSON.stringify( arrayOccurencies );
+
+        ci_equal_arrays = ( ci_json_found === ci_json_assertion );
+      }
+
+      if ( ci_equal_arrays === true ) {
+        let ci_json_found: string     = JSON.stringify( ci_foundOneToken2dimOffsetsArray );
+        let ci_json_assertion: string = JSON.stringify( array2dimOccurencies );
+
+        ci_equal_arrays = ( ci_json_found === ci_json_assertion );
+      }
+
+
+
+      if ( ci_equal_arrays === false ) {
+        testNum = this.#testsResults[ "no" ];
+        this.#testsResults[ "no" ] = ( testNum + 1 );
+
+        console.error ( "⛔ NOT EQUAL",
+          { arrayOccurencies, ci_foundOneTokenOffsetsArray },
+          { array2dimOccurencies, ci_foundOneToken2dimOffsetsArray },
+          JSON.stringify ( testNum, null, 2 )
+        );
+
+      } else {
+        testNum = this.#testsResults[ "ok" ];
+        this.#testsResults[ "ok" ] = ( testNum + 1 );
+
+        console.info ( "✅ Equals",
+          { arrayOccurencies, ci_foundOneTokenOffsetsArray },
+          { array2dimOccurencies, ci_foundOneToken2dimOffsetsArray }
+        );
+      }
+
+      testNum = this.#testsResults[ "sum" ];
+      this.#testsResults[ "sum" ] = ( testNum + 1 );
+
+
+      continue ci_a_marker;
+    }
+
+
+    return 5;
+  }
+
+
+
+  printTestsResults(): number {
+
+    let symbolOK = "✅";
+    let symbolNO = "⛔";
+
+    if ( this.#testsResults[ "ok" ] === this.#testsResults[ "sum" ] ) {
+      symbolNO = "❎";
+    }
+
+
+    let percentageOK = 0;
+    let percentageNO = 0;
+
+    if ( this.#testsResults[ "sum" ] !== 0 ) {
+
+      if ( this.#testsResults[ "ok" ] !== 0 ) {
+        percentageOK = Math.round (
+          ( ( this.#testsResults[ "ok" ] / this.#testsResults[ "sum" ] ) * 100 )
+        );
+      }
+
+      if ( this.#testsResults[ "ok" ] !== 0 ) {
+        percentageNO = Math.round (
+          ( ( this.#testsResults[ "no" ] / this.#testsResults[ "sum" ] ) * 100 )
+        );
+      }
+
+    }
+
+
+
+    let testsResult = [
+      "TESTS",
+      "\n",
+      "   ", symbolOK, " ok:  ", this.#testsResults[ "ok" ], " of sum ", this.#testsResults[ "sum" ], ", or ", percentageOK, "%",
+      "\n",
+      "   ", symbolNO, " no:  ", this.#testsResults[ "no" ], " of sum ", this.#testsResults[ "sum" ], ", or ", percentageNO, "%",
+      "\n",
+      "   💶 sum: ", this.#testsResults[ "sum" ], " 100%",
+      "\n",
+      "\n",
+    ].join ( '' );
+
+    console.info ( "\n\n" );
+
+    console.info ( testsResult );
+
+    return 5;
+  }
+
+}
+
+
